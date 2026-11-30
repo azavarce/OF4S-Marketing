@@ -9,26 +9,8 @@
   "gx": 1390,
   "base": [
    [
-    "H1",
-    252.65,
-    255.3,
-    "T"
-   ],
-   [
-    "K",
-    0,
-    0.3,
-    "K"
-   ],
-   [
-    "Qa",
-    184.22,
-    186.9,
-    "L"
-   ],
-   [
-    "Qb",
-    186.9,
+    "Q",
+    189.66,
     194.44,
     "G"
    ],
@@ -64,11 +46,6 @@
     "invincible"
    ],
    [
-    "kidney transplant",
-    "You actually are a",
-    "kidney transplant"
-   ],
-   [
     "law school",
     "I decided to go to",
     "law school"
@@ -87,61 +64,32 @@
     "organ donor",
     "to become an",
     "organ donor"
+   ],
+   [
+    "kidney transplant",
+    "You actually are a",
+    "kidney transplant"
    ]
   ],
   "fix": {},
   "drop": [],
-  "lead": "When",
   "phrases": [
    [
     [
-     "I",
-     "know",
-     "some",
-     "a"
+     "school",
+     "right",
+     "people"
     ],
     [
-     "I",
-     "know",
-     "a"
-    ]
-   ],
-   [
-    [
-     "had",
-     "a",
-     "kidney"
-    ],
-    [
-     "had",
-     "kidney"
-    ]
-   ],
-   [
-    [
-     "invincible",
-     "sensible"
-    ],
-    [
-     "invincible."
-    ]
-   ],
-   [
-    [
-     "one",
-     "I",
-     "said"
-    ],
-    [
-     "And",
-     "I",
-     "said"
+     "school.",
+     "People"
     ]
    ],
    [
     [
      "today",
-     "who",
+     "and",
+     "to",
      "I"
     ],
     [
@@ -151,26 +99,26 @@
    ],
    [
     [
-     "amazing",
-     "it",
-     "is",
-     "an"
+     "patient",
+     "correct"
     ],
     [
-     "amazing.",
-     "It",
-     "is",
-     "an"
+     "patient,",
+     "correct?"
     ]
    ],
    [
     [
-     "alive",
-     "somebody"
+     "stressful",
+     "and",
+     "I",
+     "said"
     ],
     [
-     "alive.",
-     "Somebody"
+     "stressful?",
+     "And",
+     "I",
+     "said,"
     ]
    ]
   ]
@@ -207,9 +155,21 @@
     "G"
    ],
    [
-    "T1",
+    "T1a",
     815.18,
-    840.3,
+    818.9,
+    "T"
+   ],
+   [
+    "T1b",
+    819.58,
+    823.02,
+    "T"
+   ],
+   [
+    "T1c",
+    823.64,
+    840.55,
     "T"
    ],
    [
@@ -220,7 +180,7 @@
    ],
    [
     "T3",
-    878.86,
+    879.04,
     897.9,
     "T"
    ]
@@ -258,7 +218,88 @@
    ]
   ],
   "fix": {},
-  "drop": []
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "that",
+     "no",
+     "yes"
+    ],
+    [
+     "that?",
+     "Yes,"
+    ]
+   ],
+   [
+    [
+     "that",
+     "yes"
+    ],
+    [
+     "that?",
+     "Yes,"
+    ]
+   ],
+   [
+    [
+     "way",
+     "okay"
+    ],
+    [
+     "way."
+    ]
+   ],
+   [
+    [
+     "moment",
+     "the",
+     "decisions",
+     "already"
+    ],
+    [
+     "moment.",
+     "The",
+     "decision's",
+     "already"
+    ]
+   ],
+   [
+    [
+     "understand",
+     "right",
+     "all"
+    ],
+    [
+     "understand,",
+     "right?",
+     "All"
+    ]
+   ],
+   [
+    [
+     "election",
+     "it",
+     "relieves"
+    ],
+    [
+     "election,",
+     "it",
+     "relieves"
+    ]
+   ],
+   [
+    [
+     "life",
+     "saving",
+     "interventions"
+    ],
+    [
+     "life-saving",
+     "interventions"
+    ]
+   ]
+  ]
  },
  "eight": {
   "out": "SFDN_03_OneDonorEightLives_v1.mp4",

@@ -179,6 +179,22 @@ if not (os.path.exists(_vt) and json.load(open(_vt)).get('sig') == _sig):
     _sg, _ = _m.transcribe(_y, beam_size=5, language='en', word_timestamps=True, condition_on_previous_text=False)
     json.dump({'sig': _sig, 'w': [[w.start, w.end, w.word.strip()] for z in _sg for w in z.words]}, open(_vt, 'w'))
 _VW = json.load(open(_vt))['w']
+# Caption text from the punctuated, checked full-episode transcript, mapped onto the cuts (the reel-voice transcriber
+# sometimes returns no punctuation/lowercase). Words whose middle falls inside a kept segment are used; the reel's
+# own large-v3 transcript is still made and the finished file is re-transcribed in the gate.
+if CF.get('capsrc', 'master') == 'master':
+    _AW = [w for z in json.load(open(S + '/long/a1.json'))['segments'] for w in z['words']]
+    _VW = []; _KS = [(k, s['st'], s['en']) for k, s in enumerate(segs) if s['v']['cam'] != 'K']
+    for w0, w1, tx in _AW:          # each word goes to the kept piece it overlaps most (word timings are rough)
+        w1 = max(w1, w0 + 0.08)       # zero-length words ("I") would never overlap
+        ovs = [(min(w1, e) - max(w0, a), k, a, e) for k, a, e in _KS]
+        if not ovs: continue
+        bo, bk, ba, be = max(ovs)
+        if bo > min(0.06, 0.3 * (w1 - w0)):
+            for o_, k, a, e in ovs:      # the best piece + any piece that re-uses the same source take (a hook repeated later)
+                if k == bk or (o_ > 0 and abs(a - ba) < 0.3 and abs(e - be) < 0.5):
+                    t0 = off[k] / FPS + max(0, w0 - a); t1 = off[k] / FPS + (min(w1, e) - a); _VW.append([t0, max(t1, t0 + 0.05), tx.strip()])
+    _VW.sort()
 for i, (w0, w1, tx) in enumerate(_VW):
     for f_, t_ in CF.get('fix', {}).items():
         if tx.strip(',.?') == f_: _VW[i][2] = t_ + (tx[len(tx.rstrip(',.?')):] if t_[-1] not in ',.?' else '')
