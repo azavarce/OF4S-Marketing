@@ -22,7 +22,7 @@ def nfr(p): return int(subprocess.check_output(['ffprobe', '-v', 'error', '-coun
 TM = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
       "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 GRADE = {'T': "eq=brightness=0.02:contrast=1.05:saturation=1.04,curves=m='0/0 0.08/0.10 0.22/0.32 0.42/0.58 0.72/0.85 1/1',colorbalance=rm=0.03:bm=-0.02,unsharp=3:3:0.30",
-         'G': "eq=contrast=1.06:saturation=1.10,curves=m='0/0 0.5/0.52 1/1',colorbalance=rm=0.02:bm=-0.02,unsharp=3:3:0.30"}
+         'G': "eq=contrast=1.05:saturation=1.10:brightness=0.02,curves=m='0/0 0.2/0.23 0.5/0.56 0.8/0.84 1/1',colorbalance=rm=0.02:bm=-0.02,unsharp=3:3:0.30"}   # Joanne picked option C (a bit lighter)
 # ---------- framing: ONE locked crop per camera for the whole reel ----------
 HP = 0.20                                                            # head top at 20% of the frame on both cameras
 # crop height per camera: Tyree 1400 (Joanne: 'too much table on the client's side'; 1700 showed ~20% table), George 1700
