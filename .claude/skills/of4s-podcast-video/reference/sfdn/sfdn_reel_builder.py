@@ -26,7 +26,7 @@ GRADE = {'T': "eq=brightness=0.02:contrast=1.05:saturation=1.04,curves=m='0/0 0.
 # ---------- framing: ONE locked crop per camera for the whole reel ----------
 HP = 0.20                                                            # head top at 20% of the frame on both cameras
 # crop height per camera: Tyree 1400 (Joanne: 'too much table on the client's side'; 1700 showed ~20% table), George 1700
-CHS = {'T': 1400, 'G': 1400}; CWS = {c: int(h * 9 / 16) // 2 * 2 for c, h in CHS.items()}   # George matched to Tyree (Joanne)
+CHS = {'T': 1400, 'G': 1300}; CWS = {c: int(h * 9 / 16) // 2 * 2 for c, h in CHS.items()}   # George matched to Tyree (Joanne)
 HEADTOP = {'T': 1093, 'G': 1550}
 LOCK = {'T': dict(cam='T', cx=CF.get('tx', 860), top=HEADTOP['T']), 'G': dict(cam='G', cx=CF['gx'], top=HEADTOP['G'])}
 def crop_xy(v):

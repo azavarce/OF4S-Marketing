@@ -17,13 +17,13 @@ import collections, numpy as np, cv2
 
 
 class CupBlur:
-    def __init__(self, tpl_rgb, box, sigma=5, feather=3, search=60, min_score=0.55, look=8, band=(0.0, 1.0), shape=(0.06, 0.15, 0.05, 0.15)):
+    def __init__(self, tpl_rgb, box, sigma=4, feather=3, search=60, min_score=0.55, look=8, band=(0.0, 1.0), shape=(0.06, 0.15, 0.05, 0.15)):
         """tpl_rgb: HxWx3 crop of the cup; box: (x, y, w, h) where it sits in the reference frame (output coords).
         band: (top, bottom) fraction of the cup height to blur: ONLY the printed text/logo band.
         shape: (left inset at top, left inset at bottom, right inset at top, right inset at bottom) as fractions of the
         box width, so the mask follows the tapered outline of the cup and the blur never leaves the cup.
         Joanne (Nov 30): whole-cup sigma-20 blur 'too blurry'; then 'blur with the borders of the cup and make it very
-        subtle so it's not obvious' -> cup-shaped mask, sigma 5, 3 px feather inside the edge."""
+        subtle so it's not obvious' -> cup-shaped mask, sigma 5, 3 px feather inside the edge; then 'decrease the blur a bit: unreadable but not showing we blurred' -> sigma 4 (2.5-3 left 'That first sip feeling' readable)."""
         self.tg = cv2.cvtColor(cv2.resize(tpl_rgb, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
         self.x, self.y, self.w, self.h = box
         self.sigma, self.feather, self.search, self.min_score, self.look, self.band = sigma, feather, search, min_score, look, band
@@ -55,7 +55,7 @@ class CupBlur:
         if ax1 <= ax0 or ay1 <= ay0: return fr
         m = self.mask[ay0 - by:ay1 - by, ax0 - bx:ax1 - bx]
         # blur a larger area so the kernel has real context at the edges
-        e = 3 * self.sigma; ex0, ey0, ex1, ey1 = max(0, ax0 - e), max(0, ay0 - e), min(W, ax1 + e), min(H, ay1 + e)
+        e = int(3 * self.sigma) + 1; ex0, ey0, ex1, ey1 = max(0, ax0 - e), max(0, ay0 - e), min(W, ax1 + e), min(H, ay1 + e)
         bl = cv2.GaussianBlur(fr[ey0:ey1, ex0:ex1], (0, 0), self.sigma)[ay0 - ey0:ay1 - ey0, ax0 - ex0:ax1 - ex0]
         roi = fr[ay0:ay1, ax0:ax1].astype(np.float32)
         fr[ay0:ay1, ax0:ax1] = (roi * (1 - m) + bl.astype(np.float32) * m).astype(np.uint8)

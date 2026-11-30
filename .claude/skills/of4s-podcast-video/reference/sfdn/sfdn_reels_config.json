@@ -6,7 +6,7 @@
   "music_loop": 8.889,
   "beddb": 19,
   "tx": 830,
-  "gx": 1330,
+  "gx": 1390,
   "base": [
    [
     "H1",
@@ -180,7 +180,7 @@
   "music": "atlasaudio-background-smooth-512254.mp3",
   "beddb": 20,
   "tx": 830,
-  "gx": 1190,
+  "gx": 1250,
   "base": [
    [
     "H1",
@@ -265,7 +265,7 @@
   "music": "nastelbom-news-news-music-629329.mp3",
   "beddb": 21,
   "tx": 830,
-  "gx": 1240,
+  "gx": 1300,
   "base": [
    [
     "Qa",
@@ -356,7 +356,7 @@
   "music": "velariomusic-upbeat-chill-613805.mp3",
   "beddb": 20,
   "tx": 830,
-  "gx": 1270,
+  "gx": 1330,
   "base": [
    [
     "Qa",
@@ -435,7 +435,7 @@
   "music": "cut_nastelbom-cinematic-drive.mp3",
   "beddb": 22,
   "tx": 830,
-  "gx": 1290,
+  "gx": 1350,
   "base": [
    [
     "H1",
