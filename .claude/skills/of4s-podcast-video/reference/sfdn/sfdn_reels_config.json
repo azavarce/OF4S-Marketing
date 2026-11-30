@@ -1,0 +1,602 @@
+{
+ "kidney": {
+  "out": "SFDN_01_KidneyTransplant_v1.mp4",
+  "music": "nastelbom-motivation-motivation-background-617070.mp3",
+  "music_ss": 1.325,
+  "music_loop": 8.889,
+  "beddb": 19,
+  "tx": 830,
+  "gx": 1330,
+  "base": [
+   [
+    "H1",
+    252.65,
+    255.3,
+    "T"
+   ],
+   [
+    "K",
+    0,
+    0.3,
+    "K"
+   ],
+   [
+    "Qa",
+    184.22,
+    186.9,
+    "L"
+   ],
+   [
+    "Qb",
+    186.9,
+    194.44,
+    "G"
+   ],
+   [
+    "T1",
+    243.42,
+    278.8,
+    "T"
+   ],
+   [
+    "T2",
+    283.12,
+    297.64,
+    "T"
+   ],
+   [
+    "T3",
+    299.84,
+    306.52,
+    "T"
+   ],
+   [
+    "T4",
+    337.66,
+    356.7,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "invincible",
+    "you think you're",
+    "invincible"
+   ],
+   [
+    "kidney transplant",
+    "You actually are a",
+    "kidney transplant"
+   ],
+   [
+    "law school",
+    "I decided to go to",
+    "law school"
+   ],
+   [
+    "mortality",
+    "encountering",
+    "mortality"
+   ],
+   [
+    "14th year",
+    "I just celebrated my",
+    "14th year"
+   ],
+   [
+    "organ donor",
+    "to become an",
+    "organ donor"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "lead": "When",
+  "phrases": [
+   [
+    [
+     "I",
+     "know",
+     "some",
+     "a"
+    ],
+    [
+     "I",
+     "know",
+     "a"
+    ]
+   ],
+   [
+    [
+     "had",
+     "a",
+     "kidney"
+    ],
+    [
+     "had",
+     "kidney"
+    ]
+   ],
+   [
+    [
+     "invincible",
+     "sensible"
+    ],
+    [
+     "invincible."
+    ]
+   ],
+   [
+    [
+     "one",
+     "I",
+     "said"
+    ],
+    [
+     "And",
+     "I",
+     "said"
+    ]
+   ],
+   [
+    [
+     "today",
+     "who",
+     "I"
+    ],
+    [
+     "today.",
+     "I"
+    ]
+   ],
+   [
+    [
+     "amazing",
+     "it",
+     "is",
+     "an"
+    ],
+    [
+     "amazing.",
+     "It",
+     "is",
+     "an"
+    ]
+   ],
+   [
+    [
+     "alive",
+     "somebody"
+    ],
+    [
+     "alive.",
+     "Somebody"
+    ]
+   ]
+  ]
+ },
+ "myth": {
+  "out": "SFDN_02_DonationMyths_v1.mp4",
+  "music": "atlasaudio-background-smooth-512254.mp3",
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1190,
+  "base": [
+   [
+    "H1",
+    868.52,
+    872.4,
+    "T"
+   ],
+   [
+    "K",
+    0,
+    0.3,
+    "K"
+   ],
+   [
+    "Qa",
+    791.86,
+    801.6,
+    "L"
+   ],
+   [
+    "Qb",
+    801.6,
+    811.5,
+    "G"
+   ],
+   [
+    "T1",
+    815.18,
+    840.3,
+    "T"
+   ],
+   [
+    "T2",
+    868.52,
+    872.4,
+    "T"
+   ],
+   [
+    "T3",
+    878.86,
+    897.9,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "after death",
+    "donation happens",
+    "after death"
+   ],
+   [
+    "registered organ donor",
+    "I'm already a",
+    "registered organ donor"
+   ],
+   [
+    "every single family",
+    "approaches",
+    "every single family"
+   ],
+   [
+    "the pressure",
+    "relieves the family",
+    "the pressure"
+   ],
+   [
+    "one of the myths",
+    "that's",
+    "one of the myths"
+   ],
+   [
+    "save your life",
+    "any and everything to",
+    "save your life"
+   ]
+  ],
+  "fix": {},
+  "drop": []
+ },
+ "eight": {
+  "out": "SFDN_03_OneDonorEightLives_v1.mp4",
+  "music": "nastelbom-news-news-music-629329.mp3",
+  "beddb": 21,
+  "tx": 830,
+  "gx": 1240,
+  "base": [
+   [
+    "Qa",
+    1087.24,
+    1090.0,
+    "G"
+   ],
+   [
+    "Qb",
+    1090.0,
+    1092.0,
+    "L"
+   ],
+   [
+    "Qc",
+    1092.0,
+    1096.4,
+    "G"
+   ],
+   [
+    "Qd",
+    1096.4,
+    1097.1,
+    "L"
+   ],
+   [
+    "T1",
+    1097.4,
+    1109.12,
+    "T"
+   ],
+   [
+    "T2",
+    1109.42,
+    1148.98,
+    "T"
+   ],
+   [
+    "T3",
+    1150.94,
+    1159.75,
+    "T"
+   ],
+   [
+    "T4",
+    1199.84,
+    1226.4,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "one person too many",
+    "that's",
+    "one person too many"
+   ],
+   [
+    "down to zero",
+    "all the way",
+    "down to zero"
+   ],
+   [
+    "eight lives",
+    "save up to",
+    "eight lives"
+   ],
+   [
+    "15 people",
+    "every single day,",
+    "15 people"
+   ],
+   [
+    "during the time",
+    "somebody will pass away",
+    "during the time"
+   ],
+   [
+    "grief and gratitude",
+    "where",
+    "grief and gratitude"
+   ]
+  ],
+  "fix": {},
+  "drop": []
+ },
+ "partner": {
+  "out": "SFDN_04_WorkWithGeorge_v1.mp4",
+  "music": "velariomusic-upbeat-chill-613805.mp3",
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1270,
+  "base": [
+   [
+    "Qa",
+    1308.3,
+    1310.0,
+    "L"
+   ],
+   [
+    "Qb",
+    1310.0,
+    1313.0,
+    "G"
+   ],
+   [
+    "T1",
+    1313.0,
+    1320.02,
+    "T"
+   ],
+   [
+    "T2",
+    1331.97,
+    1360.3,
+    "T"
+   ],
+   [
+    "T3",
+    1367.47,
+    1369.45,
+    "T"
+   ],
+   [
+    "T4",
+    1370.5,
+    1396.2,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "George and his team",
+    "work with",
+    "George and his team"
+   ],
+   [
+    "wonderful partner",
+    "have been a",
+    "wonderful partner"
+   ],
+   [
+    "gray shell",
+    "kind of a",
+    "gray shell"
+   ],
+   [
+    "pods",
+    "some of the",
+    "pods"
+   ],
+   [
+    "serious work",
+    "we do very",
+    "serious work"
+   ],
+   [
+    "next level",
+    "just are",
+    "next level"
+   ]
+  ],
+  "fix": {},
+  "drop": []
+ },
+ "office": {
+  "out": "SFDN_05_NotJustCubicles_v1.mp4",
+  "music": "cut_nastelbom-cinematic-drive.mp3",
+  "beddb": 22,
+  "tx": 830,
+  "gx": 1290,
+  "base": [
+   [
+    "H1",
+    1503.6,
+    1507.6,
+    "T"
+   ],
+   [
+    "K",
+    0,
+    0.3,
+    "K"
+   ],
+   [
+    "Ga",
+    1397.98,
+    1402.3,
+    "L"
+   ],
+   [
+    "Gb",
+    1402.3,
+    1403.7,
+    "G"
+   ],
+   [
+    "Gc",
+    1403.7,
+    1408.7,
+    "L"
+   ],
+   [
+    "Gd",
+    1408.7,
+    1410.2,
+    "G"
+   ],
+   [
+    "Ge",
+    1410.2,
+    1414.7,
+    "L"
+   ],
+   [
+    "Gf",
+    1414.7,
+    1416.6,
+    "G"
+   ],
+   [
+    "Gg",
+    1416.6,
+    1418.2,
+    "L"
+   ],
+   [
+    "Gh",
+    1418.2,
+    1423.7,
+    "G"
+   ],
+   [
+    "Gi",
+    1423.7,
+    1424.4,
+    "L"
+   ],
+   [
+    "Gj",
+    1425.4,
+    1427.2,
+    "L"
+   ],
+   [
+    "Gk",
+    1427.2,
+    1431.5,
+    "G"
+   ],
+   [
+    "Gl",
+    1431.5,
+    1433.6,
+    "L"
+   ],
+   [
+    "Gm",
+    1433.6,
+    1437.0,
+    "G"
+   ],
+   [
+    "Gn",
+    1437.0,
+    1438.3,
+    "L"
+   ],
+   [
+    "Go",
+    1438.56,
+    1442.6,
+    "L"
+   ],
+   [
+    "Gp",
+    1442.6,
+    1444.5,
+    "G"
+   ],
+   [
+    "Gq",
+    1444.5,
+    1446.4,
+    "L"
+   ],
+   [
+    "T1",
+    1479.85,
+    1489.27,
+    "T"
+   ],
+   [
+    "T2",
+    1508.1,
+    1520.34,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "life and death",
+    "the intersection of",
+    "life and death"
+   ],
+   [
+    "cubicles",
+    "fully packed with",
+    "cubicles"
+   ],
+   [
+    "feel at home",
+    "we want them to",
+    "feel at home"
+   ],
+   [
+    "work environment",
+    "cares about the",
+    "work environment"
+   ],
+   [
+    "three principles",
+    "guided by",
+    "three principles"
+   ],
+   [
+    "makes a difference",
+    "it",
+    "makes a difference"
+   ]
+  ],
+  "fix": {},
+  "drop": []
+ }
+}
