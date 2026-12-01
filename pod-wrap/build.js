@@ -27,7 +27,7 @@ await p.pdf({path:'pod-side-decal_73.0x30in_PRINT.pdf',width:W+'in',height:H+'in
 await p.setContent(mock,{waitUntil:'networkidle'});await p.screenshot({path:'pod-side-mockup.png',fullPage:true});
 await b.close();})();
 // full side panel with background + 1in bleed
-(async()=>{const B=1,PH=81.9;
+(async()=>{const B=2,PH=81.9;
 const full=`<html><head>${head}</head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W+2*B}in" height="${PH+2*B}in" viewBox="${-B} ${-B} ${W+2*B} ${PH+2*B}"><rect x="${-B}" y="${-B}" width="${W+2*B}" height="${PH+2*B}" fill="#2a2a2a"/><g transform="translate(0,${PH-H})">${band(false)}<rect x="${-B}" y="${H-6.25}" width="${B}" height="1.25" fill="${O}"/><rect x="${W}" y="${H-6.25}" width="${B}" height="1.25" fill="${O}"/></g></svg></body></html>`;
 const b=await chromium.launch();const p=await b.newPage();await p.setContent(full,{waitUntil:'networkidle'});
-await p.pdf({path:'pod-side-FULL-PANEL_73.0x81.9in_+1in-bleed_PRINT.pdf',width:(W+2*B)+'in',height:(PH+2*B)+'in',printBackground:true});await b.close();})();
+await p.pdf({path:'pod-side-FULL-PANEL_73.0x81.9in_+2in-bleed_PRINT.pdf',width:(W+2*B)+'in',height:(PH+2*B)+'in',printBackground:true});await b.close();})();
