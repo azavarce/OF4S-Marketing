@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const O='#F26A1B';
 // logo mark: rounded square with inner cutout
 const rr=(x,y,w,h,r)=>`M${x+r},${y} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 -${r},${r} h-${w-2*r} a${r},${r} 0 0 1 -${r},-${r} v-${h-2*r} a${r},${r} 0 0 1 ${r},-${r}z`;
-const mark=(x,y,s,c)=>{return `<path fill-rule="evenodd" fill="${c}" d="${rr(x,y,s,s,s*.36)} ${rr(x+s*.21,y+s*.21,s*.58,s*.58,s*.12)}"/>`;};
+const mark=(x,y,s,c)=>{return `<path fill-rule="evenodd" fill="${c}" d="${rr(x,y,s,s,s*.36)} ${rr(x+s*.15,y+s*.15,s*.7,s*.7,s*.2)}"/>`;};
 const QR=require('fs').readFileSync('qr.txt','utf8').trim().split('|');
 const qr=(x,y,s)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#fff"/><g transform="translate(${x},${y}) scale(${s/QR[1]})" fill="#000">${QR[0]}</g>`;
 const old=(x,y,s)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#fff"/><rect x="${x+.4}" y="${y+.4}" width="${s-.8}" height="${s-.8}" fill="none" stroke="#999" stroke-width=".08" stroke-dasharray=".3 .2"/><text x="${x+s/2}" y="${y+s/2-.3}" font-size=".9" text-anchor="middle" fill="#666" font-weight="700">QR CODE</text><text x="${x+s/2}" y="${y+s/2+.9}" font-size=".6" text-anchor="middle" fill="#666">website URL needed</text>`;
