@@ -26,8 +26,8 @@ await p.setContent(print,{waitUntil:'networkidle'});
 await p.pdf({path:'pod-side-decal_73.0x30in_PRINT.pdf',width:W+'in',height:H+'in',printBackground:true});
 await p.setContent(mock,{waitUntil:'networkidle'});await p.screenshot({path:'pod-side-mockup.png',fullPage:true});
 await b.close();})();
-// full side panel with background + 1in bleed
-(async()=>{const B=2,PH=81.9;
-const full=`<html><head>${head}</head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W+2*B}in" height="${PH+2*B}in" viewBox="${-B} ${-B} ${W+2*B} ${PH+2*B}"><rect x="${-B}" y="${-B}" width="${W+2*B}" height="${PH+2*B}" fill="#2a2a2a"/><g transform="translate(0,${PH-H})">${band(false)}<rect x="${-B}" y="${H-6.25}" width="${B}" height="1.25" fill="${O}"/><rect x="${W}" y="${H-6.25}" width="${B}" height="1.25" fill="${O}"/></g></svg></body></html>`;
+// full side panel: covers the whole pod side (74.8 x 90.6) + 2in bleed; design anchored to bottom, extra background on top
+(async()=>{const B=2,FW=74.8,PH=90.6,ox=(FW-W)/2,bb=(PH-81.9)/2;
+const full=`<html><head>${head}</head><body><svg xmlns="http://www.w3.org/2000/svg" width="${FW+2*B}in" height="${PH+2*B}in" viewBox="${-B} ${-B} ${FW+2*B} ${PH+2*B}"><rect x="${-B}" y="${-B}" width="${FW+2*B}" height="${PH+2*B}" fill="#2a2a2a"/><rect x="${-B}" y="${PH-bb-6.25}" width="${FW+2*B}" height="1.25" fill="${O}"/><g transform="translate(${ox},${PH-bb-H})">${band(false)}</g></svg></body></html>`;
 const b=await chromium.launch();const p=await b.newPage();await p.setContent(full,{waitUntil:'networkidle'});
-await p.pdf({path:'pod-side-FULL-PANEL_73.0x81.9in_+2in-bleed_PRINT.pdf',width:(W+2*B)+'in',height:(PH+2*B)+'in',printBackground:true});await b.close();})();
+await p.pdf({path:'pod-side-FULL-PANEL_74.8x90.6in_+2in-bleed_PRINT.pdf',width:(FW+2*B)+'in',height:(PH+2*B)+'in',printBackground:true});await b.close();})();
