@@ -7,7 +7,7 @@ import json, subprocess, os, sys, numpy as np
 from scipy.io import wavfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 S = sys.argv[1]; RN = sys.argv[2]; STEP = sys.argv[3] if len(sys.argv) > 3 else 'all'
-sys.path.insert(0, S + '/tools'); from cupblur import CupBlur
+sys.path.insert(0, S + '/tools'); from cupblur import CupBlur; from cablepatch import CablePatch
 CF = json.load(open(S + '/sfdn_reels.json'))[RN]
 R = S + '/nr/' + RN; os.makedirs(R, exist_ok=True)
 FPS = 30; SR = 48000; SPF = SR // FPS
@@ -21,8 +21,9 @@ def nfr(p): return int(subprocess.check_output(['ffprobe', '-v', 'error', '-coun
 # ---------- grade (HDR->SDR first, then per-camera correction; same on every reel) ----------
 TM = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
       "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
-GRADE = {'T': "eq=brightness=0.02:contrast=1.05:saturation=1.04,curves=m='0/0 0.08/0.10 0.22/0.32 0.42/0.58 0.72/0.85 1/1',colorbalance=rm=0.03:bm=-0.02,unsharp=3:3:0.30",
-         'G': "eq=contrast=1.05:saturation=1.10:brightness=0.02,curves=m='0/0 0.2/0.23 0.5/0.56 0.8/0.84 1/1',colorbalance=rm=0.02:bm=-0.02,unsharp=3:3:0.30"}   # Joanne picked option C (a bit lighter)
+# Tyree: light temporal denoise BEFORE the lift, softer shadow lift, no sharpening (Joanne: brightening showed noise; picked option F)
+GRADE = {'T': "hqdn3d=2:1.5:6:4.5,eq=brightness=0.02:contrast=1.05:saturation=1.04,curves=m='0/0 0.08/0.09 0.22/0.29 0.42/0.54 0.72/0.83 1/1',colorbalance=rm=0.03:bm=-0.02",
+         'G': "eq=contrast=1.05:saturation=1.10:brightness=0.02,curves=m='0/0 0.2/0.23 0.5/0.56 0.8/0.84 1/1',colorbalance=rm=0.02:bm=-0.02"}   # Joanne picked option C (a bit lighter); no sharpening (matches Tyree)
 # ---------- framing: ONE locked crop per camera for the whole reel ----------
 HP = 0.20                                                            # head top at 20% of the frame on both cameras
 # crop height per camera: Tyree 1400 (Joanne: 'too much table on the client's side'; 1700 showed ~20% table), George 1700
@@ -101,8 +102,9 @@ def render(v, t0, nf, out, blur_log):
             yield np.frombuffer(b, np.uint8).reshape(1920, 1080, 3).copy()
     cb = CUPS[v['cam']]
     tracker = CupBlur(cb['tpl'], cb['box'], band=cb['band'], shape=cb['shape']) if cb else None
+    src_frames = (CABLE.apply(f_) for f_ in frames()) if (v['cam'] == 'T' and CABLE) else frames()   # TV cable painted out (Joanne)
     n = 0
-    for fr in (tracker.run(frames()) if tracker else frames()):
+    for fr in (tracker.run(src_frames) if tracker else src_frames):
         enc.stdin.write(fr.tobytes()); n += 1
     enc.stdin.close(); enc.wait(); dec.wait()
     if tracker: blur_log.append((out, tracker.n, tracker.low, [round(c, 1) for c in tracker.track[0]] if tracker.track else None))
@@ -128,6 +130,9 @@ for cam in ('T', 'G'):
     shape = ((x + L0 * w - bx0) / cw_, (x + L1 * w - bx0) / cw_, 0.0 if x + w > 1080 else R0 * w / cw_, 0.0 if x + w > 1080 else R1 * w / cw_)
     CUPS[cam] = dict(tpl=fr[by0:by1, bx0:bx1].copy(), box=(bx0, by0, cw_, ch_), band=band, shape=shape)
     Image.fromarray(fr).resize((540, 960)).save(f"{R}/ref_{cam}.jpg"); print('cup', cam, (bx0, by0, bx1 - bx0, by1 - by0))
+CABLE = None
+_ft = next((s for s in segs if s['v']['cam'] == 'T'), None)
+if _ft: CABLE = CablePatch(ref_frame(_ft['v'], _ft['st'] + 0.2))   # static patch, built once per reel from Tyree's locked crop
 
 if STEP == 'sheet':      # pre-render check: one graded + cup-blurred frame per shot (framing, lighting, blur)
     tiles = []
@@ -135,6 +140,7 @@ if STEP == 'sheet':      # pre-render check: one graded + cup-blurred frame per 
         if s['v']['cam'] == 'K': continue
         if k > 0 and segs[k - 1]['en'] == s['st'] and segs[k - 1]['v']['cam'] == s['v']['cam']: continue
         fr = ref_frame(s['v'], (s['st'] + s['en']) / 2); cb = CUPS[s['v']['cam']]
+        if s['v']['cam'] == 'T' and CABLE: fr = CABLE.apply(fr)
         if cb: fr = next(CupBlur(cb['tpl'], cb['box'], band=cb['band'], shape=cb['shape']).run(iter([fr])))
         im = Image.fromarray(fr).resize((270, 480)); ImageDraw.Draw(im).text((6, 6), f"{s['name']} {s['st']:.1f}", fill=(255, 255, 0)); tiles.append(im)
     W = 8; sh = Image.new('RGB', (W * 270, ((len(tiles) + W - 1) // W) * 480))
