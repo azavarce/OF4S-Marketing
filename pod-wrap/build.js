@@ -9,9 +9,9 @@ const old=(x,y,s)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#ff
 // band artwork in inches, width 73.0, height 18 (bottom of side panel)
 const W=73,H=30;
 const band=(bg)=>`${bg?`<rect width="${W}" height="${H}" fill="#2a2a2a"/>`:''}
-${mark(7,4,11,O)}
+<g transform="translate(-1,0)">${mark(7,4,11,O)}
 <path fill="#fff" d="${require('fs').readFileSync('text.txt','utf8')}"/>
-${qr(57,4,11)}
+${qr(57,4,11)}</g>
 <rect x="0" y="${H-6.25}" width="${W}" height="1.25" fill="${O}"/>`;
 const head=`<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=block" rel="stylesheet"><style>@page{margin:0}body{margin:0}svg{display:block;font-family:Inter,Arial,sans-serif}</style>`;
 const print=`<html><head>${head}</head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}in" height="${H}in" viewBox="0 0 ${W} ${H}">${band(false)}</svg></body></html>`;
