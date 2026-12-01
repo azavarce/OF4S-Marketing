@@ -29,7 +29,14 @@ HP = 0.20                                                            # head top 
 # crop height per camera: Tyree 1400 (Joanne: 'too much table on the client's side'; 1700 showed ~20% table), George 1700
 CHS = {'T': 1400, 'G': 1300}; CWS = {c: int(h * 9 / 16) // 2 * 2 for c, h in CHS.items()}   # George matched to Tyree (Joanne)
 HEADTOP = {'T': 1093, 'G': 1550}
-LOCK = {'T': dict(cam='T', cx=CF.get('tx', 860), top=HEADTOP['T']), 'G': dict(cam='G', cx=CF['gx'], top=HEADTOP['G'])}
+LOCK = {'T': dict(cam='T', cx=CF.get('tx', 860), top=HEADTOP['T']), 'G': dict(cam='G', cx=CF['gx'], top=HEADTOP['G']), 'S': dict(cam='S')}
+# SPLIT SCREEN 'S' (George top, Tyree bottom, 6 px navy seam): used while George talks but looks down at the table
+# (Joanne: never show Tyree while George asks). Halves are 1080x960; crops chosen so no Starbucks logo and no TV cable
+# are in frame: Tyree x 560-1620 (cable is left of 560, cup below 1872); George x sgx0..sgx0+1100 (cups start at 1640).
+SPLIT = {'T': (560, 905, 1060, 942), 'G': (CF.get('sgx0', 500), 1354, 1100, 978)}
+def vf_half(cam):
+    x0, y0, w, h = SPLIT[cam]
+    return f"setpts=PTS-STARTPTS,fps=30,crop={w}:{h}:{x0}:{y0},scale=1080:960:flags=lanczos,{TM},{GRADE[cam]},format=rgb24"
 def crop_xy(v):
     CH, CW = CHS[v['cam']], CWS[v['cam']]
     x0 = int(min(max(v['cx'] - CW / 2, 0), 2160 - CW)); y0 = int(min(max(v['top'] - HP * CH, 0), 3840 - CH)); return x0, y0
@@ -91,6 +98,7 @@ ENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420
 
 def render(v, t0, nf, out, blur_log):
     """decode+crop+grade one camera from master time t0, blur the cup, encode exactly nf frames"""
+    if v['cam'] == 'S': return render_split(t0, nf, out)
     src, ss = (TYR, t0) if v['cam'] == 'T' else (GEO, OG(t0))
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f"{ss:.4f}", '-t', f"{nf / FPS + 0.5:.3f}", '-i', src, '-vf', vf(v), '-frames:v', str(nf),
                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
@@ -110,9 +118,30 @@ def render(v, t0, nf, out, blur_log):
     if tracker: blur_log.append((out, tracker.n, tracker.low, [round(c, 1) for c in tracker.track[0]] if tracker.track else None))
     return n
 
+def _half_dec(cam, t0, nf):
+    src, ss = (TYR, t0) if cam == 'T' else (GEO, OG(t0))
+    return subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f"{ss:.4f}", '-t', f"{nf / FPS + 0.5:.3f}", '-i', src, '-vf', vf_half(cam), '-frames:v', str(nf),
+                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+def render_split(t0, nf, out):
+    dg, dt = _half_dec('G', t0, nf), _half_dec('T', t0, nf); n = 0; HB = 1080 * 960 * 3
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-'] + ENC + [out], stdin=subprocess.PIPE)
+    while True:
+        a, b = dg.stdout.read(HB), dt.stdout.read(HB)
+        if len(a) < HB or len(b) < HB: break
+        fr = np.vstack([np.frombuffer(a, np.uint8).reshape(960, 1080, 3), np.frombuffer(b, np.uint8).reshape(960, 1080, 3)]).copy(); fr[957:963] = (21, 39, 63)
+        enc.stdin.write(fr.tobytes()); n += 1
+    enc.stdin.close(); enc.wait(); dg.wait(); dt.wait(); return n
+
 # cup template per camera for this reel: from a reference frame at the camera's first shot, same crop + grade
-CUPS = {'T': None, 'G': None}
+CUPS = {'T': None, 'G': None, 'S': None}
 def ref_frame(v, t):
+    if v['cam'] == 'S':
+        hs = []
+        for cam in ('G', 'T'):
+            src, ss = (TYR, t) if cam == 'T' else (GEO, OG(t))
+            b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{ss:.3f}", '-i', src, '-vf', vf_half(cam), '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+            hs.append(np.frombuffer(b, np.uint8).reshape(960, 1080, 3))
+        fr = np.vstack(hs).copy(); fr[957:963] = (21, 39, 63); return fr
     src, ss = (TYR, t) if v['cam'] == 'T' else (GEO, OG(t))
     b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{ss:.3f}", '-i', src, '-vf', vf(v), '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     return np.frombuffer(b, np.uint8).reshape(1920, 1080, 3).copy()
@@ -340,7 +369,7 @@ def cap_img(g, sc, show_big):
             q = W * 0.70 / tw; parts = [(t, int(sz * q), wt, c) for t, sz, wt, c in parts]; ws_ = [d.textlength(t, font=F(wt, sz)) for t, sz, wt, c in parts]; tw = sum(ws_)
         rows.append((parts, ws_, tw, max(p[1] for p in parts)))
     bh = sum(max(p[1] for p in r) * 1.02 for r in full)
-    top = min(H * 0.62 - bh / 2, H * 0.70 - bh)
+    top = 960 - bh / 2 - 12 if g['cam'] == 'S' else min(H * 0.62 - bh / 2, H * 0.70 - bh)   # split screen: on the seam
     y = top; items = []
     for parts, ws_, tw, lh in rows:
         x = (W - tw) / 2
@@ -422,7 +451,7 @@ if STEP in ('all', 'audio'):
     t_ = np.arange(len(bed)) / SR; TE = TOTALF / FPS
     KB = [k for k, s in enumerate(segs) if s['v']['cam'] == 'K']
     # duck -5 dB once the host's question/story ends and Tyree starts answering (Joanne, Martinez-Cid)
-    DT = next((off[k] / FPS for k in range(1, len(segs)) if segs[k]['v'].get('role') == 'T' and segs[k - 1]['v'].get('role') in ('G', 'L')), 0); DD = 10 ** (-5 / 20)
+    DT = next((off[k] / FPS for k in range(1, len(segs)) if segs[k]['v'].get('role') == 'T' and segs[k - 1]['v'].get('role') in ('G', 'L', 'S')), 0); DD = 10 ** (-5 / 20)
     if KB:
         tB = off[KB[0]] / FPS; tBe = tB + segs[KB[0]]['nf'] / FPS
         pts = [0, 0.3, tB + 0.15, tBe + 0.4] + ([DT, DT + 0.5] if DT > tBe + 0.4 else []) + [TE - 1.2, TE]
@@ -433,7 +462,7 @@ if STEP in ('all', 'audio'):
     if KB: put(fade(sw[:int(0.45 * SR)], 0.01, 0.12), tB - 0.08, G(sw, 0.12))   # soft swoosh only on the whip (Joanne disliked whoosh+hit)
     for k in range(1, len(segs)):     # soft swoosh on each camera switch
         c0, c1 = segs[k - 1]['v']['cam'], segs[k]['v']['cam']
-        if c0 != c1 and 'K' not in (c0, c1) and 'L' not in (segs[k - 1]['v'].get('role'), segs[k]['v'].get('role')): put(sw, off[k] / FPS - 0.18, G(sw, 0.10))
+        if c0 != c1 and 'K' not in (c0, c1) and not {'L', 'S'} & {segs[k - 1]['v'].get('role'), segs[k]['v'].get('role')}: put(sw, off[k] / FPS - 0.18, G(sw, 0.10))
     y = voice + mix; I = lufs(y); y *= 10 ** ((-14 - I) / 20); print('mix LUFS', I, flush=True)
     wavfile.write(R + '/mix.wav', SR, y.astype(np.float32))
     run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/mix.wav', '-af', 'alimiter=limit=0.72:attack=1:release=60:level=false', '-c:a', 'pcm_s16le', R + '/mix_final.wav'])
