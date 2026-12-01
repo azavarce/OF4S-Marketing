@@ -108,7 +108,7 @@ def render(v, t0, nf, out, blur_log):
             b = dec.stdout.read(1080 * 1920 * 3)
             if len(b) < 1080 * 1920 * 3: return
             yield np.frombuffer(b, np.uint8).reshape(1920, 1080, 3).copy()
-    cb = CUPS[v['cam']]
+    cb = cups_for(v['cam'], t0)
     tracker = CupBlur(cb['tpl'], cb['box'], band=cb['band'], shape=cb['shape']) if cb else None
     src_frames = (CABLE.apply(f_) for f_ in frames()) if (v['cam'] == 'T' and CABLE) else frames()   # TV cable painted out (Joanne)
     n = 0
@@ -133,7 +133,9 @@ def render_split(t0, nf, out):
     enc.stdin.close(); enc.wait(); dg.wait(); dt.wait(); return n
 
 # cup template per camera for this reel: from a reference frame at the camera's first shot, same crop + grade
-CUPS = {'T': None, 'G': None, 'S': None}
+CUPS = {}   # (cam, period) -> template etc. A cup that is moved (Tyree ~1330 s) or a camera that is moved (George 447 s) gets its own reference
+def period(cam, t): return (0 if t < 1330 else 1) if cam == 'T' else (0 if t < 447 else 1)
+def cups_for(cam, t): return CUPS.get((cam, period(cam, t)))
 def ref_frame(v, t):
     if v['cam'] == 'S':
         hs = []
@@ -146,19 +148,22 @@ def ref_frame(v, t):
     b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{ss:.3f}", '-i', src, '-vf', vf(v), '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     return np.frombuffer(b, np.uint8).reshape(1920, 1080, 3).copy()
 for cam in ('T', 'G'):
-    first = next((s for s in segs if s['v']['cam'] == cam), None)
-    if not first: continue
-    x, y, w, h = cup_out(first['v'], first['st'])
+  for pr in (0, 1):
+    cand = [s for s in segs if s['v']['cam'] == cam and period(cam, s['st']) == pr]
+    if not cand: continue
+    first = max(cand, key=lambda s: s['en'] - s['st'])           # longest shot: the cup is settled there (not mid-lift)
+    t_ref = (first['st'] + first['en']) / 2
+    x, y, w, h = cup_out(first['v'], t_ref)
     bx0, by0, bx1, by1 = max(0, x), max(0, y), min(1080, x + w), min(1920, y + h)
-    if bx1 - bx0 < 20 or by1 - by0 < 20: print('cup not in frame for', cam); continue
-    fr = ref_frame(first['v'], first['st'] + 0.2)
+    if bx1 - bx0 < 20 or by1 - by0 < 20: print('cup not in frame for', cam, pr); continue
+    fr = ref_frame(first['v'], t_ref)
     bx0, by0, bx1, by1 = int(bx0), int(by0), int(bx1), int(by1)
     # band/outline are fractions of the FULL cup; convert to the part inside the frame (tight crops cut the cup at the frame edge)
     cw_, ch_ = bx1 - bx0, by1 - by0; b0, b1 = BAND[cam]; L0, L1, R0, R1 = SHAPE[cam]
     band = ((y + b0 * h - by0) / ch_, (y + b1 * h - by0) / ch_)
     shape = ((x + L0 * w - bx0) / cw_, (x + L1 * w - bx0) / cw_, 0.0 if x + w > 1080 else R0 * w / cw_, 0.0 if x + w > 1080 else R1 * w / cw_)
-    CUPS[cam] = dict(tpl=fr[by0:by1, bx0:bx1].copy(), box=(bx0, by0, cw_, ch_), band=band, shape=shape)
-    Image.fromarray(fr).resize((540, 960)).save(f"{R}/ref_{cam}.jpg"); print('cup', cam, (bx0, by0, bx1 - bx0, by1 - by0))
+    CUPS[(cam, pr)] = dict(tpl=fr[by0:by1, bx0:bx1].copy(), box=(bx0, by0, cw_, ch_), band=band, shape=shape)
+    Image.fromarray(fr).resize((540, 960)).save(f"{R}/ref_{cam}{pr}.jpg"); print('cup', cam, pr, round(t_ref, 1), (bx0, by0, bx1 - bx0, by1 - by0))
 CABLE = None
 _ft = next((s for s in segs if s['v']['cam'] == 'T'), None)
 if _ft: CABLE = CablePatch(ref_frame(_ft['v'], _ft['st'] + 0.2))   # static patch, built once per reel from Tyree's locked crop
@@ -168,7 +173,7 @@ if STEP == 'sheet':      # pre-render check: one graded + cup-blurred frame per 
     for k, s in enumerate(segs):
         if s['v']['cam'] == 'K': continue
         if k > 0 and segs[k - 1]['en'] == s['st'] and segs[k - 1]['v']['cam'] == s['v']['cam']: continue
-        fr = ref_frame(s['v'], (s['st'] + s['en']) / 2); cb = CUPS[s['v']['cam']]
+        fr = ref_frame(s['v'], (s['st'] + s['en']) / 2); cb = cups_for(s['v']['cam'], s['st'])
         if s['v']['cam'] == 'T' and CABLE: fr = CABLE.apply(fr)
         if cb: fr = next(CupBlur(cb['tpl'], cb['box'], band=cb['band'], shape=cb['shape']).run(iter([fr])))
         im = Image.fromarray(fr).resize((270, 480)); ImageDraw.Draw(im).text((6, 6), f"{s['name']} {s['st']:.1f}", fill=(255, 255, 0)); tiles.append(im)

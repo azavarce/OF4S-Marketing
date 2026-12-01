@@ -29,7 +29,7 @@ class CupBlur:
         self.sigma, self.feather, self.search, self.min_score, self.look, self.band = sigma, feather, search, min_score, look, band
         self.low = 0; self.n = 0; self.track = []
         W, H = int(self.w), int(self.h); m = np.zeros((H, W), np.float32)
-        L0, L1, R0, R1 = shape; y0, y1 = int(band[0] * H), int(band[1] * H)
+        L0, L1, R0, R1 = shape; y0, y1 = max(0, int(band[0] * H)), min(H, int(band[1] * H))   # band can run past a frame-cut cup
         for yy in range(y0, y1):
             f = yy / H; l = int(W * (L0 + (L1 - L0) * f)) + feather; r = int(W * (1 - (R0 + (R1 - R0) * f))) - feather
             if r > l: m[yy, l:r] = 1.0

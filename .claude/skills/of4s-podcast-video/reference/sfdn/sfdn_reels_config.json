@@ -306,11 +306,11 @@
   "music": "nastelbom-news-news-music-629329.mp3",
   "beddb": 21,
   "tx": 830,
-  "gx": 1300,
+  "gx": 1160,
   "base": [
    [
     "Qa",
-    1087.24,
+    1087.46,
     1090.0,
     "G"
    ],
@@ -343,12 +343,6 @@
     1150.94,
     1159.75,
     "T"
-   ],
-   [
-    "T4",
-    1199.84,
-    1226.4,
-    "T"
    ]
   ],
   "hl": [
@@ -376,22 +370,218 @@
     "during the time",
     "somebody will pass away",
     "during the time"
-   ],
-   [
-    "grief and gratitude",
-    "where",
-    "grief and gratitude"
    ]
   ],
   "fix": {},
-  "drop": []
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "organ",
+     "is",
+     "miami",
+     "being",
+     "having"
+    ],
+    [
+     "Is",
+     "Miami",
+     "being,",
+     "having"
+    ]
+   ],
+   [
+    [
+     "is",
+     "miami",
+     "being",
+     "having"
+    ],
+    [
+     "Is",
+     "Miami",
+     "being,",
+     "having"
+    ]
+   ],
+   [
+    [
+     "2",
+     "000"
+    ],
+    [
+     "2,000"
+    ]
+   ],
+   [
+    [
+     "list",
+     "is",
+     "that",
+     "above",
+     "average",
+     "is",
+     "that"
+    ],
+    [
+     "list,",
+     "is",
+     "that",
+     "above",
+     "average?",
+     "Is",
+     "that"
+    ]
+   ],
+   [
+    [
+     "size",
+     "or",
+     "what's",
+     "you",
+     "know",
+     "what",
+     "i",
+     "honestly",
+     "i"
+    ],
+    [
+     "size,",
+     "or",
+     "what's\u2026",
+     "You",
+     "know",
+     "what,",
+     "I",
+     "honestly,",
+     "I"
+    ]
+   ],
+   [
+    [
+     "that",
+     "what",
+     "i",
+     "say",
+     "is",
+     "i",
+     "mean",
+     "even"
+    ],
+    [
+     "that.",
+     "What",
+     "I",
+     "say",
+     "is,",
+     "I",
+     "mean,",
+     "even"
+    ]
+   ],
+   [
+    [
+     "many",
+     "yeah",
+     "and"
+    ],
+    [
+     "many.",
+     "Yeah,",
+     "and"
+    ]
+   ],
+   [
+    [
+     "people",
+     "okay",
+     "what"
+    ],
+    [
+     "people.",
+     "What"
+    ]
+   ],
+   [
+    [
+     "zero",
+     "okay",
+     "because"
+    ],
+    [
+     "zero,",
+     "because"
+    ]
+   ],
+   [
+    [
+     "staggering",
+     "number",
+     "one",
+     "if"
+    ],
+    [
+     "staggering.",
+     "Number",
+     "one,",
+     "if"
+    ]
+   ],
+   [
+    [
+     "save",
+     "you",
+     "can",
+     "save"
+    ],
+    [
+     "save,",
+     "you",
+     "can",
+     "save"
+    ]
+   ],
+   [
+    [
+     "immense",
+     "you",
+     "can"
+    ],
+    [
+     "immense.",
+     "You",
+     "can"
+    ]
+   ],
+   [
+    [
+     "person",
+     "and",
+     "unfortunately"
+    ],
+    [
+     "person.",
+     "And",
+     "unfortunately,"
+    ]
+   ],
+   [
+    [
+     "transplant",
+     "list"
+    ],
+    [
+     "transplant\u2026"
+    ]
+   ]
+  ]
  },
  "partner": {
   "out": "SFDN_04_WorkWithGeorge_v1.mp4",
   "music": "velariomusic-upbeat-chill-613805.mp3",
   "beddb": 20,
   "tx": 830,
-  "gx": 1330,
+  "gx": 1245,
   "base": [
    [
     "Qa",
@@ -420,12 +610,18 @@
    [
     "T3",
     1367.47,
-    1369.45,
+    1369.6,
     "T"
    ],
    [
-    "T4",
+    "T4a",
     1370.5,
+    1385.44,
+    "T"
+   ],
+   [
+    "T4b",
+    1385.76,
     1396.2,
     "T"
    ]
@@ -463,7 +659,108 @@
    ]
   ],
   "fix": {},
-  "drop": []
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "office",
+     "and",
+     "the",
+     "um",
+     "look"
+    ],
+    [
+     "office.",
+     "Look,"
+    ]
+   ],
+   [
+    [
+     "office",
+     "and",
+     "the",
+     "look"
+    ],
+    [
+     "office.",
+     "Look,"
+    ]
+   ],
+   [
+    [
+     "um",
+     "look",
+     "our"
+    ],
+    [
+     "Look,",
+     "our"
+    ]
+   ],
+   [
+    [
+     "is",
+     "is",
+     "important"
+    ],
+    [
+     "is",
+     "important."
+    ]
+   ],
+   [
+    [
+     "office",
+     "i",
+     "mean",
+     "12",
+     "14",
+     "15"
+    ],
+    [
+     "office,",
+     "I",
+     "mean,",
+     "12,",
+     "14,",
+     "15"
+    ]
+   ],
+   [
+    [
+     "relax",
+     "yeah",
+     "and"
+    ],
+    [
+     "relax.",
+     "And"
+    ]
+   ],
+   [
+    [
+     "hard",
+     "concentrate",
+     "but"
+    ],
+    [
+     "hard,",
+     "concentrate,",
+     "but"
+    ]
+   ],
+   [
+    [
+     "built",
+     "out",
+     "tvs"
+    ],
+    [
+     "built-out",
+     "TVs"
+    ]
+   ]
+  ]
  },
  "office": {
   "out": "SFDN_05_NotJustCubicles_v1.mp4",
@@ -485,104 +782,20 @@
     "K"
    ],
    [
-    "Ga",
+    "G1",
     1397.98,
-    1402.3,
-    "S"
-   ],
-   [
-    "Gb",
-    1402.3,
-    1403.7,
-    "G"
-   ],
-   [
-    "Gc",
-    1403.7,
-    1408.7,
-    "S"
-   ],
-   [
-    "Gd",
-    1408.7,
-    1410.2,
-    "G"
-   ],
-   [
-    "Ge",
-    1410.2,
-    1414.7,
-    "S"
-   ],
-   [
-    "Gf",
-    1414.7,
-    1416.6,
-    "G"
-   ],
-   [
-    "Gg",
-    1416.6,
-    1418.2,
-    "S"
-   ],
-   [
-    "Gh",
-    1418.2,
-    1423.7,
-    "G"
-   ],
-   [
-    "Gi",
-    1423.7,
     1424.4,
     "S"
    ],
    [
-    "Gj",
+    "G2",
     1425.4,
-    1427.2,
-    "S"
-   ],
-   [
-    "Gk",
-    1427.2,
-    1431.5,
-    "G"
-   ],
-   [
-    "Gl",
-    1431.5,
-    1433.6,
-    "S"
-   ],
-   [
-    "Gm",
-    1433.6,
-    1437.0,
-    "G"
-   ],
-   [
-    "Gn",
-    1437.0,
     1438.3,
     "S"
    ],
    [
-    "Go",
+    "G3",
     1438.56,
-    1442.6,
-    "S"
-   ],
-   [
-    "Gp",
-    1442.6,
-    1444.5,
-    "G"
-   ],
-   [
-    "Gq",
-    1444.5,
     1446.4,
     "S"
    ],
@@ -622,7 +835,7 @@
    ],
    [
     "three principles",
-    "guided by",
+    "We're guided by",
     "three principles"
    ],
    [
@@ -632,6 +845,35 @@
    ]
   ],
   "fix": {},
-  "drop": []
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "undressed",
+     "for",
+     "my",
+     "team"
+    ],
+    [
+     "Andres",
+     "from",
+     "my",
+     "team,"
+    ]
+   ],
+   [
+    [
+     "now",
+     "look",
+     "we",
+     "have"
+    ],
+    [
+     "Look,",
+     "we",
+     "have"
+    ]
+   ]
+  ]
  }
 }
