@@ -28,6 +28,6 @@ await p.setContent(mock,{waitUntil:'networkidle'});await p.screenshot({path:proc
 await b.close();})();
 // full side panel: covers the whole pod side (74.8 x 90.6) + 2in bleed; design anchored to bottom, extra background on top
 (async()=>{const B=2,FW=74.8,PH=90.6,ox=(FW-W)/2,bb=(PH-81.9)/2;
-const full=`<html><head>${head}</head><body><svg xmlns="http://www.w3.org/2000/svg" width="${FW+2*B}in" height="${PH+2*B}in" viewBox="${-B} ${-B} ${FW+2*B} ${PH+2*B}"><rect x="${-B}" y="${-B}" width="${FW+2*B}" height="${PH+2*B}" fill="#2a2a2a"/><rect x="${-B}" y="${PH-bb-6.25}" width="${FW+2*B}" height="1.25" fill="${O}"/><g transform="translate(${ox},${PH-bb-H})">${band(false)}</g></svg></body></html>`;
+const full=`<html style="background:#2a2a2a"><head>${head}</head><body style="background:#2a2a2a"><svg xmlns="http://www.w3.org/2000/svg" width="${FW+2*B}in" height="${PH+2*B}in" viewBox="${-B} ${-B} ${FW+2*B} ${PH+2*B}"><rect x="${-B-1}" y="${-B-1}" width="${FW+2*B+2}" height="${PH+2*B+2}" fill="#2a2a2a"/><rect x="${-B}" y="${PH-bb-6.25}" width="${FW+2*B}" height="1.25" fill="${O}"/><g transform="translate(${ox},${PH-bb-H})">${band(false)}</g></svg></body></html>`;
 const b=await chromium.launch();const p=await b.newPage();await p.setContent(full,{waitUntil:'networkidle'});
 await p.pdf({path:`pod-side-FULL-PANEL_74.8x90.6in_+2in-bleed${process.env.CTA?'_with-CTA':''}_PRINT.pdf`,width:(FW+2*B)+'in',height:(PH+2*B)+'in',printBackground:true});await b.close();})();
