@@ -616,8 +616,17 @@
    [
     "T2c",
     1344.38,
-    1360.3,
+    1360.1,
     "T"
+   ],
+   [
+    "P",
+    1360.1,
+    1360.45,
+    "T",
+    {
+     "mute": true
+    }
    ],
    [
     "T3",
@@ -765,12 +774,13 @@
   "voice": "a1_dc.wav",
   "photos": [
    {
-    "at": "innovative",
+    "at": "pods",
     "paths": [
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/space1.webp",
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/space3.webp"
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podA.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podB.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podC.png"
     ],
-    "each": 1.4
+    "each": 0.55
    },
    {
     "at": "couches",
@@ -779,6 +789,48 @@
      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green2.webp"
     ],
     "each": 1.4
+   }
+  ],
+  "broll": [
+   {
+    "at": "beautiful",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      2.0,
+      1.6
+     ]
+    ]
+   },
+   {
+    "at": "innovative",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      8.1,
+      1.6
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      0.0,
+      1.6
+     ]
+    ]
+   },
+   {
+    "at": "comfortable space",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      5.6,
+      2.2
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      10.5,
+      1.6
+     ]
+    ]
    }
   ]
  },
@@ -943,24 +995,28 @@
      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/cafe1.webp"
     ],
     "each": 0.5
-   },
+   }
+  ],
+  "broll": [
    {
     "at": "lounge areas",
-    "paths": [
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange2.webp",
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange3.webp",
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green2.webp"
-    ],
-    "each": 0.42
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      10.5,
+      1.15
+     ]
+    ]
    },
    {
     "at": "collaboration areas",
-    "paths": [
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/collab1.webp",
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green1.webp",
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green3.webp"
-    ],
-    "each": 0.45
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      5.7,
+      1.35
+     ]
+    ]
    }
   ]
  }

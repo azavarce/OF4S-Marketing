@@ -71,8 +71,11 @@ def pauses(s, e, minp, keep):
         else: i += 1
     return out
 T = []
-for name, st, en, cam in CF['base']:
+for _b in CF['base']:
+    name, st, en, cam = _b[:4]; _ex = _b[4] if len(_b) > 4 else {}
     if cam == 'K': T.append(('WHIP', 0.0, 0.3, dict(cam='K'))); continue
+    if _ex.get('mute'):   # Joanne: 'add a bit of a pause' after a line: hold the shot a beat, voice muted, no captions
+        T.append((f"{name}_{len(T)}", st, en, dict(LOCK['T' if cam == 'L' else cam], role=cam, mute=True, mute_after=st))); continue
     pc = pauses(st, en, 0.24, 0.20); pts = [st] + [x for c in pc for x in c] + [en]
     # cam 'L' = Tyree listening (his camera) under George's voice: covers every moment George looks down / at his hands
     for k in range(0, len(pts), 2): T.append((f"{name}_{len(T)}", round(pts[k], 3), round(pts[k + 1], 3), dict(LOCK['T' if cam == 'L' else cam], role=cam)))
@@ -224,7 +227,7 @@ _VW = json.load(open(_vt))['w']
 # own large-v3 transcript is still made and the finished file is re-transcribed in the gate.
 if CF.get('capsrc', 'master') == 'master':
     _AW = [w for z in json.load(open(S + '/long/a1.json'))['segments'] for w in z['words']]
-    _VW = []; _KS = [(k, s['st'], s['en']) for k, s in enumerate(segs) if s['v']['cam'] != 'K']
+    _VW = []; _KS = [(k, s['st'], s['en']) for k, s in enumerate(segs) if s['v']['cam'] != 'K' and not s['v'].get('mute')]
     for w0, w1, tx in _AW:          # each word goes to the kept piece it overlaps most (word timings are rough)
         w1 = max(w1, w0 + 0.08)       # zero-length words ("I") would never overlap
         ovs = [(min(w1, e) - max(w0, a), k, a, e) for k, a, e in _KS]
@@ -370,6 +373,35 @@ for ph in CF.get('photos', []):
     for j, pth in enumerate(ph['paths']):
         CARDS.append({'t': t + j * each, 'dur': each, 'path': pth, 'fin': j == 0, 'fout': j == n - 1, 'split': _cam_at(t) == 'S'})
 print('photo cards', [(round(c['t'], 2), os.path.basename(c['path'])) for c in CARDS], flush=True)
+# ---------- vertical B-roll (Joanne, Dec 2): her walkthrough video of the finished office, full frame, under the speaker's voice ----------
+# CF['broll'] = [{'at': 'words', 'dt': 0.0, 'clips': [[path, ss, dur], ...]}]: clips play back to back from the first word of 'at';
+# captions stay on top at their normal place (no face on screen); the clip's own sound is not used.
+BROLL = []
+for br in CF.get('broll', []):
+    on = [_nm(x) for x in br['at'].split()]
+    hit = next((i for i in range(len(_VW) - len(on) + 1) if [_nm(w[2]) for w in _VW[i:i + len(on)]] == on), None)
+    assert hit is not None, 'broll anchor not found: ' + br['at']
+    t = _VW[hit][0] + br.get('dt', 0.0)
+    for pth, ss, du in br['clips']:
+        out = R + '/broll_%d_%.2f_%.2f.mp4' % (len(BROLL), ss, du)
+        if STEP in ('all', 'compose') and not os.path.exists(out + '.ok') or not os.path.exists(out):
+            run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-t', str(du), '-i', pth, '-an', '-vf',
+                 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,'
+                 'scale=1080:1920:flags=lanczos,fps=30,eq=saturation=1.04', '-frames:v', str(int(round(du * FPS))), '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', out])
+            open(out + '.ok', 'w').close()
+        BROLL.append(dict(t0=t, t1=t + du, path=out)); t += du
+print('broll', [(round(x['t0'], 2), round(x['t1'], 2)) for x in BROLL], flush=True)
+class _BR:
+    def __init__(self): self.cur = None; self.p = None
+    def frame(self, t):
+        x = next((x for x in BROLL if x['t0'] <= t < x['t1']), None)
+        if x is None: return None
+        if self.cur is not x:
+            if self.p: self.p.kill()
+            self.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', x['path'], '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], stdout=subprocess.PIPE); self.cur = x; self.last = None
+        b = self.p.stdout.read(1080 * 1920 * 4)
+        if len(b) == 1080 * 1920 * 4: self.last = Image.frombytes('RGBA', (1080, 1920), b)
+        return self.last
 def _ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
 SAFE_BOTTOM = 1440   # skill §5: IG/TikTok safe zone = top 220, bottom 480, left 60, right 140 px (Joanne: 'make sure the pictures are within the safe zone')
 def card_geom(c):   # medium cards; the paper border (14 px) ends exactly at the safe-zone bottom
@@ -430,11 +462,13 @@ if STEP in ('all', 'compose'):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-i', R + '/body.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', '30', '-i', '-',
         '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto[v]', '-map', '[v]', '-frames:v', str(TOTALF), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30', R + '/picture.mp4'], stdin=subprocess.PIPE)
     blank = bytes(1080 * 1920 * 4)
+    _brr = _BR()
     for fi in range(TOTALF):
         t = fi / FPS; g = next((g for g in groups if g['t0'] <= t < g['t1']), None)
         up = [c for c in CARDS if c['t'] - 0.05 <= t <= c['t'] + c['dur']]
-        if g is None and not up: p.stdin.write(blank); continue
-        im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+        bf = _brr.frame(t)
+        if g is None and not up and bf is None: p.stdin.write(blank); continue
+        im = bf.copy() if bf is not None else Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
         for c in up:
             cf = card_frame(c, t - c['t'])
             if cf is not None: im = Image.alpha_composite(im, cf)
