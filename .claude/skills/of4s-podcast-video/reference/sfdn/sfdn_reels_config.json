@@ -1043,5 +1043,377 @@
     ]
    }
   ]
+ },
+ "works": {
+  "out": "SFDN_06_HowDonationWorks_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "Qa",
+    714.7,
+    715.78,
+    "G"
+   ],
+   [
+    "Qb",
+    740.25,
+    743.9,
+    "G"
+   ],
+   [
+    "Qc",
+    743.9,
+    747.0,
+    "S"
+   ],
+   [
+    "T1",
+    750.65,
+    768.5,
+    "T"
+   ],
+   [
+    "T2",
+    769.38,
+    788.85,
+    "T"
+   ],
+   [
+    "T3a",
+    908.55,
+    911.55,
+    "T"
+   ],
+   [
+    "T3b",
+    919.15,
+    921.6,
+    "T"
+   ],
+   [
+    "T3c",
+    922.58,
+    926.7,
+    "T"
+   ],
+   [
+    "T3d",
+    927.1,
+    931.95,
+    "T"
+   ],
+   [
+    "T4a",
+    940.95,
+    941.55,
+    "T"
+   ],
+   [
+    "T4b",
+    943.05,
+    944.7,
+    "T"
+   ],
+   [
+    "T4c",
+    945.02,
+    948.36,
+    "T"
+   ],
+   [
+    "T4d",
+    948.85,
+    950.62,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "days into their life",
+    "no longer the opportunity to put",
+    "days into their life"
+   ],
+   [
+    "allocation",
+    "a department called",
+    "allocation"
+   ],
+   [
+    "family services",
+    "a department called",
+    "family services"
+   ],
+   [
+    "Texas",
+    "a team in recently from",
+    "Texas"
+   ],
+   [
+    "fuller life",
+    "allow them to have a",
+    "fuller life"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "that",
+     "apartment"
+    ],
+    [
+     "that",
+     "department"
+    ]
+   ],
+   [
+    [
+     "a",
+     "inform"
+    ],
+    [
+     "A,",
+     "inform"
+    ]
+   ],
+   [
+    [
+     "b",
+     "seek"
+    ],
+    [
+     "B,",
+     "seek"
+    ]
+   ],
+   [
+    [
+     "health",
+     "care"
+    ],
+    [
+     "healthcare"
+    ]
+   ]
+  ]
+ },
+ "gratitude": {
+  "out": "SFDN_07_GriefAndGratitude_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "H1",
+    1201.78,
+    1207.65,
+    "T"
+   ],
+   [
+    "K",
+    0,
+    0.3,
+    "K"
+   ],
+   [
+    "T1a",
+    1170.1,
+    1170.95,
+    "T"
+   ],
+   [
+    "T1b",
+    1175.02,
+    1178.22,
+    "T"
+   ],
+   [
+    "G1",
+    1178.24,
+    1180.5,
+    "G"
+   ],
+   [
+    "G2",
+    1182.38,
+    1183.62,
+    "G"
+   ],
+   [
+    "T2",
+    1186.84,
+    1188.38,
+    "T"
+   ],
+   [
+    "T3a",
+    1189.6,
+    1193.4,
+    "T"
+   ],
+   [
+    "T3b",
+    1194.08,
+    1199.95,
+    "T"
+   ],
+   [
+    "T3c",
+    1201.78,
+    1223.4,
+    "T"
+   ],
+   [
+    "T3d",
+    1223.75,
+    1226.35,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "grief and gratitude",
+    "the very few places where",
+    "grief and gratitude"
+   ],
+   [
+    "50 to 60 jobs",
+    "we have about",
+    "50 to 60 jobs"
+   ],
+   [
+    "sfdn.org",
+    "",
+    "sfdn.org"
+   ],
+   [
+    "save someone",
+    "their final act is to help to",
+    "save someone"
+   ]
+  ],
+  "fix": {},
+  "drop": [
+   "okay"
+  ],
+  "phrases": [
+   [
+    [
+     "sfdn",
+     ".org"
+    ],
+    [
+     "sfdn.org"
+    ]
+   ],
+   [
+    [
+     "sfdn.org"
+    ],
+    [
+     "sfdn.org"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "You",
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "where",
+     "can",
+     "they",
+     "find",
+     "that"
+    ],
+    [
+     "Where",
+     "can",
+     "they",
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that"
+    ],
+    [
+     "You",
+     "heard",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "find",
+     "that"
+    ],
+    [
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "sfdn.org"
+    ],
+    [
+     "sfdn.org."
+    ]
+   ]
+  ]
  }
 }
