@@ -353,6 +353,43 @@ for k, s in enumerate(segs):           # nothing on the whip frames
             if g['t0'] < b0 < g['t1']: g['t1'] = b0
         groups = [g for g in groups if not (b0 <= g['t0'] < b1)]
 json.dump(groups, open(R + '/caps.json', 'w'), indent=0)
+
+# ---------- photo cards (Joanne, Dec 2): real OF4S install photos of the client's office, from the OF4S project blog post ----------
+# CF['photos'] = [{'at': 'words he says', 'paths': [...], 'each': 1.4, 'dt': 0.0}]: the first photo lands on the first word of 'at',
+# the next ones snap in one after another. 4:3 paper cards (skill §7); captions move ABOVE the card; a click on each photo.
+# Speaker shot: card in the lower part, below the face. Split screen: the card covers the listener's half, captions stay on the seam.
+PAPER = (250, 248, 244)
+def _cam_at(t):
+    k = max(i for i in range(len(segs)) if off[i] / FPS <= t + 1e-6); return segs[k]['v']['cam']
+CARDS = []
+for ph in CF.get('photos', []):
+    on = [_nm(x) for x in ph['at'].split()]
+    hit = next((i for i in range(len(_VW) - len(on) + 1) if [_nm(w[2]) for w in _VW[i:i + len(on)]] == on), None)
+    assert hit is not None, 'photo anchor not found: ' + ph['at']
+    t = _VW[hit][0] + ph.get('dt', 0.0); each = ph.get('each', 1.4); n = len(ph['paths'])
+    for j, pth in enumerate(ph['paths']):
+        CARDS.append({'t': t + j * each, 'dur': each, 'path': pth, 'fin': j == 0, 'fout': j == n - 1, 'split': _cam_at(t) == 'S'})
+print('photo cards', [(round(c['t'], 2), os.path.basename(c['path'])) for c in CARDS], flush=True)
+def _ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
+def card_geom(c):
+    if c['split']: pw = 860; return pw, pw * 3 // 4, 1440 - pw * 3 // 8
+    pw = 700; return pw, pw * 3 // 4, 1180
+_ci = {}
+def card_frame(c, t):
+    D = c['dur']
+    if t < 0 or t > D: return None
+    a_in = _ease(t / 0.28) if c['fin'] else 1.0; a_out = (1 - _ease((t - (D - 0.25)) / 0.25)) if (c['fout'] and t > D - 0.25) else 1.0
+    a = min(a_in, a_out); dy = int(60 * (1 - a_in)); pw, ph, y1 = card_geom(c); y1 += dy; x1 = (1080 - pw) // 2; bx = 14
+    if c['path'] not in _ci:
+        im = Image.open(c['path']).convert('RGB'); r = im.width / im.height
+        im = im.crop(((im.width - im.height * 4 / 3) / 2, 0, (im.width + im.height * 4 / 3) / 2, im.height)) if r > 4 / 3 else im.crop((0, (im.height - im.width * 3 / 4) / 2, im.width, (im.height + im.width * 3 / 4) / 2))
+        _ci[c['path']] = im
+    lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+    sh = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([x1 - bx, y1 - bx + 16, x1 + pw + bx, y1 + ph + bx + 16], 24, fill=(0, 0, 0, int(120 * a)))
+    lay = Image.alpha_composite(lay, sh.filter(ImageFilter.GaussianBlur(18))); d2 = ImageDraw.Draw(lay)
+    d2.rounded_rectangle([x1 - bx, y1 - bx, x1 + pw + bx, y1 + ph + bx], 24, fill=PAPER + (int(255 * a),))
+    pa = _ci[c['path']].resize((pw, ph), Image.LANCZOS).convert('RGBA'); m = Image.new('L', (pw, ph), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, pw, ph], 14, fill=int(255 * a))
+    lay.paste(pa, (x1, y1), m); return lay
 fonts = {}
 def F(wt, sz):
     if (wt, sz) not in fonts: fonts[(wt, sz)] = ImageFont.truetype(FS % wt, sz)
@@ -362,8 +399,8 @@ def layout_lines(g, show_big):
     if g['kind'] == 'big': return [[(g['big'], K, 700, GOLD)]]
     return [[(g['small'], B, 700, WHITE)]] + ([[(g['big'], K, 700, GOLD)]] if show_big else [])
 _c = {}
-def cap_img(g, sc, show_big):
-    key = (id(g), round(sc, 3), show_big)
+def cap_img(g, sc, show_big, above=None):
+    key = (id(g), round(sc, 3), show_big, above)
     if key in _c: return _c[key]
     W, H = 1080, 1920; lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rows = []
     full = layout_lines(g, True)
@@ -375,6 +412,7 @@ def cap_img(g, sc, show_big):
         rows.append((parts, ws_, tw, max(p[1] for p in parts)))
     bh = sum(max(p[1] for p in r) * 1.02 for r in full)
     top = 960 - bh / 2 - 12 if g['cam'] == 'S' else min(H * 0.62 - bh / 2, H * 0.70 - bh)   # split screen: on the seam
+    if above is not None and g['cam'] != 'S': top = above - bh - 28   # a photo card is up: caption sits just above it, never over it
     y = top; items = []
     for parts, ws_, tw, lh in rows:
         x = (W - tw) / 2
@@ -392,10 +430,17 @@ if STEP in ('all', 'compose'):
     blank = bytes(1080 * 1920 * 4)
     for fi in range(TOTALF):
         t = fi / FPS; g = next((g for g in groups if g['t0'] <= t < g['t1']), None)
-        if g is None: p.stdin.write(blank); continue
-        tb = g.get('tbig', g['t0']); sb = t >= tb; age = t - tb
-        sc = 1.0 + 0.12 * max(0, 1 - age / 0.10) if g['kind'] != 'plain' and sb else 1.0
-        p.stdin.write(cap_img(g, sc, sb).tobytes())
+        up = [c for c in CARDS if c['t'] - 0.05 <= t <= c['t'] + c['dur']]
+        if g is None and not up: p.stdin.write(blank); continue
+        im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+        for c in up:
+            cf = card_frame(c, t - c['t'])
+            if cf is not None: im = Image.alpha_composite(im, cf)
+        if g is not None:
+            tb = g.get('tbig', g['t0']); sb = t >= tb; age = t - tb
+            sc = 1.0 + 0.12 * max(0, 1 - age / 0.10) if g['kind'] != 'plain' and sb else 1.0
+            im = Image.alpha_composite(im, cap_img(g, sc, sb, (card_geom(up[0])[2] - 14) if up else None))
+        p.stdin.write(im.tobytes())
     p.stdin.close(); p.wait(); assert p.returncode == 0
     assert nfr(R + '/picture.mp4') == TOTALF; print('picture ok', flush=True)
 
@@ -408,7 +453,7 @@ def load(path, ss=0, dur=None):
     c = ['ffmpeg', '-v', 'error', '-ss', str(ss), '-i', path] + (['-t', str(dur)] if dur else []) + ['-ac', '2', '-ar', '48000', '-f', 'f32le', '-']
     return np.frombuffer(subprocess.run(c, capture_output=True).stdout, np.float32).reshape(-1, 2).copy()
 if STEP in ('all', 'audio'):
-    a1 = load(S + '/long/' + os.environ.get('VOICE', 'a1_fix.wav')); N = TOTALF * SPF; voice = np.zeros((N, 2), np.float32)
+    a1 = load(S + '/long/' + os.environ.get('VOICE', CF.get('voice', 'a1_fix.wav'))); N = TOTALF * SPF; voice = np.zeros((N, 2), np.float32)
     for k, s in enumerate(segs):
         if s['v']['cam'] == 'K': continue
         n = s['nf'] * SPF
@@ -438,6 +483,7 @@ if STEP in ('all', 'audio'):
     ck = load(S + '/sfx/click.mp3')
     for g in groups:
         if g['kind'] != 'plain': put(ck, g['tbig'] - 0.10, G(ck, 0.30))
+    for c in CARDS: put(ck, c['t'] + 0.02, G(ck, 0.30))   # click on each photo card (Joanne)
     wh = load(S + '/sfx/whoosh_ds.mp3'); sw = load(S + '/sfx/swoosh05.mp3')
     put(wh, END0 / FPS - 0.9, G(wh, 0.22))
     MUS = S + '/music/' + CF['music']
