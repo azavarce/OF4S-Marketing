@@ -630,13 +630,13 @@
    ],
    [
     "T3",
-    1367.47,
-    1369.6,
+    1367.9,
+    1369.72,
     "T"
    ],
    [
     "T4a",
-    1370.5,
+    1370.7,
     1385.44,
     "T"
    ],
@@ -709,17 +709,6 @@
    ],
    [
     [
-     "is",
-     "is",
-     "important"
-    ],
-    [
-     "is",
-     "important."
-    ]
-   ],
-   [
-    [
      "office",
      "i",
      "mean",
@@ -769,6 +758,17 @@
      "built-out",
      "TVs"
     ]
+   ],
+   [
+    [
+     "is",
+     "is",
+     "important"
+    ],
+    [
+     "is",
+     "important."
+    ]
    ]
   ],
   "voice": "a1_dc.wav",
@@ -780,15 +780,9 @@
      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podB.png",
      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podC.png"
     ],
-    "each": 0.55
-   },
-   {
-    "at": "couches",
-    "paths": [
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange2.webp",
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green2.webp"
-    ],
-    "each": 1.4
+    "each": 0.45,
+    "collage": true,
+    "hold": 0.9
    }
   ],
   "broll": [
@@ -822,13 +816,43 @@
     "clips": [
      [
       "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
-      5.6,
-      2.2
+      2.4,
+      0.8
      ],
      [
       "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      5.95,
+      0.8
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      1.0,
+      0.8
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      9.4,
+      0.8
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      4.1,
+      0.8
+     ]
+    ]
+   },
+   {
+    "at": "couches",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
       10.5,
-      1.6
+      1.4
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      6.8,
+      1.1
      ]
     ]
    }

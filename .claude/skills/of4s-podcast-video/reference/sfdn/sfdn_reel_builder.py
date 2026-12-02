@@ -370,6 +370,12 @@ for ph in CF.get('photos', []):
     hit = next((i for i in range(len(_VW) - len(on) + 1) if [_nm(w[2]) for w in _VW[i:i + len(on)]] == on), None)
     assert hit is not None, 'photo anchor not found: ' + ph['at']
     t = _VW[hit][0] + ph.get('dt', 0.0); each = ph.get('each', 1.4); n = len(ph['paths'])
+    if ph.get('collage'):   # Joanne: 'not stacked: one on the right, one on the left... at the same time, to show the cohesion'
+        hold = ph.get('hold', 1.0); POS = [(78, 990, -4), (560, 1030, 3), (300, 1146, -2)]   # (x, y, tilt): all inside the safe zone, below the chin
+        for j, pth in enumerate(ph['paths']):
+            x, y, r = POS[j % 3]
+            CARDS.append({'t': t + j * each, 'dur': (n - j) * each + hold, 'path': pth, 'fin': True, 'fout': True, 'split': False, 'geom': (380, 285, y, x), 'rot': r})
+        continue
     for j, pth in enumerate(ph['paths']):
         CARDS.append({'t': t + j * each, 'dur': each, 'path': pth, 'fin': j == 0, 'fout': j == n - 1, 'split': _cam_at(t) == 'S'})
 print('photo cards', [(round(c['t'], 2), os.path.basename(c['path'])) for c in CARDS], flush=True)
@@ -405,6 +411,7 @@ class _BR:
 def _ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
 SAFE_BOTTOM = 1440   # skill §5: IG/TikTok safe zone = top 220, bottom 480, left 60, right 140 px (Joanne: 'make sure the pictures are within the safe zone')
 def card_geom(c):   # medium cards; the paper border (14 px) ends exactly at the safe-zone bottom
+    if 'geom' in c: return c['geom'][:3]
     if c['split']: pw = 420; ph = pw * 3 // 4; return pw, ph, SAFE_BOTTOM - 14 - ph      # listener's half: in the free wall space he faces (right), clear of his face
     pw = 580; ph = pw * 3 // 4; return pw, ph, SAFE_BOTTOM - 14 - ph                      # below the speaker's chin
 _ci = {}
@@ -413,7 +420,7 @@ def card_frame(c, t):
     if t < 0 or t > D: return None
     a_in = _ease(t / 0.28) if c['fin'] else 1.0; a_out = (1 - _ease((t - (D - 0.25)) / 0.25)) if (c['fout'] and t > D - 0.25) else 1.0
     a = min(a_in, a_out); dy = int(60 * (1 - a_in)); pw, ph, y1 = card_geom(c); y1 += dy; bx = 14
-    x1 = (940 - bx - pw) if c['split'] else (1080 - pw) // 2   # split: right edge on the safe-zone line (x 940)
+    x1 = c['geom'][3] if 'geom' in c else ((940 - bx - pw) if c['split'] else (1080 - pw) // 2)   # split: right edge on the safe-zone line (x 940)
     if c['path'] not in _ci:
         im = Image.open(c['path']).convert('RGB'); r = im.width / im.height
         im = im.crop(((im.width - im.height * 4 / 3) / 2, 0, (im.width + im.height * 4 / 3) / 2, im.height)) if r > 4 / 3 else im.crop((0, (im.height - im.width * 3 / 4) / 2, im.width, (im.height + im.width * 3 / 4) / 2))
@@ -423,7 +430,10 @@ def card_frame(c, t):
     lay = Image.alpha_composite(lay, sh.filter(ImageFilter.GaussianBlur(18))); d2 = ImageDraw.Draw(lay)
     d2.rounded_rectangle([x1 - bx, y1 - bx, x1 + pw + bx, y1 + ph + bx], 24, fill=PAPER + (int(255 * a),))
     pa = _ci[c['path']].resize((pw, ph), Image.LANCZOS).convert('RGBA'); m = Image.new('L', (pw, ph), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, pw, ph], 14, fill=int(255 * a))
-    lay.paste(pa, (x1, y1), m); return lay
+    lay.paste(pa, (x1, y1), m)
+    if c.get('rot'):
+        cx, cy = x1 + pw // 2, y1 + ph // 2; lay = lay.rotate(c['rot'], resample=Image.BICUBIC, center=(cx, cy))
+    return lay
 fonts = {}
 def F(wt, sz):
     if (wt, sz) not in fonts: fonts[(wt, sz)] = ImageFont.truetype(FS % wt, sz)
