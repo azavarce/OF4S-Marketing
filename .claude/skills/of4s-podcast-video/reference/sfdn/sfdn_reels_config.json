@@ -784,7 +784,7 @@
  },
  "office": {
   "out": "SFDN_05_NotJustCubicles_v1.mp4",
-  "music": "cut_nastelbom-cinematic-drive.mp3",
+  "music": null,
   "beddb": 22,
   "tx": 830,
   "gx": 1350,
@@ -802,20 +802,50 @@
     "T"
    ],
    [
-    "G1",
+    "G1a",
     1397.98,
+    1403.45,
+    "S"
+   ],
+   [
+    "G1b",
+    1404.5,
+    1412.85,
+    "S"
+   ],
+   [
+    "G1c",
+    1413.85,
     1424.25,
     "S"
    ],
    [
-    "G2",
-    1425.58,
-    1438.3,
+    "G2a",
+    1427.98,
+    1432.3,
     "S"
    ],
    [
-    "G3",
-    1438.56,
+    "G2b",
+    1432.95,
+    1437.4,
+    "S"
+   ],
+   [
+    "G2c",
+    1437.85,
+    1438.85,
+    "S"
+   ],
+   [
+    "G3a",
+    1440.28,
+    1443.05,
+    "S"
+   ],
+   [
+    "G3b",
+    1443.2,
     1446.4,
     "S"
    ]
@@ -901,29 +931,36 @@
     "paths": [
      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange1.webp"
     ],
-    "each": 1.6
+    "each": 1.4
    },
    {
     "at": "break room",
     "paths": [
      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break1.webp",
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break3.webp"
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break2.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break3.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break4.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/cafe1.webp"
     ],
-    "each": 1.4
+    "each": 0.5
    },
    {
     "at": "lounge areas",
     "paths": [
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange2.webp"
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange2.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange3.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green2.webp"
     ],
-    "each": 1.2
+    "each": 0.42
    },
    {
     "at": "collaboration areas",
     "paths": [
-     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/collab1.webp"
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/collab1.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green1.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/green3.webp"
     ],
-    "each": 1.4
+    "each": 0.45
    }
   ]
  }

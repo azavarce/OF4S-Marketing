@@ -371,15 +371,17 @@ for ph in CF.get('photos', []):
         CARDS.append({'t': t + j * each, 'dur': each, 'path': pth, 'fin': j == 0, 'fout': j == n - 1, 'split': _cam_at(t) == 'S'})
 print('photo cards', [(round(c['t'], 2), os.path.basename(c['path'])) for c in CARDS], flush=True)
 def _ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
-def card_geom(c):
-    if c['split']: pw = 860; return pw, pw * 3 // 4, 1440 - pw * 3 // 8
-    pw = 700; return pw, pw * 3 // 4, 1180
+SAFE_BOTTOM = 1440   # skill §5: IG/TikTok safe zone = top 220, bottom 480, left 60, right 140 px (Joanne: 'make sure the pictures are within the safe zone')
+def card_geom(c):   # medium cards; the paper border (14 px) ends exactly at the safe-zone bottom
+    if c['split']: pw = 420; ph = pw * 3 // 4; return pw, ph, SAFE_BOTTOM - 14 - ph      # listener's half: in the free wall space he faces (right), clear of his face
+    pw = 580; ph = pw * 3 // 4; return pw, ph, SAFE_BOTTOM - 14 - ph                      # below the speaker's chin
 _ci = {}
 def card_frame(c, t):
     D = c['dur']
     if t < 0 or t > D: return None
     a_in = _ease(t / 0.28) if c['fin'] else 1.0; a_out = (1 - _ease((t - (D - 0.25)) / 0.25)) if (c['fout'] and t > D - 0.25) else 1.0
-    a = min(a_in, a_out); dy = int(60 * (1 - a_in)); pw, ph, y1 = card_geom(c); y1 += dy; x1 = (1080 - pw) // 2; bx = 14
+    a = min(a_in, a_out); dy = int(60 * (1 - a_in)); pw, ph, y1 = card_geom(c); y1 += dy; bx = 14
+    x1 = (940 - bx - pw) if c['split'] else (1080 - pw) // 2   # split: right edge on the safe-zone line (x 940)
     if c['path'] not in _ci:
         im = Image.open(c['path']).convert('RGB'); r = im.width / im.height
         im = im.crop(((im.width - im.height * 4 / 3) / 2, 0, (im.width + im.height * 4 / 3) / 2, im.height)) if r > 4 / 3 else im.crop((0, (im.height - im.width * 3 / 4) / 2, im.width, (im.height + im.width * 3 / 4) / 2))
@@ -412,7 +414,7 @@ def cap_img(g, sc, show_big, above=None):
         rows.append((parts, ws_, tw, max(p[1] for p in parts)))
     bh = sum(max(p[1] for p in r) * 1.02 for r in full)
     top = 960 - bh / 2 - 12 if g['cam'] == 'S' else min(H * 0.62 - bh / 2, H * 0.70 - bh)   # split screen: on the seam
-    if above is not None and g['cam'] != 'S': top = above - bh - 28   # a photo card is up: caption sits just above it, never over it
+    if above is not None and g['cam'] != 'S': top = 232   # a photo card is up on a speaker shot: no room between chin and card inside the safe zone, so the caption goes to the top (above the head), never over the card or the face
     y = top; items = []
     for parts, ws_, tw, lh in rows:
         x = (W - tw) / 2
@@ -486,30 +488,32 @@ if STEP in ('all', 'audio'):
     for c in CARDS: put(ck, c['t'] + 0.02, G(ck, 0.30))   # click on each photo card (Joanne)
     wh = load(S + '/sfx/whoosh_ds.mp3'); sw = load(S + '/sfx/swoosh05.mp3')
     put(wh, END0 / FPS - 0.9, G(wh, 0.22))
-    MUS = S + '/music/' + CF['music']
-    if CF.get('music_loop'):
-        ph = load(MUS, CF.get('music_ss', 0), CF['music_loop'] + 0.3); L_ = int(CF['music_loop'] * SR); xf = int(0.3 * SR)
-        bed = np.zeros((N + SR, 2), np.float32); pos = 0
-        while pos < len(bed):
-            seg = ph[:L_ + xf].copy(); seg[:xf] *= np.linspace(0, 1, xf)[:, None] if pos else 1; seg[-xf:] *= np.linspace(1, 0, xf)[:, None]
-            bed[pos:pos + len(seg)] += seg[:len(bed) - pos]; pos += L_
-        bed = bed[:N]
-    else:
-        bed = load(MUS, CF.get('music_ss', 0))
-        while len(bed) < N: bed = np.concatenate([bed, bed])
-        bed = bed[:N]
-    VL = lufs(voice[:END0 * SPF]); gb = VL - CF.get('beddb', 20) - lufs(bed[:20 * SR])
-    t_ = np.arange(len(bed)) / SR; TE = TOTALF / FPS
-    KB = [k for k, s in enumerate(segs) if s['v']['cam'] == 'K']
-    # duck -5 dB once the host's question/story ends and Tyree starts answering (Joanne, Martinez-Cid)
-    DT = next((off[k] / FPS for k in range(1, len(segs)) if segs[k]['v'].get('role') == 'T' and segs[k - 1]['v'].get('role') in ('G', 'L', 'S')), 0); DD = 10 ** (-5 / 20)
-    if KB:
-        tB = off[KB[0]] / FPS; tBe = tB + segs[KB[0]]['nf'] / FPS
-        pts = [0, 0.3, tB + 0.15, tBe + 0.4] + ([DT, DT + 0.5] if DT > tBe + 0.4 else []) + [TE - 1.2, TE]
-        vals = [0, 10 ** (2 / 20), 10 ** (2 / 20), 1] + ([1, DD] if DT > tBe + 0.4 else []) + [DD if DT else 1, 0]
-    else:
-        pts = [0, 0.4] + ([DT, DT + 0.5] if DT else []) + [TE - 1.2, TE]; vals = [0, 1] + ([1, DD] if DT else []) + [DD if DT else 1, 0]
-    e = np.interp(t_, pts, vals); put(bed * e[:, None], 0, gb)
+    if CF.get('music'):   # music: null -> no bed at all (Joanne, reel 5: 'do it without music for now')
+        MUS = S + '/music/' + CF['music']
+        if CF.get('music_loop'):
+            ph = load(MUS, CF.get('music_ss', 0), CF['music_loop'] + 0.3); L_ = int(CF['music_loop'] * SR); xf = int(0.3 * SR)
+            bed = np.zeros((N + SR, 2), np.float32); pos = 0
+            while pos < len(bed):
+                seg = ph[:L_ + xf].copy(); seg[:xf] *= np.linspace(0, 1, xf)[:, None] if pos else 1; seg[-xf:] *= np.linspace(1, 0, xf)[:, None]
+                bed[pos:pos + len(seg)] += seg[:len(bed) - pos]; pos += L_
+            bed = bed[:N]
+        else:
+            bed = load(MUS, CF.get('music_ss', 0))
+            while len(bed) < N: bed = np.concatenate([bed, bed])
+            bed = bed[:N]
+        VL = lufs(voice[:END0 * SPF]); gb = VL - CF.get('beddb', 20) - lufs(bed[:20 * SR])
+        t_ = np.arange(len(bed)) / SR; TE = TOTALF / FPS
+        KB = [k for k, s in enumerate(segs) if s['v']['cam'] == 'K']
+        # duck -5 dB once the host's question/story ends and Tyree starts answering (Joanne, Martinez-Cid)
+        DT = next((off[k] / FPS for k in range(1, len(segs)) if segs[k]['v'].get('role') == 'T' and segs[k - 1]['v'].get('role') in ('G', 'L', 'S')), 0); DD = 10 ** (-5 / 20)
+        if KB:
+            tB = off[KB[0]] / FPS; tBe = tB + segs[KB[0]]['nf'] / FPS
+            pts = [0, 0.3, tB + 0.15, tBe + 0.4] + ([DT, DT + 0.5] if DT > tBe + 0.4 else []) + [TE - 1.2, TE]
+            vals = [0, 10 ** (2 / 20), 10 ** (2 / 20), 1] + ([1, DD] if DT > tBe + 0.4 else []) + [DD if DT else 1, 0]
+        else:
+            pts = [0, 0.4] + ([DT, DT + 0.5] if DT else []) + [TE - 1.2, TE]; vals = [0, 1] + ([1, DD] if DT else []) + [DD if DT else 1, 0]
+        e = np.interp(t_, pts, vals); put(bed * e[:, None], 0, gb)
+    KB = [k for k, s in enumerate(segs) if s['v']['cam'] == 'K']; tB = off[KB[0]] / FPS if KB else 0
     if KB: put(fade(sw[:int(0.45 * SR)], 0.01, 0.12), tB - 0.08, G(sw, 0.12))   # soft swoosh only on the whip (Joanne disliked whoosh+hit)
     for k in range(1, len(segs)):     # soft swoosh on each camera switch
         c0, c1 = segs[k - 1]['v']['cam'], segs[k]['v']['cam']
