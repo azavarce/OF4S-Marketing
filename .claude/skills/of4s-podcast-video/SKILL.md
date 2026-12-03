@@ -231,7 +231,7 @@ Several clips from the same episode go out over a few weeks, so **captions must 
 - George's page = his voice (short, upbeat, personal). OF4S page = brand voice, more official. Never post the same clip on both pages on the same day.
 - **Instagram Reel caption formula (approved on EPGD, used on Martínez-Cid):** keep it short, 5 blocks:
   1. One hook line.
-  2. "Full Name, Title at @clienthandle, [shares / explains] [what this clip is about]." Look up the client's real handle (Martínez-Cid Law = @martinezcidlaw); never guess.
+  2. "Full Name, Title at @clienthandle, [shares / explains] [what this clip is about]." Look up the client's real handle (Martínez-Cid Law = @martinezcidlaw). Use the guest's **current** title and confirm it with Joanne: Jordi Martínez-Cid = **Managing Partner** (not "Partner"). Never guess.
   3. "🎙️ Watch the full episode at the link in bio."
   4. A question to viewers + 👇
   5. 5 hashtags (e.g. #EntrepreneurStory #BusinessLeaders #Miamibusiness #lawfirm + 1 topic tag).
@@ -404,3 +404,4 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
 | Last word cut by the end card: "let him say 'fuller life' and let us hear it fully before you add the logo" | Hold the last shot ~1 s after the final word (muted held beat) so the end-card whoosh starts after the word has fully ended | config: muted `E` piece at the end |
 | Gold on a phrase she didn't want highlighted ("days into their life") | Gold only on the key facts and payoffs; ask when unsure | config `hl` |
 | Guest says a web address that doesn't match the real one ("sfdn.org"; the careers page is sfldonor.org/careers, per Joanne) | On screen, show the working link the client uses (gold caption on that moment), not the spoken one; ask Joanne for the real URL when one is said | config `phrases` |
+| Jordi's title written as "Partner" in the caption and YouTube name card (Joanne: he is **Managing Partner**) | Confirm the guest's current title with Joanne before any caption, card or cover; fixed in `youtube_builder.py` | §14, youtube_builder.py |

@@ -201,7 +201,7 @@ def cap16(g,sc=1.0):
 
 # ---------- title card ----------
 TITLE1='Talent, AI & Building a Law Firm:'; TITLE2='Advice for Miami Business Owners'
-SUB='with Jordi Martínez-Cid, Partner, Martínez-Cid Law'
+SUB='with Jordi Martínez-Cid, Managing Partner, Martínez-Cid Law'
 def title_frame():
     W,H=1920,1080; y=np.linspace(0,1,H)[:,None,None]; bg=(np.array(N900)*(1-y)+np.array(N800)*y)*np.ones((1,W,1))
     im=Image.fromarray(bg.astype(np.uint8)).convert('RGBA'); d=ImageDraw.Draw(im)
@@ -219,7 +219,7 @@ TOPICS=['Starting his own firm','Hiring the right people','AI and the courts']
 def showcase(t):
     W,H=1920,1080; lay=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(lay)
     out=1-ease((t-(SHOWF/FPS-0.35))/0.35) if t>SHOWF/FPS-0.35 else 1
-    for k,(nm,ti,x0) in enumerate([('Jordi Martínez-Cid','Partner, Martínez-Cid Law',60),('George Dargham','CEO, OfficeFurniture4Sale',1020)]):
+    for k,(nm,ti,x0) in enumerate([('Jordi Martínez-Cid','Managing Partner, Martínez-Cid Law',60),('George Dargham','CEO, OfficeFurniture4Sale',1020)]):
         a=ease((t-0.3-k*0.25)/0.35)*out
         if a<=0: continue
         fn=F(FS,700,52); ft=F(FG,400,30); w=max(660,max(d.textlength(nm,font=fn),d.textlength(ti,font=ft))+110); dx=int(-40*(1-a))   # bigger text, longer box (Joanne)
