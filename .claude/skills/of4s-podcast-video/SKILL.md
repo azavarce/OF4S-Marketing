@@ -230,7 +230,7 @@ Several clips from the same episode go out over a few weeks, so **captions must 
 - Each caption says what **this** clip is about, not a summary of the whole episode (the full-episode post already did that).
 - George's page = his voice (short, upbeat, personal). OF4S page = brand voice, more official. Never post the same clip on both pages on the same day.
 - **Instagram Reel caption formula (approved on EPGD, used on Martínez-Cid):** keep it short, 5 blocks:
-  1. One hook line.
+  1. One hook line. **First reel of a new guest = an introductory line** (e.g. "New guest on the podcast: meet the team behind @clienthandle."), not a clever line that only makes sense after watching (Joanne, Martínez-Cid Reel 01).
   2. "Full Name, Title at @clienthandle, [shares / explains] [what this clip is about]." Look up the client's real handle (Martínez-Cid Law = @martinezcidlaw). Use the guest's **current** title and confirm it with Joanne: Jordi Martínez-Cid = **Managing Partner** (not "Partner"). Never guess.
   3. "🎙️ Watch the full episode at the link in bio."
   4. A question to viewers + 👇
