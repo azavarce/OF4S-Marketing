@@ -204,6 +204,7 @@ Reply on the original email thread. Joanne prefers short, plain sign-offs ("Than
   - **Title, big**: ~122–126 px Schibsted Grotesk Bold, line 1 white, line 2 gold #F6B560, x ~80, starting y ~1068, line gap ≈ font size, soft dark shadow. Keep lines short so the size fits (≤ ~910 px wide).
   - The gold line overlaps only the **top of the guest's head**; eyes stay clear (move the guest frame up/down to get this).
   - No job title line, no logo. (Martínez-Cid Reel 01 cover: `assets/covers/MartinezCid_01_cover.jpg`.)
+- **George's expression (Joanne, Martínez-Cid Reel 01 after 4 rounds):** calm and attentive, "more serious but not too serious": a slight warm smile while looking toward the guest. Not laughing, not mid-word, not hand-on-chin, not eyes half closed, not a tight serious profile. Approved frame: YouTube v7 at 967 s. Show a sheet of 3 when picking.
 - Use frames where both people look **engaged, not frowning**, with mouths closed or mid-natural-expression. Use a **different frame for each reel**.
 - Title = a short title, **not a fake quote**. Avoid leading with numbers unless she asks. Don't change the text size unless asked.
 - When she dislikes a frame, offer 3 alternatives side by side.
