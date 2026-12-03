@@ -1,0 +1,1788 @@
+{
+ "kidney": {
+  "out": "SFDN_01_KidneyTransplant_v1.mp4",
+  "music": "nastelbom-motivation-motivation-background-617070.mp3",
+  "music_ss": 1.325,
+  "music_loop": 8.889,
+  "beddb": 19,
+  "tx": 830,
+  "gx": 1390,
+  "base": [
+   [
+    "Q",
+    189.66,
+    194.44,
+    "G"
+   ],
+   [
+    "T1",
+    243.42,
+    278.8,
+    "T"
+   ],
+   [
+    "T2",
+    283.12,
+    297.64,
+    "T"
+   ],
+   [
+    "T3",
+    299.84,
+    306.52,
+    "T"
+   ],
+   [
+    "T4",
+    337.66,
+    356.7,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "invincible",
+    "you think you're",
+    "invincible"
+   ],
+   [
+    "law school",
+    "I decided to go to",
+    "law school"
+   ],
+   [
+    "mortality",
+    "encountering",
+    "mortality"
+   ],
+   [
+    "14th year",
+    "I just celebrated my",
+    "14th year"
+   ],
+   [
+    "organ donor",
+    "to become an",
+    "organ donor"
+   ],
+   [
+    "kidney transplant",
+    "You actually are a",
+    "kidney transplant"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "school",
+     "right",
+     "people"
+    ],
+    [
+     "school.",
+     "People"
+    ]
+   ],
+   [
+    [
+     "today",
+     "and",
+     "to",
+     "I"
+    ],
+    [
+     "today.",
+     "I"
+    ]
+   ],
+   [
+    [
+     "patient",
+     "correct"
+    ],
+    [
+     "patient,",
+     "correct?"
+    ]
+   ],
+   [
+    [
+     "stressful",
+     "and",
+     "I",
+     "said"
+    ],
+    [
+     "stressful?",
+     "And",
+     "I",
+     "said,"
+    ]
+   ]
+  ]
+ },
+ "myth": {
+  "out": "SFDN_02_DonationMyths_v1.mp4",
+  "music": "atlasaudio-background-smooth-512254.mp3",
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1250,
+  "base": [
+   [
+    "H1",
+    868.52,
+    872.4,
+    "T"
+   ],
+   [
+    "K",
+    0,
+    0.3,
+    "K"
+   ],
+   [
+    "Qa",
+    791.86,
+    801.6,
+    "S"
+   ],
+   [
+    "Qb",
+    801.6,
+    811.5,
+    "G"
+   ],
+   [
+    "T1a",
+    815.18,
+    818.9,
+    "T"
+   ],
+   [
+    "T1b",
+    819.58,
+    823.02,
+    "T"
+   ],
+   [
+    "T1c",
+    823.64,
+    840.55,
+    "T"
+   ],
+   [
+    "T2",
+    868.52,
+    872.4,
+    "T"
+   ],
+   [
+    "T3",
+    879.04,
+    897.9,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "after death",
+    "donation happens",
+    "after death"
+   ],
+   [
+    "registered organ donor",
+    "I'm already a",
+    "registered organ donor"
+   ],
+   [
+    "every single family",
+    "approaches",
+    "every single family"
+   ],
+   [
+    "the pressure",
+    "relieves the family",
+    "the pressure"
+   ],
+   [
+    "one of the myths",
+    "that's",
+    "one of the myths"
+   ],
+   [
+    "save your life",
+    "any and everything to",
+    "save your life"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "that",
+     "no",
+     "yes"
+    ],
+    [
+     "that?",
+     "Yes,"
+    ]
+   ],
+   [
+    [
+     "that",
+     "yes"
+    ],
+    [
+     "that?",
+     "Yes,"
+    ]
+   ],
+   [
+    [
+     "way",
+     "okay"
+    ],
+    [
+     "way."
+    ]
+   ],
+   [
+    [
+     "moment",
+     "the",
+     "decisions",
+     "already"
+    ],
+    [
+     "moment.",
+     "The",
+     "decision's",
+     "already"
+    ]
+   ],
+   [
+    [
+     "understand",
+     "right",
+     "all"
+    ],
+    [
+     "understand,",
+     "right?",
+     "All"
+    ]
+   ],
+   [
+    [
+     "election",
+     "it",
+     "relieves"
+    ],
+    [
+     "election,",
+     "it",
+     "relieves"
+    ]
+   ],
+   [
+    [
+     "life",
+     "saving",
+     "interventions"
+    ],
+    [
+     "life-saving",
+     "interventions"
+    ]
+   ]
+  ]
+ },
+ "eight": {
+  "out": "SFDN_03_OneDonorEightLives_v1.mp4",
+  "music": "nastelbom-news-news-music-629329.mp3",
+  "beddb": 21,
+  "tx": 830,
+  "gx": 1160,
+  "base": [
+   [
+    "Qa",
+    1087.46,
+    1090.0,
+    "G"
+   ],
+   [
+    "Qb",
+    1090.0,
+    1092.0,
+    "S"
+   ],
+   [
+    "Qc",
+    1092.0,
+    1097.1,
+    "G"
+   ],
+   [
+    "T1",
+    1097.4,
+    1109.12,
+    "T"
+   ],
+   [
+    "T2",
+    1109.42,
+    1148.98,
+    "T"
+   ],
+   [
+    "T3",
+    1150.94,
+    1159.75,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "one person too many",
+    "that's",
+    "one person too many"
+   ],
+   [
+    "down to zero",
+    "all the way",
+    "down to zero"
+   ],
+   [
+    "eight lives",
+    "save up to",
+    "eight lives"
+   ],
+   [
+    "15 people",
+    "every single day,",
+    "15 people"
+   ],
+   [
+    "during the time",
+    "somebody will pass away",
+    "during the time"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "organ",
+     "is",
+     "miami",
+     "being",
+     "having"
+    ],
+    [
+     "Is",
+     "Miami",
+     "being,",
+     "having"
+    ]
+   ],
+   [
+    [
+     "is",
+     "miami",
+     "being",
+     "having"
+    ],
+    [
+     "Is",
+     "Miami",
+     "being,",
+     "having"
+    ]
+   ],
+   [
+    [
+     "2",
+     "000"
+    ],
+    [
+     "2,000"
+    ]
+   ],
+   [
+    [
+     "list",
+     "is",
+     "that",
+     "above",
+     "average",
+     "is",
+     "that"
+    ],
+    [
+     "list,",
+     "is",
+     "that",
+     "above",
+     "average?",
+     "Is",
+     "that"
+    ]
+   ],
+   [
+    [
+     "size",
+     "or",
+     "what's",
+     "you",
+     "know",
+     "what",
+     "i",
+     "honestly",
+     "i"
+    ],
+    [
+     "size,",
+     "or",
+     "what's\u2026",
+     "You",
+     "know",
+     "what,",
+     "I",
+     "honestly,",
+     "I"
+    ]
+   ],
+   [
+    [
+     "that",
+     "what",
+     "i",
+     "say",
+     "is",
+     "i",
+     "mean",
+     "even"
+    ],
+    [
+     "that.",
+     "What",
+     "I",
+     "say",
+     "is,",
+     "I",
+     "mean,",
+     "even"
+    ]
+   ],
+   [
+    [
+     "many",
+     "yeah",
+     "and"
+    ],
+    [
+     "many.",
+     "Yeah,",
+     "and"
+    ]
+   ],
+   [
+    [
+     "people",
+     "okay",
+     "what"
+    ],
+    [
+     "people.",
+     "What"
+    ]
+   ],
+   [
+    [
+     "zero",
+     "okay",
+     "because"
+    ],
+    [
+     "zero,",
+     "because"
+    ]
+   ],
+   [
+    [
+     "staggering",
+     "number",
+     "one",
+     "if"
+    ],
+    [
+     "staggering.",
+     "Number",
+     "one,",
+     "if"
+    ]
+   ],
+   [
+    [
+     "save",
+     "you",
+     "can",
+     "save"
+    ],
+    [
+     "save,",
+     "you",
+     "can",
+     "save"
+    ]
+   ],
+   [
+    [
+     "immense",
+     "you",
+     "can"
+    ],
+    [
+     "immense.",
+     "You",
+     "can"
+    ]
+   ],
+   [
+    [
+     "person",
+     "and",
+     "unfortunately"
+    ],
+    [
+     "person.",
+     "And",
+     "unfortunately,"
+    ]
+   ],
+   [
+    [
+     "transplant",
+     "list"
+    ],
+    [
+     "transplant\u2026"
+    ]
+   ]
+  ]
+ },
+ "partner": {
+  "out": "SFDN_04_WorkWithGeorge_v1.mp4",
+  "music": "velariomusic-upbeat-chill-613805.mp3",
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "Qa",
+    1308.3,
+    1310.0,
+    "S"
+   ],
+   [
+    "Qb",
+    1310.0,
+    1313.0,
+    "G"
+   ],
+   [
+    "T1",
+    1313.0,
+    1320.02,
+    "T"
+   ],
+   [
+    "T2a",
+    1332.88,
+    1341.84,
+    "T"
+   ],
+   [
+    "T2b",
+    1342.95,
+    1343.7,
+    "T"
+   ],
+   [
+    "T2c",
+    1344.38,
+    1360.1,
+    "T"
+   ],
+   [
+    "P",
+    1360.1,
+    1360.45,
+    "T",
+    {
+     "mute": true
+    }
+   ],
+   [
+    "T3",
+    1367.9,
+    1369.72,
+    "T"
+   ],
+   [
+    "T4a",
+    1370.7,
+    1385.44,
+    "T"
+   ],
+   [
+    "T4b",
+    1385.76,
+    1396.2,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "George and his team",
+    "work with",
+    "George and his team"
+   ],
+   [
+    "wonderful partner",
+    "have been a",
+    "wonderful partner"
+   ],
+   [
+    "gray shell",
+    "kind of a",
+    "gray shell"
+   ],
+   [
+    "pods",
+    "some of the",
+    "pods"
+   ],
+   [
+    "serious work",
+    "we do very",
+    "serious work"
+   ],
+   [
+    "next level",
+    "just are",
+    "next level"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "office",
+     "and",
+     "the",
+     "um",
+     "look"
+    ],
+    [
+     "office.",
+     "Look,"
+    ]
+   ],
+   [
+    [
+     "office",
+     "and",
+     "the",
+     "look"
+    ],
+    [
+     "office.",
+     "Look,"
+    ]
+   ],
+   [
+    [
+     "office",
+     "i",
+     "mean",
+     "12",
+     "14",
+     "15"
+    ],
+    [
+     "office,",
+     "I",
+     "mean,",
+     "12,",
+     "14,",
+     "15"
+    ]
+   ],
+   [
+    [
+     "relax",
+     "yeah",
+     "and"
+    ],
+    [
+     "relax.",
+     "And"
+    ]
+   ],
+   [
+    [
+     "hard",
+     "concentrate",
+     "but"
+    ],
+    [
+     "hard,",
+     "concentrate,",
+     "but"
+    ]
+   ],
+   [
+    [
+     "built",
+     "out",
+     "tvs"
+    ],
+    [
+     "built-out",
+     "TVs"
+    ]
+   ],
+   [
+    [
+     "is",
+     "is",
+     "important"
+    ],
+    [
+     "is",
+     "important."
+    ]
+   ]
+  ],
+  "voice": "a1_dc.wav",
+  "photos": [
+   {
+    "at": "pods",
+    "paths": [
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podA.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podB.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podC.png"
+    ],
+    "each": 0.45,
+    "collage": true,
+    "hold": 0.9
+   }
+  ],
+  "broll": [
+   {
+    "at": "beautiful",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      2.0,
+      1.6
+     ]
+    ]
+   },
+   {
+    "at": "innovative",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      9.12,
+      1.42
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      0.0,
+      1.7
+     ]
+    ]
+   },
+   {
+    "at": "comfortable space",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      2.4,
+      0.8
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      5.95,
+      0.8
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      0.85,
+      0.8
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      9.4,
+      0.8
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      4.1,
+      0.8
+     ]
+    ]
+   },
+   {
+    "at": "couches",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      10.66,
+      1.4
+     ],
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      6.8,
+      1.1
+     ]
+    ]
+   }
+  ]
+ },
+ "office": {
+  "out": "SFDN_05_NotJustCubicles_v1.mp4",
+  "music": null,
+  "beddb": 22,
+  "tx": 830,
+  "gx": 1350,
+  "base": [
+   [
+    "T1",
+    1480.24,
+    1489.27,
+    "T"
+   ],
+   [
+    "T2",
+    1508.1,
+    1520.34,
+    "T"
+   ],
+   [
+    "G1a",
+    1397.98,
+    1403.45,
+    "S"
+   ],
+   [
+    "G1b",
+    1404.5,
+    1412.85,
+    "S"
+   ],
+   [
+    "G1c",
+    1413.85,
+    1424.25,
+    "S"
+   ],
+   [
+    "G2a",
+    1427.98,
+    1432.3,
+    "S"
+   ],
+   [
+    "G2b",
+    1432.95,
+    1437.4,
+    "S"
+   ],
+   [
+    "G2c",
+    1437.85,
+    1438.85,
+    "S"
+   ],
+   [
+    "G3a",
+    1440.28,
+    1443.05,
+    "S"
+   ],
+   [
+    "G3b",
+    1443.2,
+    1446.4,
+    "S"
+   ]
+  ],
+  "hl": [
+   [
+    "life and death",
+    "the intersection of",
+    "life and death"
+   ],
+   [
+    "cubicles",
+    "fully packed with",
+    "cubicles"
+   ],
+   [
+    "feel at home",
+    "we want them to",
+    "feel at home"
+   ],
+   [
+    "work environment",
+    "cares about the",
+    "work environment"
+   ],
+   [
+    "three principles",
+    "We're guided by",
+    "three principles"
+   ],
+   [
+    "makes a difference",
+    "it",
+    "makes a difference"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "undressed",
+     "for",
+     "my",
+     "team"
+    ],
+    [
+     "Andres",
+     "and",
+     "my",
+     "team,"
+    ]
+   ],
+   [
+    [
+     "now",
+     "look",
+     "we",
+     "have"
+    ],
+    [
+     "Look,",
+     "we",
+     "have"
+    ]
+   ],
+   [
+    [
+     "look",
+     "we",
+     "have"
+    ],
+    [
+     "Look,",
+     "we",
+     "have"
+    ]
+   ]
+  ],
+  "photos": [
+   {
+    "at": "couch",
+    "paths": [
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/orange2.webp"
+    ],
+    "each": 1.4
+   },
+   {
+    "at": "break room",
+    "paths": [
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break1.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break2.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break3.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/break4.webp",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/cafe1.webp"
+    ],
+    "each": 0.5
+   },
+   {
+    "at": "silent booths",
+    "paths": [
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podA.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podB.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podC.png"
+    ],
+    "each": 0.55
+   }
+  ],
+  "broll": [
+   {
+    "at": "lounge areas",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      10.66,
+      1.25
+     ]
+    ]
+   },
+   {
+    "at": "collaboration areas",
+    "clips": [
+     [
+      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/tour.mov",
+      5.76,
+      1.35
+     ]
+    ]
+   }
+  ]
+ },
+ "works": {
+  "out": "SFDN_06_HowDonationWorks_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "Qa",
+    714.7,
+    715.78,
+    "G"
+   ],
+   [
+    "Qb",
+    740.25,
+    743.9,
+    "G"
+   ],
+   [
+    "Qc",
+    743.9,
+    747.0,
+    "S"
+   ],
+   [
+    "T1a",
+    750.65,
+    765.89,
+    "T"
+   ],
+   [
+    "T1b",
+    765.89,
+    768.6,
+    "T",
+    {
+     "nocut": true
+    }
+   ],
+   [
+    "T2",
+    769.38,
+    788.85,
+    "T"
+   ],
+   [
+    "T3a",
+    908.55,
+    911.55,
+    "T"
+   ],
+   [
+    "T3b",
+    919.15,
+    921.6,
+    "T"
+   ],
+   [
+    "T3c",
+    922.58,
+    926.7,
+    "T"
+   ],
+   [
+    "T3d",
+    927.1,
+    931.95,
+    "T"
+   ],
+   [
+    "T4a",
+    940.95,
+    944.7,
+    "T"
+   ],
+   [
+    "T4c",
+    945.02,
+    948.36,
+    "T"
+   ],
+   [
+    "T4d",
+    948.85,
+    950.62,
+    "T"
+   ],
+   [
+    "E",
+    950.62,
+    951.62,
+    "T",
+    {
+     "mute": true
+    }
+   ]
+  ],
+  "hl": [
+   [
+    "allocation",
+    "a department called",
+    "allocation"
+   ],
+   [
+    "family services",
+    "a department called",
+    "family services"
+   ],
+   [
+    "Texas",
+    "a team in recently from",
+    "Texas"
+   ],
+   [
+    "fuller life",
+    "allow them to have a",
+    "fuller life"
+   ]
+  ],
+  "fix": {},
+  "drop": [],
+  "phrases": [
+   [
+    [
+     "that",
+     "apartment"
+    ],
+    [
+     "that",
+     "department"
+    ]
+   ],
+   [
+    [
+     "a",
+     "inform"
+    ],
+    [
+     "A,",
+     "inform"
+    ]
+   ],
+   [
+    [
+     "b",
+     "seek"
+    ],
+    [
+     "B,",
+     "seek"
+    ]
+   ],
+   [
+    [
+     "health",
+     "care"
+    ],
+    [
+     "healthcare"
+    ]
+   ]
+  ]
+ },
+ "gratitude": {
+  "out": "SFDN_07_GriefAndGratitude_A_Hook_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "H1",
+    1201.78,
+    1207.65,
+    "T"
+   ],
+   [
+    "K",
+    0,
+    0.3,
+    "K"
+   ],
+   [
+    "T1a",
+    1170.1,
+    1170.95,
+    "T"
+   ],
+   [
+    "T1b",
+    1175.02,
+    1178.22,
+    "T"
+   ],
+   [
+    "G1",
+    1178.24,
+    1180.5,
+    "G"
+   ],
+   [
+    "G2",
+    1182.38,
+    1183.62,
+    "G"
+   ],
+   [
+    "T2",
+    1186.84,
+    1188.38,
+    "T"
+   ],
+   [
+    "T3a",
+    1189.6,
+    1193.4,
+    "T"
+   ],
+   [
+    "T3b",
+    1194.08,
+    1199.95,
+    "T"
+   ],
+   [
+    "T3c",
+    1201.78,
+    1223.4,
+    "T"
+   ],
+   [
+    "T3d",
+    1223.75,
+    1226.35,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "grief and gratitude",
+    "the very few places where",
+    "grief and gratitude"
+   ],
+   [
+    "50 to 60 jobs",
+    "we have about",
+    "50 to 60 jobs"
+   ],
+   [
+    "save someone",
+    "their final act is to help to",
+    "save someone"
+   ],
+   [
+    "sfldonor.org/careers",
+    "",
+    "sfldonor.org/careers"
+   ]
+  ],
+  "fix": {},
+  "drop": [
+   "okay"
+  ],
+  "phrases": [
+   [
+    [
+     "you",
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "You",
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "where",
+     "can",
+     "they",
+     "find",
+     "that"
+    ],
+    [
+     "Where",
+     "can",
+     "they",
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that"
+    ],
+    [
+     "You",
+     "heard",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "find",
+     "that"
+    ],
+    [
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "sfdn",
+     ".org"
+    ],
+    [
+     "sfldonor.org/careers"
+    ]
+   ]
+  ]
+ },
+ "gratitude_b": {
+  "out": "SFDN_07_GriefAndGratitude_B_NoHook_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "T1a",
+    1170.1,
+    1170.95,
+    "T"
+   ],
+   [
+    "T1b",
+    1175.02,
+    1178.22,
+    "T"
+   ],
+   [
+    "G1",
+    1178.24,
+    1180.5,
+    "G"
+   ],
+   [
+    "G2",
+    1182.38,
+    1183.62,
+    "G"
+   ],
+   [
+    "T2",
+    1186.84,
+    1188.38,
+    "T"
+   ],
+   [
+    "T3a",
+    1189.6,
+    1193.4,
+    "T"
+   ],
+   [
+    "T3b",
+    1194.08,
+    1199.95,
+    "T"
+   ],
+   [
+    "T3c",
+    1201.78,
+    1223.4,
+    "T"
+   ],
+   [
+    "T3d",
+    1223.75,
+    1226.35,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "grief and gratitude",
+    "the very few places where",
+    "grief and gratitude"
+   ],
+   [
+    "50 to 60 jobs",
+    "we have about",
+    "50 to 60 jobs"
+   ],
+   [
+    "save someone",
+    "their final act is to help to",
+    "save someone"
+   ],
+   [
+    "sfldonor.org/careers",
+    "",
+    "sfldonor.org/careers"
+   ]
+  ],
+  "fix": {},
+  "drop": [
+   "okay"
+  ],
+  "phrases": [
+   [
+    [
+     "you",
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "You",
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "where",
+     "can",
+     "they",
+     "find",
+     "that"
+    ],
+    [
+     "Where",
+     "can",
+     "they",
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that"
+    ],
+    [
+     "You",
+     "heard",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "find",
+     "that"
+    ],
+    [
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "sfdn",
+     ".org"
+    ],
+    [
+     "sfldonor.org/careers"
+    ]
+   ]
+  ]
+ },
+ "gratitude_c": {
+  "out": "SFDN_07_GriefAndGratitude_C_50to60Jobs_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "T1b",
+    1175.0,
+    1178.22,
+    "T"
+   ],
+   [
+    "G1",
+    1178.24,
+    1180.5,
+    "G"
+   ],
+   [
+    "G2",
+    1182.38,
+    1183.62,
+    "G"
+   ],
+   [
+    "T2",
+    1186.84,
+    1188.38,
+    "T"
+   ],
+   [
+    "T3a",
+    1189.6,
+    1193.4,
+    "T"
+   ],
+   [
+    "T3b",
+    1194.08,
+    1199.95,
+    "T"
+   ],
+   [
+    "T3c",
+    1201.78,
+    1223.4,
+    "T"
+   ],
+   [
+    "T3d",
+    1223.75,
+    1226.35,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "grief and gratitude",
+    "the very few places where",
+    "grief and gratitude"
+   ],
+   [
+    "50 to 60 jobs",
+    "we have about",
+    "50 to 60 jobs"
+   ],
+   [
+    "save someone",
+    "their final act is to help to",
+    "save someone"
+   ],
+   [
+    "sfldonor.org/careers",
+    "",
+    "sfldonor.org/careers"
+   ]
+  ],
+  "fix": {},
+  "drop": [
+   "okay",
+   "plug"
+  ],
+  "phrases": [
+   [
+    [
+     "you",
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "You",
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "where",
+     "can",
+     "they",
+     "find",
+     "that"
+    ],
+    [
+     "Where",
+     "can",
+     "they",
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that"
+    ],
+    [
+     "You",
+     "heard",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "find",
+     "that"
+    ],
+    [
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "sfdn",
+     ".org"
+    ],
+    [
+     "sfldonor.org/careers"
+    ]
+   ]
+  ]
+ }
+}
