@@ -195,6 +195,13 @@ Reply on the original email thread. Joanne prefers short, plain sign-offs ("Than
 
 **Covers (Instagram)**
 - Approved style: **split screen** (George top, guest bottom, navy seam), title on the **guest's half**, left-aligned, white line + gold line, **subtle navy shade**, **no logo**, both faces inside the 3:4 grid crop (y 240–1680). Text may touch the top of the guest's head slightly.
+- **Exact layout (reference: `assets/covers/EPGD_cover_reference.webp`; script: `reference/cover_builder.py`)**, 1080x1920:
+  - George top half (0–955), guest bottom half (963–1920), navy seam #15273F 8 px at y 955.
+  - Subtle navy shade from the seam fading out over ~450 px.
+  - **Guest's full name first**: small capitals, wide letter-spacing, Schibsted Grotesk Bold ~44 px, light grey, x 84, y ~1002.
+  - **Title, big**: ~122–126 px Schibsted Grotesk Bold, line 1 white, line 2 gold #F6B560, x ~80, starting y ~1068, line gap ≈ font size, soft dark shadow. Keep lines short so the size fits (≤ ~910 px wide).
+  - The gold line overlaps only the **top of the guest's head**; eyes stay clear (move the guest frame up/down to get this).
+  - No job title line, no logo. (Martínez-Cid Reel 01 cover: `assets/covers/MartinezCid_01_cover.jpg`.)
 - Use frames where both people look **engaged, not frowning**, with mouths closed or mid-natural-expression. Use a **different frame for each reel**.
 - Title = a short title, **not a fake quote**. Avoid leading with numbers unless she asks. Don't change the text size unless asked.
 - When she dislikes a frame, offer 3 alternatives side by side.
@@ -343,3 +350,4 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
 | Scheduled sessions have no Drive/Gmail connector | Put the Drive file IDs in the task prompt; download with curl `drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`; deliver in that session's chat | — |
 | Brand on a cup / product in shot | Track the logo box every frame (OpenCV tracker, re-checked with template match), smooth the box over ~0.5 s, soft `gblur` (sigma ~20) inside a feathered mask a little bigger than the logo; only the branded item; check every frame where it appears (no saved script yet: save it when built) | — |
 | Scheduled task ran with **no repo attached** (SFDN, Nov 26: stopped after 1.5 min, no videos) | A scheduled task starts a fresh session: it does NOT inherit this session's repo. Before relying on one: make sure it is created with the repo attached (or use `create_session` with `source_url` of the repo), then **test it the same day** (start a short test run and check it can read SKILL.md and the Drive files), and check `last_run` right after the scheduled time. Never assume. | — |
+| Instagram cover layout guessed from the written rule (title at bottom, small, name below) and Joanne rejected it | Match the saved EPGD reference cover exactly: name in spaced capitals on top, big 2-line title overlapping the top of the guest's head | `reference/cover_builder.py`, `assets/covers/` |
