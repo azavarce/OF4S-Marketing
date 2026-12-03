@@ -1019,6 +1019,15 @@
      "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/photos_sfdn/cafe1.webp"
     ],
     "each": 0.5
+   },
+   {
+    "at": "silent booths",
+    "paths": [
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podA.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podB.png",
+     "/tmp/claude-0/-home-user-OF4S-Marketing/9307d0f3-0ffd-5037-901b-bb5c6d4ef557/scratchpad/new_media/podC.png"
+    ],
+    "each": 0.55
    }
   ],
   "broll": [
