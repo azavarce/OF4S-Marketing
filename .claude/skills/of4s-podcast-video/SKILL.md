@@ -229,6 +229,13 @@ Several clips from the same episode go out over a few weeks, so **captions must 
 - Rotate hashtags slightly per post (keep 2–3 core tags, swap the topic tags).
 - Each caption says what **this** clip is about, not a summary of the whole episode (the full-episode post already did that).
 - George's page = his voice (short, upbeat, personal). OF4S page = brand voice, more official. Never post the same clip on both pages on the same day.
+- **Instagram Reel caption formula (approved on EPGD, used on Martínez-Cid):** keep it short, 5 blocks:
+  1. One hook line.
+  2. "Full Name, Title at @clienthandle, [shares / explains] [what this clip is about]." Look up the client's real handle (Martínez-Cid Law = @martinezcidlaw); never guess.
+  3. "🎙️ Watch the full episode at the link in bio."
+  4. A question to viewers + 👇
+  5. 5 hashtags (e.g. #EntrepreneurStory #BusinessLeaders #Miamibusiness #lawfirm + 1 topic tag).
+- Law-firm guests: no "expert", "specialist" or "best" (Florida Bar).
 
 ## 15. Outside producer's feedback (on EPGD Reel 1 "networking" + George's series trailer)
 
