@@ -1218,7 +1218,7 @@
   ]
  },
  "gratitude": {
-  "out": "SFDN_07_GriefAndGratitude_v1.mp4",
+  "out": "SFDN_07_GriefAndGratitude_A_Hook_v1.mp4",
   "music": null,
   "beddb": 20,
   "tx": 830,
@@ -1303,14 +1303,14 @@
     "50 to 60 jobs"
    ],
    [
-    "sfdn.org",
-    "",
-    "sfdn.org"
-   ],
-   [
     "save someone",
     "their final act is to help to",
     "save someone"
+   ],
+   [
+    "sfldonor.org/careers",
+    "",
+    "sfldonor.org/careers"
    ]
   ],
   "fix": {},
@@ -1318,23 +1318,6 @@
    "okay"
   ],
   "phrases": [
-   [
-    [
-     "sfdn",
-     ".org"
-    ],
-    [
-     "sfdn.org"
-    ]
-   ],
-   [
-    [
-     "sfdn.org"
-    ],
-    [
-     "sfdn.org"
-    ]
-   ],
    [
     [
      "you",
@@ -1424,10 +1407,11 @@
    ],
    [
     [
-     "sfdn.org"
+     "sfdn",
+     ".org"
     ],
     [
-     "sfdn.org."
+     "sfldonor.org/careers"
     ]
    ]
   ]
@@ -1506,14 +1490,14 @@
     "50 to 60 jobs"
    ],
    [
-    "sfdn.org",
-    "",
-    "sfdn.org"
-   ],
-   [
     "save someone",
     "their final act is to help to",
     "save someone"
+   ],
+   [
+    "sfldonor.org/careers",
+    "",
+    "sfldonor.org/careers"
    ]
   ],
   "fix": {},
@@ -1521,23 +1505,6 @@
    "okay"
   ],
   "phrases": [
-   [
-    [
-     "sfdn",
-     ".org"
-    ],
-    [
-     "sfdn.org"
-    ]
-   ],
-   [
-    [
-     "sfdn.org"
-    ],
-    [
-     "sfdn.org"
-    ]
-   ],
    [
     [
      "you",
@@ -1627,10 +1594,11 @@
    ],
    [
     [
-     "sfdn.org"
+     "sfdn",
+     ".org"
     ],
     [
-     "sfdn.org."
+     "sfldonor.org/careers"
     ]
    ]
   ]
@@ -1644,7 +1612,7 @@
   "base": [
    [
     "T1b",
-    1174.96,
+    1175.0,
     1178.22,
     "T"
    ],
@@ -1703,38 +1671,22 @@
     "50 to 60 jobs"
    ],
    [
-    "sfdn.org",
-    "",
-    "sfdn.org"
-   ],
-   [
     "save someone",
     "their final act is to help to",
     "save someone"
+   ],
+   [
+    "sfldonor.org/careers",
+    "",
+    "sfldonor.org/careers"
    ]
   ],
   "fix": {},
   "drop": [
-   "okay"
+   "okay",
+   "plug"
   ],
   "phrases": [
-   [
-    [
-     "sfdn",
-     ".org"
-    ],
-    [
-     "sfdn.org"
-    ]
-   ],
-   [
-    [
-     "sfdn.org"
-    ],
-    [
-     "sfdn.org"
-    ]
-   ],
    [
     [
      "you",
@@ -1824,10 +1776,11 @@
    ],
    [
     [
-     "sfdn.org"
+     "sfdn",
+     ".org"
     ],
     [
-     "sfdn.org."
+     "sfldonor.org/careers"
     ]
    ]
   ]
