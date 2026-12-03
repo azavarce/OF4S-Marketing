@@ -1070,10 +1070,19 @@
     "S"
    ],
    [
-    "T1",
+    "T1a",
     750.65,
-    768.5,
+    765.89,
     "T"
+   ],
+   [
+    "T1b",
+    765.89,
+    768.6,
+    "T",
+    {
+     "nocut": true
+    }
    ],
    [
     "T2",
@@ -1108,12 +1117,6 @@
    [
     "T4a",
     940.95,
-    941.55,
-    "T"
-   ],
-   [
-    "T4b",
-    943.05,
     944.7,
     "T"
    ],
@@ -1128,14 +1131,18 @@
     948.85,
     950.62,
     "T"
+   ],
+   [
+    "E",
+    950.62,
+    951.62,
+    "T",
+    {
+     "mute": true
+    }
    ]
   ],
   "hl": [
-   [
-    "days into their life",
-    "no longer the opportunity to put",
-    "days into their life"
-   ],
    [
     "allocation",
     "a department called",

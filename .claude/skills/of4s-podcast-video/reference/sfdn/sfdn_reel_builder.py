@@ -76,7 +76,7 @@ for _b in CF['base']:
     if cam == 'K': T.append(('WHIP', 0.0, 0.3, dict(cam='K'))); continue
     if _ex.get('mute'):   # Joanne: 'add a bit of a pause' after a line: hold the shot a beat, voice muted, no captions
         T.append((f"{name}_{len(T)}", st, en, dict(LOCK['T' if cam == 'L' else cam], role=cam, mute=True, mute_after=st))); continue
-    pc = pauses(st, en, 0.24, 0.20); pts = [st] + [x for c in pc for x in c] + [en]
+    pc = [] if _ex.get('nocut') else pauses(st, en, 0.24, 0.20); pts = [st] + [x for c in pc for x in c] + [en]   # nocut: keep his natural pauses (Joanne: a trimmed line 'sounds cut')
     # cam 'L' = Tyree listening (his camera) under George's voice: covers every moment George looks down / at his hands
     for k in range(0, len(pts), 2): T.append((f"{name}_{len(T)}", round(pts[k], 3), round(pts[k + 1], 3), dict(LOCK['T' if cam == 'L' else cam], role=cam)))
 # whip breathing room: hook's last word ends, hold 0.2 s (voice muted), 0.3 s whip, story speaker talks 0.1 s after he is on screen
