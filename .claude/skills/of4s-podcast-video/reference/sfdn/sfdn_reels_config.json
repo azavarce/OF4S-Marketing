@@ -1431,5 +1431,405 @@
     ]
    ]
   ]
+ },
+ "gratitude_b": {
+  "out": "SFDN_07_GriefAndGratitude_B_NoHook_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "T1a",
+    1170.1,
+    1170.95,
+    "T"
+   ],
+   [
+    "T1b",
+    1175.02,
+    1178.22,
+    "T"
+   ],
+   [
+    "G1",
+    1178.24,
+    1180.5,
+    "G"
+   ],
+   [
+    "G2",
+    1182.38,
+    1183.62,
+    "G"
+   ],
+   [
+    "T2",
+    1186.84,
+    1188.38,
+    "T"
+   ],
+   [
+    "T3a",
+    1189.6,
+    1193.4,
+    "T"
+   ],
+   [
+    "T3b",
+    1194.08,
+    1199.95,
+    "T"
+   ],
+   [
+    "T3c",
+    1201.78,
+    1223.4,
+    "T"
+   ],
+   [
+    "T3d",
+    1223.75,
+    1226.35,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "grief and gratitude",
+    "the very few places where",
+    "grief and gratitude"
+   ],
+   [
+    "50 to 60 jobs",
+    "we have about",
+    "50 to 60 jobs"
+   ],
+   [
+    "sfdn.org",
+    "",
+    "sfdn.org"
+   ],
+   [
+    "save someone",
+    "their final act is to help to",
+    "save someone"
+   ]
+  ],
+  "fix": {},
+  "drop": [
+   "okay"
+  ],
+  "phrases": [
+   [
+    [
+     "sfdn",
+     ".org"
+    ],
+    [
+     "sfdn.org"
+    ]
+   ],
+   [
+    [
+     "sfdn.org"
+    ],
+    [
+     "sfdn.org"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "You",
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "where",
+     "can",
+     "they",
+     "find",
+     "that"
+    ],
+    [
+     "Where",
+     "can",
+     "they",
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that"
+    ],
+    [
+     "You",
+     "heard",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "find",
+     "that"
+    ],
+    [
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "sfdn.org"
+    ],
+    [
+     "sfdn.org."
+    ]
+   ]
+  ]
+ },
+ "gratitude_c": {
+  "out": "SFDN_07_GriefAndGratitude_C_50to60Jobs_v1.mp4",
+  "music": null,
+  "beddb": 20,
+  "tx": 830,
+  "gx": 1245,
+  "base": [
+   [
+    "T1b",
+    1174.96,
+    1178.22,
+    "T"
+   ],
+   [
+    "G1",
+    1178.24,
+    1180.5,
+    "G"
+   ],
+   [
+    "G2",
+    1182.38,
+    1183.62,
+    "G"
+   ],
+   [
+    "T2",
+    1186.84,
+    1188.38,
+    "T"
+   ],
+   [
+    "T3a",
+    1189.6,
+    1193.4,
+    "T"
+   ],
+   [
+    "T3b",
+    1194.08,
+    1199.95,
+    "T"
+   ],
+   [
+    "T3c",
+    1201.78,
+    1223.4,
+    "T"
+   ],
+   [
+    "T3d",
+    1223.75,
+    1226.35,
+    "T"
+   ]
+  ],
+  "hl": [
+   [
+    "grief and gratitude",
+    "the very few places where",
+    "grief and gratitude"
+   ],
+   [
+    "50 to 60 jobs",
+    "we have about",
+    "50 to 60 jobs"
+   ],
+   [
+    "sfdn.org",
+    "",
+    "sfdn.org"
+   ],
+   [
+    "save someone",
+    "their final act is to help to",
+    "save someone"
+   ]
+  ],
+  "fix": {},
+  "drop": [
+   "okay"
+  ],
+  "phrases": [
+   [
+    [
+     "sfdn",
+     ".org"
+    ],
+    [
+     "sfdn.org"
+    ]
+   ],
+   [
+    [
+     "sfdn.org"
+    ],
+    [
+     "sfdn.org"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "You",
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "heard",
+     "that",
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "heard",
+     "that?",
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "so",
+     "50",
+     "60",
+     "jobs"
+    ],
+    [
+     "50,",
+     "60",
+     "jobs."
+    ]
+   ],
+   [
+    [
+     "where",
+     "can",
+     "they",
+     "find",
+     "that"
+    ],
+    [
+     "Where",
+     "can",
+     "they",
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "you",
+     "heard",
+     "that"
+    ],
+    [
+     "You",
+     "heard",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "find",
+     "that"
+    ],
+    [
+     "find",
+     "that?"
+    ]
+   ],
+   [
+    [
+     "sfdn.org"
+    ],
+    [
+     "sfdn.org."
+    ]
+   ]
+  ]
  }
 }
