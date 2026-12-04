@@ -2,10 +2,11 @@
 import runpy, sys, subprocess, os
 sys.argv=['x','plan']
 S='/tmp/claude-0/-home-user-OF4S-Marketing/915db505-5c90-5c27-94f4-cf4a8187b153/scratchpad'
+PREV_SHOWF=int(os.environ.get('PREV_SHOWF','270'))   # overlay length in the body being patched
 g=runpy.run_path(S+'/yt2/yt2_build.py'); R=g['R']; FPS=g['FPS']; SHOWF=g['SHOWF']; BODY=g['BODY']; ENC=g['ENC']
 # splice point = first keyframe of the existing body after the name tags; everything after it is copied untouched (no re-encode)
 kf=subprocess.run(['ffprobe','-v','error','-select_streams','v','-skip_frame','nokey','-show_entries','frame=pts_time','-of','csv=p=0','-read_intervals','%+60',R+'/body.mp4'],capture_output=True,text=True).stdout.split()
-K=next(round(float(x.strip(','))*FPS) for x in kf if x.strip(',') and round(float(x.strip(','))*FPS)>=SHOWF+30)
+K=next(round(float(x.strip(','))*FPS) for x in kf if x.strip(',') and round(float(x.strip(','))*FPS)>=max(SHOWF,PREV_SHOWF)+30)   # must also cover the OLD overlay, or its tail ghosts through
 parts=[]; H=0
 for i,(s,e,l,zz) in enumerate(BODY):
     p,n=g['piece'](f"b{i:04d}",s,e,l,zz); parts.append(p); H+=n
