@@ -218,6 +218,8 @@ Reply on the original email thread. Joanne prefers short, plain sign-offs ("Than
 - Offer 3 title + thumbnail-text **sets** side by side.
 - Description: first 1–2 lines = hook (all that shows in search), then who/what you'll learn, chapters written as **mini-hooks** (not labels), links, subscribe line, max 3 hashtags. Don't overstate outcomes; no client names; guest OKs title + thumbnail before publishing.
 
+**Thumbnail people (Joanne, Martínez-Cid):** pick both faces from one moment she likes, pulled from the 4K camera files (not the 1080p export) with the same HDR tone-map as the edit (`TMF` in youtube_builder.py), otherwise skin looks washed out. Check eyes are open frame by frame (0.2 s steps). **No hands** in the shot: fade the cutout's alpha out below the chest. Match both head sizes (Jordi 0.58 / George 0.66 from the 4K cutouts). Thumbnail text should cover the whole episode, not one moment ("How He Built His [Law Firm]"). Final: assets/thumbnails/MartinezCid_youtube_thumbnail_final.jpg.
+
 **YouTube thumbnail**
 - 1280x720. Host and guest **cut out, large, at the edges, facing each other**, placed symmetrically (same distance from each edge so lighting/shadow is even). **Dark moody background** (blurred OF4S install photo, darkened) with edge vignette. Brightened faces.
 - **3–5 words stacked in the centre**, one word in a **gold box with navy text**. Thumbnail text complements the title, doesn't repeat it. Nothing in the bottom-right corner (timestamp).
