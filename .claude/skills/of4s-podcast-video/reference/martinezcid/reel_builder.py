@@ -221,7 +221,7 @@ groups.sort(key=lambda g:g['t0'])
 i=0
 while i+1<len(groups):
     g,nx=groups[i],groups[i+1]
-    if g['kind']=='plain' and len(g['text'].split())==1 and nx['kind']=='plain' and nx['t0']-g['t1']<0.8 and len((g['text']+' '+nx['text']).split())<=4:
+    if g['kind']=='plain' and not g.get('endp') and len(g['text'].split())==1 and nx['kind']=='plain' and nx['t0']-g['t1']<0.8 and len((g['text']+' '+nx['text']).split())<=4:
         nx['text']=g['text']+' '+nx['text']; nx['t0']=g['t0']; groups.pop(i); continue
     i+=1
 for i,g in enumerate(groups):

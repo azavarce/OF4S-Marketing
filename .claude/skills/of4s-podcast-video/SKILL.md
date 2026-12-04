@@ -265,6 +265,8 @@ Reference file: `assets/trailers/EPGD_trailer_v3_reference.mp4` (Joanne approved
 | End | Navy OF4S end card: logo + line, then `officefurniture4sale.com` fades in under it (§9) |
 | No | Name card, title text, host lines, B-roll, black frames |
 
+Build: add a `trailer` key to the reel config and run `reference/martinezcid/reel_builder.py` (guest camera only; `music` = trailer track, `beddb` ≈ 12, `music_ss` = 29.5 − end-card time so the track's final hit at 29.5 s lands on the end card). Martínez-Cid trailer config (v5): lines at master times 121.92–127.12, 1002.8–1004.62 + 1009.55–1015.97, 180.40–181.7 + 182.3–182.65 + 184.78–186.12 + 187.6–189.52, 276.82–279.4, 703.77–707.36, 865.1–866.3.
+Checks before sending: transcribe the output and read every caption frame (0.5 s contact sheet). Cut a leading "And" off every line; start after a restart ("I've done some… I have done some" → start at the second); end each line's last word with punctuation (`fix`) so captions don't run into the next line; capital "I"; numbers said as words ("hundred-page", not "100 -page") so gold keywords match.
 Process: pull 10–12 candidate lines from the transcript with timestamps, propose an order (open on the guest's story / why they started, end on the funniest or strongest line), Joanne picks, then build. If a line names clients, check with Joanne first.
 
 ## 15. Outside producer's feedback (on EPGD Reel 1 "networking" + George's series trailer)
@@ -435,3 +437,4 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
 | Gold on a phrase she didn't want highlighted ("days into their life") | Gold only on the key facts and payoffs; ask when unsure | config `hl` |
 | Guest says a web address that doesn't match the real one ("sfdn.org"; the careers page is sfldonor.org/careers, per Joanne) | On screen, show the working link the client uses (gold caption on that moment), not the spoken one; ask Joanne for the real URL when one is said | config `phrases` |
 | Jordi's title written as "Partner" in the caption and YouTube name card (Joanne: he is **Managing Partner**) | Confirm the guest's current title with Joanne before any caption, card or cover; fixed in `youtube_builder.py` | §14, youtube_builder.py |
+| Trailer captions ran across lines ("shares And I said", "away i"), lowercase "i", "100 -page", a dropped "I" at a line start | `fix` adds end punctuation to each line's last word + capital I + number words; builder no longer merges a one-word caption that ends a sentence into the next one (`not g.get('endp')`); if a line-start word lands in the previous shot, join it to the next word in `voice_words.json` | reel_builder.py, §14b |
