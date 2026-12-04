@@ -232,10 +232,40 @@ Several clips from the same episode go out over a few weeks, so **captions must 
 - **Instagram Reel caption formula (approved on EPGD, used on Martínez-Cid):** keep it short, 5 blocks:
   1. One hook line. **First reel of a new guest = an introductory line** (e.g. "New guest on the podcast: meet the team behind @clienthandle."), not a clever line that only makes sense after watching (Joanne, Martínez-Cid Reel 01).
   2. "Full Name, Title at @clienthandle, [shares / explains] [what this clip is about]." Look up the client's real handle (Martínez-Cid Law = @martinezcidlaw). Use the guest's **current** title and confirm it with Joanne: Jordi Martínez-Cid = **Managing Partner** (not "Partner"). Never guess.
-  3. "🎙️ Watch the full episode at the link in bio." **Only once the full episode is live on YouTube** (ask Joanne). Before that: "🎙️ More from this conversation coming soon."
+  3. "🎙️ Watch the full episode at the link in bio." **Only once the full episode is live on YouTube** (ask Joanne). Before that: "🎙️ Stay tuned for more from [first name]'s story." (Joanne rejected "More from this conversation coming soon", generic "insights/advice/takeaways" and anything too topic-specific; keep it on the guest.)
   4. A question to viewers + 👇
   5. 5 hashtags (e.g. #EntrepreneurStory #BusinessLeaders #Miamibusiness #lawfirm + 1 topic tag).
 - Law-firm guests: no "expert", "specialist" or "best" (Florida Bar).
+- EPGD posts also used "Founding Partner of @epgdbusinesslaw 📍Miami FL" style credits; Facebook posts reuse the same text.
+- Write the hook smooth and warm, not clever or cryptic (Joanne rejected "Being a partner isn't the same as being an owner." as confusing).
+- **Approved example (Martínez-Cid Reel 01, Dec 2026):**
+  > We're excited to introduce our latest podcast guest.
+  >
+  > Jordi Martínez-Cid, Managing Partner at @martinezcidlaw, shares the moment he decided to start his own firm.
+  >
+  > 🎙️ Stay tuned for more from Jordi's story.
+  >
+  > Would you have stayed or built your own? 👇
+  >
+  > #EntrepreneurStory #BusinessLeaders #Miamibusiness #lawfirm #StartYourOwnBusiness
+- Posting time (no Miami-only data; U.S. studies, Eastern time): weekdays Tue–Thu **11 AM–1 PM**, backup 6–7 PM. Prefer the account's Insights → Most active times.
+
+## 14b. Guest trailer (vertical, Instagram) — recipe from EPGD trailer v3
+
+Reference file: `assets/trailers/EPGD_trailer_v3_reference.mp4` (Joanne approved). Match it exactly for every new guest.
+
+| Part | Spec |
+|---|---|
+| Length | **~23 s**: ~21 s of lines + **~2.3 s OF4S end card** |
+| Format | 1080x1920, 30 fps, H.264 ~8.5 Mb/s, AAC 48 kHz; loudness **−14 LUFS**, true peak ≤ −1 dBTP |
+| Picture | **Guest only** (no host, no split screen), single framing as in the reels (§5), hard cuts between lines; lighting/grade as in §5 |
+| Lines | **7 short lines** of 1.5–5 s each, every one makes sense on its own (§13). EPGD order: warning → consequence → context fact → story → money stake → punchline ("plumbing school instead of law school") last |
+| Captions | Reel style (§6): white, word-by-word, centred at ~62% height (y ≈ 1200), **gold (#F6B560) on the key words** ("the consequences", "get burned", "pro non-compete state", "wrong industry", "$250,000", "plumbing school"), gold words larger |
+| Music | Cinematic trailer track (`assets/audio/music/audioatlant-revolution-epic-action-cinematic-trailer-short-1-494839.mp3`) under the whole trailer, voice on top; final hit lands on the end card. Raw camera audio only (no reel music carried over, §13) |
+| End | Navy OF4S end card: logo + line, then `officefurniture4sale.com` fades in under it (§9) |
+| No | Name card, title text, host lines, B-roll, black frames |
+
+Process: pull 10–12 candidate lines from the transcript with timestamps, propose an order (open on the guest's story / why they started, end on the funniest or strongest line), Joanne picks, then build. If a line names clients, check with Joanne first.
 
 ## 15. Outside producer's feedback (on EPGD Reel 1 "networking" + George's series trailer)
 
