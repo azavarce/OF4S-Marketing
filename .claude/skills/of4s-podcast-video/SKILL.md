@@ -211,6 +211,13 @@ Reply on the original email thread. Joanne prefers short, plain sign-offs ("Than
 - Title = a short title, **not a fake quote**. Avoid leading with numbers unless she asks. Don't change the text size unless asked.
 - When she dislikes a frame, offer 3 alternatives side by side.
 
+**YouTube title (formula from Joanne's research: top "business podcast" videos — Diary of a CEO, Jay Shetty, Hormozi)**
+- `[Role label]: [Bold claim or command] | Guest Full Name`. Guest isn't famous → lead with the role ("Business Lawyer:", "Law Firm Founder:"), never "expert/specialist".
+- Built on the **guest's own words** (EPGD: "too many business owners are not thinking about the consequences" → "The Costly Mistake Too Many Business Owners Make"). Make it about what a **B2B viewer gets** (a mistake to avoid, how to hire/keep people, AI), not only the guest's biography. Title + thumbnail are what people see when the link is shared: together they must make a business owner want to click.
+- Thumbnail text **complements** the title (adds the hook, doesn't repeat it), ~4 words, one word in the gold box. Clear about who did what (rejected "Free Contract" → "Internet Contract").
+- Offer 3 title + thumbnail-text **sets** side by side.
+- Description: first 1–2 lines = hook (all that shows in search), then who/what you'll learn, chapters written as **mini-hooks** (not labels), links, subscribe line, max 3 hashtags. Don't overstate outcomes; no client names; guest OKs title + thumbnail before publishing.
+
 **YouTube thumbnail**
 - 1280x720. Host and guest **cut out, large, at the edges, facing each other**, placed symmetrically (same distance from each edge so lighting/shadow is even). **Dark moody background** (blurred OF4S install photo, darkened) with edge vignette. Brightened faces.
 - **3–5 words stacked in the centre**, one word in a **gold box with navy text**. Thumbnail text complements the title, doesn't repeat it. Nothing in the bottom-right corner (timestamp).
