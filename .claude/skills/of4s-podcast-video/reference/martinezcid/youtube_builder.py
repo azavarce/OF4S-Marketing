@@ -134,7 +134,7 @@ if STEP in ('all','video'):
 # ---------- timeline ----------
 parts=json.load(open(R+'/parts.json')) if os.path.exists(R+'/parts.json') else None
 nCO=len(COS); coF=[round((b-a)*FPS) for _,a,b,_,_ in COS]; CO_F=sum(coF)
-TITLEF=90; END_F=600; SHOWF=270
+TITLEF=90; END_F=600; SHOWF=198   # name tags + topics end before the split screen cuts to a solo shot (Joanne, v9)
 bodyF=[round((e-s)*FPS) for s,e,_,_ in BODY]; BODY_F=sum(bodyF)
 T0_TITLE=CO_F; T0_BODY=CO_F+TITLEF; T0_END=T0_BODY+BODY_F; TOTALF=T0_END+END_F
 print('cold open %.1fs  body %.1fs  total %.1fs'%(CO_F/FPS,BODY_F/FPS,TOTALF/FPS),flush=True)
@@ -317,7 +317,7 @@ if STEP in ('all','audio'):
         put(pre,0,g_tr)
     # podcast title music: starts on the showcase, then ducks under the conversation and fades out
     nw=load(S+'/music/news.mp3'); g_nw=VL-14-lufs(nw[int(1*SR):int(20*SR)]); tb=T0_BODY/FPS
-    nwx=env(nw[:int(40*SR)],[(0,-60),(0.3,0),(SHOWF/FPS-0.5,0),(SHOWF/FPS+1.5,-10),(28,-10),(34,-60),(40,-60)])
+    nwx=env(nw[:int(40*SR)],[(0,-60),(0.3,0),(8.5,0),(10.5,-10),(28,-10),(34,-60),(40,-60)])
     put(nwx,T0_TITLE/FPS,g_nw)
     # end screen music + whoosh
     nwe=env(nw[int(30*SR):int(51*SR)],[(0,-60),(1.0,0),(18.5,0),(20.5,-60),(21,-60)]); put(nwe,T0_END/FPS,g_nw+2)

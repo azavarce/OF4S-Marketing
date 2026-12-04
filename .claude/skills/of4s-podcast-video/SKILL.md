@@ -339,7 +339,7 @@ Tools for everything below are in `reference/martinezcid/` (see its README). Sta
 **Structure & content choices Joanne made**
 - Hooks only when they serve the story. Often **George's question is the opener** ("What would you say was the craziest case…", "Corporations by law are required…", "Tell me the type of clients…"). Her employees reel: no hook at all ("it makes the video longer").
 - Cold open: no line starts with "And"; a punch line gets a short pause before and after; no line that needs context; she removed "My niche is the weird" in the end.
-- Name tags on YouTube: **big text** (52 px name / 30 px title at 1920 wide), long boxes, ~9 s on screen. Topic wording: **send 3–4 options before rendering** (she rejected "Money vs. vibes" and "Keeping great people"; chose "Starting his own firm × Hiring the right people × AI and the courts").
+- Name tags on YouTube: **big text** (52 px name / 30 px title at 1920 wide), long boxes. **Tags + topics must fade out before the split screen cuts to a solo shot** (never name tags over one person: Joanne rejected YouTube v8 at 0:48). Measure the split end in picture.mp4 (divider column at x≈960) and set SHOWF to end ~0.1 s before it (Martínez-Cid: SHOWF=198, 6.6 s). Topic wording: **send 3–4 options before rendering** (she rejected "Money vs. vibes" and "Keeping great people"; chose "Starting his own firm × Hiring the right people × AI and the courts").
 - Client names a guest drops on camera (e.g. a former head of state) stay out unless Joanne/the guest OKs it.
 
 **Music & SFX**
