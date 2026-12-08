@@ -53,11 +53,12 @@ body,bot=stack(W/2,TOP);open('glass_panel.svg','w').write(svg(body));print('pane
 # B) door: centred in the clear area between the handle recess and the hinges
 dcx=(CUT+DW-HN)/2;body,bot=stack(dcx,TOP);open('glass_door.svg','w').write(svg_sz(DW,DH,body));print('door x',round(dcx,2),round(bot,2))
 open('door_outline.txt','w').write(door_outline())
-# C) side glass, wordmark rotated 90deg reading bottom-to-top, logo + QR upright beside it
-b=[];L=62;ws=size_for("inter","Workspace Pod Rentals",L);y0=10;tx=3.6;CT=y0+L/2-10.8
-b.append(f'<g transform="translate({tx+ws*.36},{y0+L}) rotate(-90)">{text("inter","Workspace Pod Rentals",ws,0,0,fill=WHITE)}</g>')
-b.append(f'<rect x="{tx+ws*.36+1.4}" y="{y0}" width=".3" height="{L}" fill="{O}"/>')
-rc=(tx+ws*.36+1.7+W)/2;ms=6.8;b.append(mark(rc-ms/2,CT,ms))
-qs=8.2;qy=CT+ms+2.3+.6;b.append(qr_tile(rc-qs/2,qy,qs))
-cs=size_for('arch','BOOK A POD',qs+1.2,.04);b.append(text('arch','BOOK A POD',cs,rc,qy+qs+.6+1.4+cs*.72,'middle',.04,fill=WHITE))
-open('glass_rotated.svg','w').write(svg(''.join(b)));print('rotated text size',round(ws,2),'right col',round(rc,2))
+# C) side glass: logo + wordmark as one lockup rotated 90deg (logo at the bottom, text reads upward), QR upright beside it
+b=[];y0,y1=10,72;ms=5.4;gap=1.6;L=(y1-y0)-ms-gap
+ws=size_for("inter","Workspace Pod Rentals",L);bx=3.0+ws*.73   # baseline x; caps sit in [bx-.73ws, bx]
+mcx=bx-ws*.365;b.append(mark(mcx-ms/2,y1-ms,ms))
+b.append(f'<g transform="translate({bx},{y1-ms-gap}) rotate(-90)">{text("inter","Workspace Pod Rentals",ws,0,0,fill=WHITE)}</g>')
+lx=max(bx+ws*.2,mcx+ms/2)+1.2;b.append(f'<rect x="{lx}" y="{y0}" width=".3" height="{y1-y0}" fill="{O}"/>')
+rc=(lx+.3+W)/2;qs=8.2;cs=size_for('arch','BOOK A POD',qs+1.2,.04);gh=qs+1.2+1.4+cs*.72;qy=(y0+y1)/2-gh/2+.6
+b.append(qr_tile(rc-qs/2,qy,qs));b.append(text('arch','BOOK A POD',cs,rc,qy+qs+.6+1.4+cs*.72,'middle',.04,fill=WHITE))
+open('glass_rotated.svg','w').write(svg(''.join(b)));print('rotated ws',round(ws,2),'line x',round(lx,2),'qr col',round(rc,2))
