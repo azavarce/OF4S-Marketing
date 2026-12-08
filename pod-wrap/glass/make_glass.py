@@ -24,22 +24,40 @@ QR=open(os.path.join(os.path.dirname(__file__),'..','qr.txt')).read().strip().sp
 def qr(x,y,s,pad=.5):
     n=int(QR[1]);return f'<rect x="{x-pad}" y="{y-pad}" width="{s+2*pad}" height="{s+2*pad}" rx=".4" fill="#fff"/><g transform="translate({x},{y}) scale({s/n})" fill="#000">{QR[0]}</g>'
 def svg(body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}in" height="{H}in" viewBox="0 0 {W} {H}">{body}</svg>'
-cx=W/2
 WHITE='#ffffff'
-def qr_tile(x,y,s,style,pad=.9):
-    n=int(QR[1]);g=f'<g transform="translate({x},{y}) scale({s/n})" fill="{{}}">{QR[0]}</g>'
-    if style=='orange':return f'<path fill="{O}" d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.9)}"/>'+g.format('#1a1a1a')
-    if style=='frost':return f'<path fill="{FROST}" d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.9)}"/>'+g.format('#1a1a1a')
-    # inverted: white modules straight on clear glass (QR modules draw dark squares -> draw white quiet-zone-less)
-    return g.format(WHITE)
-# ---- VERTICAL, no background: graphics straight on the glass ----
-def vertical(style,top=14):
-    b=[];ms=5.5;b.append(mark(cx-ms/2,top,ms))
-    ws=size_for('inter','Pod Rentals',W-7);y=top+ms+2.2+ws*.73
-    b.append(text('inter','Workspace',ws,cx,y,'middle',fill=WHITE));y+=ws*1.08;b.append(text('inter','Pod Rentals',ws,cx,y,'middle',fill=WHITE))
-    y+=1.6;b.append(f'<rect x="{cx-3}" y="{y}" width="6" height=".35" fill="{O}"/>')
-    qs=9.5;y+=2.4;b.append(qr_tile(cx-qs/2,y,qs,style))
-    y+=qs+.9+1.9;cs=size_for('arch','BOOK A POD',qs+1.8,.04);b.append(text('arch','BOOK A POD',cs,cx,y+cs*.72,'middle',.04,fill=WHITE))
-    print(style,'bottom',round(y+cs*.72,2))
-    open(f'glass_{style}.svg','w').write(svg(''.join(b)))
-for s in ('orange','frost'):vertical(s)
+# Door glass, traced from the vendor drawing (inches, origin = top-left of the door glass).
+DW,DH=31.6,83.39          # 26.85" (handle recess -> right edge) + 4.75" recess depth; 83.39" tall
+CUT=4.75                  # depth of the handle recess on the left edge
+HINGES=[(9.4,15.8),(25.2,30.6),(53.2,58.6),(69.1,74.5)]
+HN=.95                    # hinge notch depth on the right edge
+def door_outline():
+    r=1.0;p=f'M{r},0 H{DW-r} A{r},{r} 0 0 1 {DW},{r}'
+    for a,b in HINGES:p+=f' V{a} C{DW},{a+.9} {DW-HN},{a} {DW-HN},{a+.9} V{b-.9} C{DW-HN},{b} {DW},{b-.9} {DW},{b}'
+    p+=f' V{DH-r} A{r},{r} 0 0 1 {DW-r},{DH} H{r} A{r},{r} 0 0 1 0,{DH-r}'
+    p+=f' V59.4 C0,56.4 {CUT},57.3 {CUT},54.3 V30.6 C{CUT},27.6 0,28.5 0,24.1 V{r} A{r},{r} 0 0 1 {r},0 Z'
+    return p
+def qr_tile(x,y,s,pad=.6):
+    n=int(QR[1]);return f'<path fill="#ffffff" d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.7)}"/><g transform="translate({x},{y}) scale({s/n})" fill="#1a1a1a">{QR[0]}</g>'
+def stack(cx,top,ms=7.5,tw_=19,qs=8.6):
+    """Logo / wordmark / QR / CTA, sized + spaced like reference option 1."""
+    b=[mark(cx-ms/2,top,ms)];ws=size_for('inter','Pod Rentals',tw_)
+    y=top+ms+1.5+ws*.73;b.append(text('inter','Workspace',ws,cx,y,'middle',fill=WHITE))
+    y+=ws*1.1;b.append(text('inter','Pod Rentals',ws,cx,y,'middle',fill=WHITE))
+    y+=2.4;b.append(qr_tile(cx-qs/2,y,qs));y+=qs+.6+1.3
+    cs=size_for('arch','BOOK A POD',qs+1.2,.04);b.append(text('arch','BOOK A POD',cs,cx,y+cs*.72,'middle',.04,fill=WHITE))
+    return ''.join(b),y+cs*.72
+def svg_sz(w,h,body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}in" height="{h}in" viewBox="0 0 {w} {h}">{body}</svg>'
+TOP=21  # top of logo, inches below top of glass (centres the group ~ handle height)
+# A) side glass, stacked
+body,bot=stack(W/2,TOP);open('glass_panel.svg','w').write(svg(body));print('panel',TOP,round(bot,2))
+# B) door: centred in the clear area between the handle recess and the hinges
+dcx=(CUT+DW-HN)/2;body,bot=stack(dcx,TOP);open('glass_door.svg','w').write(svg_sz(DW,DH,body));print('door x',round(dcx,2),round(bot,2))
+open('door_outline.txt','w').write(door_outline())
+# C) side glass, wordmark rotated 90deg reading bottom-to-top, logo + QR upright beside it
+b=[];L=62;ws=size_for("inter","Workspace Pod Rentals",L);y0=10;tx=3.6;CT=y0+L/2-10.8
+b.append(f'<g transform="translate({tx+ws*.36},{y0+L}) rotate(-90)">{text("inter","Workspace Pod Rentals",ws,0,0,fill=WHITE)}</g>')
+b.append(f'<rect x="{tx+ws*.36+1.4}" y="{y0}" width=".3" height="{L}" fill="{O}"/>')
+rc=(tx+ws*.36+1.7+W)/2;ms=6.8;b.append(mark(rc-ms/2,CT,ms))
+qs=8.2;qy=CT+ms+2.6;b.append(qr_tile(rc-qs/2,qy,qs))
+cs=size_for('arch','BOOK A POD',qs+1.2,.04);b.append(text('arch','BOOK A POD',cs,rc,qy+qs+.6+1.3+cs*.72,'middle',.04,fill=WHITE))
+open('glass_rotated.svg','w').write(svg(''.join(b)));print('rotated text size',round(ws,2),'right col',round(rc,2))
