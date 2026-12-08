@@ -6,17 +6,18 @@ const D0=F+PW+M+(DW-DGW)/2,DY=F+(PH-DGH)/2,P3=F+PW+M+DW+M;
 // visible glass (frame overlap from the drawing: .87 outer side, .59 mullion side, 1.38 top, 1.18 bottom)
 const LX0=F+.87,LX1=F+PW-.59,RX0=P3+.59,RX1=P3+PW-.87,VT=F+1.38,VB=F+PH-1.18;
 const LC=(LX0+LX1)/2,RC=(RX0+RX1)/2,DC=D0+(4.75+DGW-.95)/2,G=y=>F+y; // G: inches from top of glass -> pod y
-const O='#F26A1B',OL='stroke="#111" stroke-width=".3" stroke-linejoin="round" paint-order="stroke"';
+const LIGHT=process.env.LIGHT==='1';const INK=LIGHT?'#1a1a1a':'#fff';
+const O='#F26A1B',OL=LIGHT?'':'stroke="#111" stroke-width=".3" stroke-linejoin="round" paint-order="stroke"';
 const rr=(x,y,w,h,r)=>`M${x+r},${y} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 -${r},${r} h-${w-2*r} a${r},${r} 0 0 1 -${r},-${r} v-${h-2*r} a${r},${r} 0 0 1 ${r},-${r}z`;
 const mark=(x,y,s,fill=O,ol=true)=>`<path fill-rule="evenodd" fill="${fill}" ${ol?OL:''} d="${rr(x,y,s,s,s*.36)} ${rr(x+s*.25,y+s*.25,s*.5,s*.5,s*.11)}"/>`;
 const ring=(x,y,s,t,fill)=>`<path fill-rule="evenodd" fill="${fill}" d="${rr(x,y,s,s,s*.36)} ${rr(x+s*t,y+s*t,s*(1-2*t),s*(1-2*t),s*(.36-t))}"/>`;
 const A=5.97; // "Pod Rentals" width per 1" of Inter Bold font size
-const wm=(cx,top,w)=>{const s=w/A;return [`<text x="${cx}" font-family="Inter" font-weight="700" font-size="${s}" text-anchor="middle" fill="#fff" ${OL}><tspan x="${cx}" y="${top+.73*s}">Workspace</tspan><tspan x="${cx}" y="${top+.73*s+1.15*s}">Pod Rentals</tspan></text>`,top+1.88*s];};
-const qr=(cx,top,s)=>{const n=+QR[1],p=s*.06,q=s-2*p;return `<path fill="#fff" ${OL} d="${rr(cx-s/2,top,s,s,s*.05)}"/><g transform="translate(${cx-s/2+p},${top+p}) scale(${q/n})" fill="#1a1a1a">${QR[0]}</g>`;};
-const bap=(cx,base,w)=>`<text x="${cx}" y="${base}" font-family="Inter" font-weight="700" font-size="${w/6.9}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="#fff" ${OL}>BOOK A POD</text>`;
+const wm=(cx,top,w)=>{const s=w/A;return [`<text x="${cx}" font-family="Inter" font-weight="700" font-size="${s}" text-anchor="middle" fill="${INK}" ${OL}><tspan x="${cx}" y="${top+.73*s}">Workspace</tspan><tspan x="${cx}" y="${top+.73*s+1.15*s}">Pod Rentals</tspan></text>`,top+1.88*s];};
+const qr=(cx,top,s)=>{const n=+QR[1],p=s*.06,q=s-2*p;return `<path fill="#fff" ${LIGHT?'stroke="#1a1a1a" stroke-width=".12"':OL} d="${rr(cx-s/2,top,s,s,s*.05)}"/><g transform="translate(${cx-s/2+p},${top+p}) scale(${q/n})" fill="#1a1a1a">${QR[0]}</g>`;};
+const bap=(cx,base,w)=>`<text x="${cx}" y="${base}" font-family="Inter" font-weight="700" font-size="${w/6.9}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${INK}" ${OL}>BOOK A POD</text>`;
 const bar=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${O}" ${OL}/>`;
 function rotName(cx,bottom,len){const s=len/A,band=1.83*s,x1=cx-band/2+.73*s;
- return `<g transform="translate(${x1},${bottom}) rotate(-90)"><text font-family="Inter" font-weight="700" font-size="${s}" fill="#fff" ${OL}><tspan x="0" y="0">Workspace</tspan><tspan x="0" y="${1.15*s}">Pod Rentals</tspan></text></g>`;}
+ return `<g transform="translate(${x1},${bottom}) rotate(-90)"><text font-family="Inter" font-weight="700" font-size="${s}" fill="${INK}" ${OL}><tspan x="0" y="0">Workspace</tspan><tspan x="0" y="${1.15*s}">Pod Rentals</tspan></text></g>`;}
 const clipL=`<clipPath id="cl"><rect x="${LX0}" y="${VT}" width="${LX1-LX0}" height="${VB-VT}"/></clipPath>`;
 function pod(art){
  const g=[`<rect x="0" y="0" width="${TW}" height="${TH}" rx="3.5" fill="#1f1f21"/>`,
@@ -47,7 +48,7 @@ function frost(){const s=50,deg=10,cy=G(44.2);const pts=[];const r=s*.36;
  const c=Math.cos(deg*Math.PI/180),sn=Math.sin(deg*Math.PI/180);const rot=sample.map(([x,y])=>[x*c-y*sn,x*sn+y*c]);
  const maxX=Math.max(...rot.map(p=>p[0])),minY=Math.min(...rot.map(p=>p[1])),maxY=Math.max(...rot.map(p=>p[1]));
  const cx=LX1-1-maxX;console.error('frost bbox y',(cy+minY-F).toFixed(1),(cy+maxY-F).toFixed(1));
- return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${ring(-s/2,-s/2,s,.15,'rgba(255,255,255,.42)')}</g></g>`;}
+ return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${ring(-s/2,-s/2,s,.15,(LIGHT?'rgba(120,135,150,.26)':'rgba(255,255,255,.42)'))}</g></g>`;}
 // 2 · Frosted shape, everything centred on the door
 const [w7,w7b]=wm(DC,G(22+9.4+2.2),19.5);
 const c2=pod(frost()+mark(DC-4.7,G(22),9.4)+w7+qr(DC,w7b+3,10)+bap(DC,w7b+3+10+3.4,12.2));
@@ -58,11 +59,11 @@ const c5=pod(mark(LC-5.1,G(18.2),10.2)+rotName(LC,n5b,n5b-n5t)+bar(LX0,G(74.5),L
 const ft=G(18.1),fb=G(70.3),w6=8.2,lg6=fb-w6,nb6=lg6-2.4,nt6=ft+w6+3.1+3.4;
 const c6=pod(frost()+qr(RC,ft,w6)+bap(RC,ft+w6+3.1,w6+1.2)+rotName(RC,nb6,nb6-nt6)+mark(RC-w6/2,lg6,w6));
 const T=[[c1,'1 · Vertical bold'],[c2,'2 · Frosted shape — centred on the door'],[c3,'3 · Modern geometric'],[c4,'4 · Centered & clean'],[c5,'5 · Split layout'],[c6,'6 · Frosted shape — vertical name']];
-const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/></linearGradient>`;
+const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">${LIGHT?'<stop offset="0" stop-color="#f4f4f2"/><stop offset=".6" stop-color="#e3e4e2"/><stop offset="1" stop-color="#d2d4d3"/>':'<stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/>'}</linearGradient>`;
 const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=block" rel="stylesheet"><style>
 body{margin:0;font-family:Inter;background:#fff;color:#1a1a1a;width:2400px}.w{padding:50px 60px}h1{font-size:44px;margin:0 0 30px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 50px}.t svg{width:100%;display:block}.t b{display:block;font-size:28px;margin-top:10px;text-align:center}</style></head>
-<body><div class="w"><h1>Front glass layouts</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
+<body><div class="w"><h1>Front glass layouts${LIGHT?' — black text, light background':''}</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
 fs.writeFileSync('six2.html',html);
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2400,height:900},deviceScaleFactor:2});
 await p.goto('file://'+process.cwd()+'/six2.html',{waitUntil:'networkidle'});await p.screenshot({path:process.argv[2],fullPage:true});await b.close();})();
