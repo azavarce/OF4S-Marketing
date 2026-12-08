@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 FD=sys.argv[1]
-OL=' stroke="#111111" stroke-width=".24" stroke-linejoin="round" paint-order="stroke"'
+OL=' stroke="#111111" stroke-width=".32" stroke-linejoin="round" paint-order="stroke"'
 W,H=23.03,83.86
 O='#F26A1B';INK='#2a2a2a';FROST='rgba(255,255,255,0.82)'
 fonts={k:TTFont(os.path.join(FD,f)) for k,f in (('inter','inter.ttf'),('arch','archi.ttf'))}
