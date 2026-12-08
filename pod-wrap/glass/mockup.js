@@ -15,7 +15,7 @@ function pod(n,label,x0){
 const gap=14,W=2*TW+gap+8,H=TH+16;
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="${Math.round(1800*H/W)}" viewBox="-4 -6 ${W} ${H}" font-family="Inter,Arial">
 <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/></linearGradient></defs>
-${pod('vertical','Option A — Vertical',0)}${pod('horizontal','Option B — Horizontal',TW+gap)}</svg>`;
+${pod('orange','Option 1 — QR on orange',0)}${pod('frost','Option 2 — QR on frosted square',TW+gap)}</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1800,height:Math.round(1800*H/W)}});
 await p.setContent(`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=block" rel="stylesheet"></head><body style="margin:0;background:#fff">${svg}</body></html>`,{waitUntil:'networkidle'});
 await p.screenshot({path:'pod-glass-options-mockup.png'});await b.close();})();

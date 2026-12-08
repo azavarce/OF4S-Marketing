@@ -25,23 +25,21 @@ def qr(x,y,s,pad=.5):
     n=int(QR[1]);return f'<rect x="{x-pad}" y="{y-pad}" width="{s+2*pad}" height="{s+2*pad}" rx=".4" fill="#fff"/><g transform="translate({x},{y}) scale({s/n})" fill="#000">{QR[0]}</g>'
 def svg(body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}in" height="{H}in" viewBox="0 0 {W} {H}">{body}</svg>'
 cx=W/2
-# ---- VERTICAL: frosted tall card, centred at eye level ----
-fx,fw,fy,fh=2.5,W-5,12,33.4
-b=[f'<path fill="{FROST}" d="{rr(fx,fy,fw,fh,1.4)}"/>']
-ms=5.5;b.append(mark(cx-ms/2,fy+3,ms))
-ws=size_for('inter','Pod Rentals',fw-4.5);y=fy+3+ms+2.2+ws*.73
-b.append(text('inter','Workspace',ws,cx,y,'middle'));y+=ws*1.08;b.append(text('inter','Pod Rentals',ws,cx,y,'middle'))
-y+=1.6;b.append(f'<rect x="{cx-3}" y="{y}" width="6" height=".35" fill="{O}"/>')
-qs=9.5;y+=1.9;b.append(qr(cx-qs/2,y,qs))
-y+=qs+.5+1.9;cs=size_for('arch','BOOK A POD',qs,.04);b.append(text('arch','BOOK A POD',cs,cx,y+cs*.72,'middle',.04))
-open('glass_vertical.svg','w').write(svg(''.join(b)))
-print('vertical card bottom',round(y+cs*.72+2,2),'card ends',fy+fh)
-# ---- HORIZONTAL: frosted band across the panel at eye level ----
-by,bh=24,12.5
-b=[f'<rect x="0" y="{by}" width="{W}" height="{bh}" fill="{FROST}"/>',f'<rect x="0" y="{by+bh}" width="{W}" height=".35" fill="{O}"/>']
-qs=6.2;qx=W-1.3-qs;qy=by+1.6;b.append(qr(qx,qy,qs,.35))
-cs=size_for('arch','BOOK A POD',qs,.04);b.append(text('arch','BOOK A POD',cs,qx+qs/2,qy+qs+.35+1.05+cs*.72,'middle',.04))
-ms=3.4;mx=1.2;my=by+bh/2-ms/2-.2;b.append(mark(mx,my,ms))
-tx=mx+ms+.8;ws=size_for('inter','Pod Rentals',qx-.35-1.0-tx)
-b.append(text('inter','Workspace',ws,tx,my+ms/2-.12));b.append(text('inter','Pod Rentals',ws,tx,my+ms/2+ws*.95))
-open('glass_horizontal.svg','w').write(svg(''.join(b)))
+WHITE='#ffffff'
+def qr_tile(x,y,s,style,pad=.9):
+    n=int(QR[1]);g=f'<g transform="translate({x},{y}) scale({s/n})" fill="{{}}">{QR[0]}</g>'
+    if style=='orange':return f'<path fill="{O}" d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.9)}"/>'+g.format('#1a1a1a')
+    if style=='frost':return f'<path fill="{FROST}" d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.9)}"/>'+g.format('#1a1a1a')
+    # inverted: white modules straight on clear glass (QR modules draw dark squares -> draw white quiet-zone-less)
+    return g.format(WHITE)
+# ---- VERTICAL, no background: graphics straight on the glass ----
+def vertical(style,top=14):
+    b=[];ms=5.5;b.append(mark(cx-ms/2,top,ms))
+    ws=size_for('inter','Pod Rentals',W-7);y=top+ms+2.2+ws*.73
+    b.append(text('inter','Workspace',ws,cx,y,'middle',fill=WHITE));y+=ws*1.08;b.append(text('inter','Pod Rentals',ws,cx,y,'middle',fill=WHITE))
+    y+=1.6;b.append(f'<rect x="{cx-3}" y="{y}" width="6" height=".35" fill="{O}"/>')
+    qs=9.5;y+=2.4;b.append(qr_tile(cx-qs/2,y,qs,style))
+    y+=qs+.9+1.9;cs=size_for('arch','BOOK A POD',qs+1.8,.04);b.append(text('arch','BOOK A POD',cs,cx,y+cs*.72,'middle',.04,fill=WHITE))
+    print(style,'bottom',round(y+cs*.72,2))
+    open(f'glass_{style}.svg','w').write(svg(''.join(b)))
+for s in ('orange','frost'):vertical(s)
