@@ -24,7 +24,7 @@ YR=max(pts)[1]-3
 L,R=inner('left.svg'),inner('right.svg')
 # ---- page 1: pod front elevation ----
 DGW=33.03;M=1.6
-elev=(f'<svg viewBox="-3 -6 {W*2+DGW+2*M+6} {H+12}" style="height:5.15in">'+pane(L,0,False)
+elev=(f'<svg viewBox="-3 -6 {W*2+DGW+2*M+6} {H+12}" style="height:5.15in">{DEFS}'+pane(L,0,False)+dim(VL_L,H+3,W-VL_R,H+3,'')+f'<text x="{W/2}" y="{H+5.6}" font-size="2" text-anchor="middle" font-family="Inter,Arial" font-weight="700" fill="#d2261f">clear glass {W-VL_L-VL_R:.2f} × {H-VT-VB:.2f}"</text>'+dim(W+2*M+DGW+VL_R,H+3,2*W+2*M+DGW-VL_L,H+3,'')+f'<text x="{W*1.5+2*M+DGW}" y="{H+5.6}" font-size="2" text-anchor="middle" font-family="Inter,Arial" font-weight="700" fill="#d2261f">clear glass {W-VL_L-VL_R:.2f} × {H-VT-VB:.2f}"</text>'
       +f'<rect x="{W}" y="0" width="{M}" height="{H}" fill="#222"/><g transform="translate({W+M},0)"><rect width="{DGW}" height="{H}" fill="#eef3f6" stroke="#222" stroke-width="1"/>'
       f'<text x="{DGW/2}" y="{H/2}" font-size="2.4" text-anchor="middle" fill="#7a8894" font-family="Inter,Arial" font-weight="700">DOOR</text>'
       f'<text x="{DGW/2}" y="{H/2+3.2}" font-size="2" text-anchor="middle" fill="#7a8894" font-family="Inter,Arial">leave clear</text></g>'
@@ -33,12 +33,12 @@ elev=(f'<svg viewBox="-3 -6 {W*2+DGW+2*M+6} {H+12}" style="height:5.15in">'+pane
                for x,t in ((W/2,'A · LEFT GLASS'),(W+M+DGW/2,'DOOR'),(W*1.5+2*M+DGW,'B · RIGHT GLASS')))+'</svg>')
 # ---- page 2: dimensioned panes ----
 s=S['right'];fl=S['left']['bbox']
-dl=(f'<svg viewBox="-9 -4 {W+20} {H+8}" style="height:6.6in">{DEFS}'+pane(L,0,False)
+dl=(f'<svg viewBox="-19 -5 {W+30} {H+9}" style="height:6.6in">{DEFS}'+pane(L,0,False)+dim(VL_L,-2,W-VL_R,-2,f'{W-VL_L-VL_R:.2f}" clear width')+dim(-9,VT,-9,H-VB,f'{H-VT-VB:.2f}" high',1)
     +dim(-3,VT,-3,fl[1],f'{fl[1]-VT:.2f}"',1)+dim(-3,fl[1],-3,fl[3],f'{fl[3]-fl[1]:.2f}"',1)+dim(-3,fl[3],-3,H-VB,f'{H-VB-fl[3]:.2f}"',1)
     +dim(fl[2],YR,W-VL_R,YR,'1.00"')
     +f'<text x="{W/2}" y="{H+3}" font-size="1.3" text-anchor="middle" font-family="Inter,Arial" fill="#444">Dimensions from inside edge of the black frame</text></svg>')
 cx=s['cx']
-dr=(f'<svg viewBox="-4 -4 {W+20} {H+8}" style="height:6.6in">{DEFS}'+pane(R,0,True)
+dr=(f'<svg viewBox="-4 -5 {W+26} {H+9}" style="height:6.6in">{DEFS}'+pane(R,0,True)+dim(VL_R,-2,W-VL_L,-2,f'{W-VL_L-VL_R:.2f}" clear width')+dim(W+13,VT,W+13,H-VB,f'{H-VT-VB:.2f}" high')
     +dim(W+3,VT,W+3,s['qr_top'],f'{s["qr_top"]-VT:.2f}"')+dim(W+3,s['qr_top'],W+3,s['qr_top']+s['qr'],'11.20" QR')
     +dim(W+3,s['qr_top']+s['qr'],W+3,s['name_top'],f'{s["name_top"]-s["qr_top"]-s["qr"]:.2f}"')
     +dim(W+3,s['name_top'],W+3,s['name_bottom'],f'{s["name_len"]:.2f}" name')
@@ -75,7 +75,7 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></
 <h2>Both panes</h2><ul><li>Apply to the <b>outside</b> face of the glass, in the visible area inside the black frame.</li>
 <li>Outdoor / UV-rated, removable adhesive preferred (event rental unit).</li></ul>
 </div></div></div>
-<div><h1 style="font-size:14pt">Placement</h1><div class="sub">Pane art with the black frame overlap drawn. All dimensions in inches, measured from the inside edge of the black frame.</div>
+<div><h1 style="font-size:14pt">Placement</h1><div class="sub">Clear glass between the black frames: <b>{W-VL_L-VL_R:.2f} in wide × {H-VT-VB:.2f} in high</b> (each pane). All dimensions in inches, measured from the inside edge of the black frame.</div>
 <div class="row"><div style="text-align:center"><b>A · LEFT GLASS</b><br>{dl}</div><div style="text-align:center"><b>B · RIGHT GLASS</b><br>{dr}</div>
 <div style="flex:1"><h2>Glass and frame</h2><table>
 <tr><td>Side panel incl. frame (drawing)</td><td>{W} × {H}</td></tr><tr><td><b>Clear glass inside the black frame</b></td><td>≈ {vis_w:.2f} × {vis_h:.2f}</td></tr>
