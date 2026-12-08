@@ -1,12 +1,16 @@
 # Builds the printer spec sheet (HTML) for option 6; render6_spec.js turns it into a letter-landscape PDF.
 import re,json
-W,H=23.03,83.86;VL_L,VL_R,VT,VB=.87,.59,1.38,1.18   # frame overlap on the left pane: outer side .87, mullion side .59
+W,H=23.03,83.86;VL_L,VL_R,VT,VB=1.74,1.46,1.88,1.88   # black frame + seal (to its inside edge), measured on the vendor drawing: outer side, middle side, top, bottom
 S=json.load(open('spec.json'))
+# art files are drawn on the clear-glass artboard; shift to panel-module coords for the drawings
+S['left']['bbox']=[S['left']['bbox'][0]+VL_L,S['left']['bbox'][1]+VT,S['left']['bbox'][2]+VL_L,S['left']['bbox'][3]+VT]
+for k in ('qr_top','bap_base','name_top','name_bottom','logo_top','logo_bottom'):S['right'][k]+=VT
+S['right']['cx']+=VL_R
 def inner(f):return re.sub(r'^<svg[^>]*>|</svg>$','',open(f).read())
 def pane(art,x0,mull_left):
     # glass + frame lip + artwork, in inches, at x0
     l,r=(VL_R,VL_L) if mull_left else (VL_L,VL_R)
-    return (f'<g transform="translate({x0},0)"><rect width="{W}" height="{H}" fill="#eef3f6"/>{art}'
+    return (f'<g transform="translate({x0},0)"><rect width="{W}" height="{H}" fill="#eef3f6"/><g transform="translate({l},{VT})">{art}</g>'
             f'<path fill="#222" d="M0,0h{W}v{VT}h-{W}z M0,{H-VB}h{W}v{VB}h-{W}z M0,0h{l}v{H}h-{l}z M{W-r},0h{r}v{H}h-{r}z"/></g>')
 def dim(x1,y1,x2,y2,label,side=0,c='#d2261f'):
     tx,ty=(x1+x2)/2,(y1+y2)/2;vert=abs(x1-x2)<1e-6
@@ -55,13 +59,13 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></
 <div class="sub">Production spec for the printer · 1 pod · 2 glass panes · door stays clear · Dec 2026</div>
 <div class="row"><div>{elev}</div><div style="flex:1">
 <h2>Files supplied</h2><table><tr><th></th><th>File</th><th>Artboard</th></tr>
-<tr><td>A</td><td>pod-glass_OPTION6_LEFT-glass_frosted-vinyl-cut_23.03x83.86in_PRINT.pdf</td><td>23.03 × 83.86 in, 1:1</td></tr>
-<tr><td>B</td><td>pod-glass_OPTION6_RIGHT-glass_printed-graphics_23.03x83.86in_PRINT.pdf</td><td>23.03 × 83.86 in, 1:1</td></tr></table>
-<p style="margin:.05in 0">Vector PDFs at full size, with text converted to outlines (no fonts needed) and a transparent background. Each artboard is the full glass pane from the manufacturer drawing.</p>
+<tr><td>A</td><td>pod-glass_OPTION6_LEFT-glass_frosted-vinyl-cut_19.83x80.10in_PRINT.pdf</td><td>19.83 × 80.10 in, 1:1</td></tr>
+<tr><td>B</td><td>pod-glass_OPTION6_RIGHT-glass_printed-graphics_19.83x80.10in_PRINT.pdf</td><td>19.83 × 80.10 in, 1:1</td></tr></table>
+<p style="margin:.05in 0">Vector PDFs at full size, with text converted to outlines (no fonts needed) and a transparent background. Each artboard is the <b>clear glass inside the black frame</b> (not the full panel), so the artboard edges are the frame edges.</p>
 <h2>A · Left glass: frosted shape</h2><ul>
 <li><b>Material:</b> frosted / etched-glass vinyl, contour-cut (no print). The grey in the file only marks the cut shape.</li>
 <li>One piece, about <b>{S["left"]["w"]:.2f} × {S["left"]["h"]:.2f} in</b>, a rounded-square ring tilted 10°.</li>
-<li>The straight left side is the cut edge. It runs to the edge of the glass and is <b>trimmed flush against the left frame</b> on site.</li>
+<li>The straight left side is the cut edge. It sits <b>flush against the black left frame</b>. Fit or trim it on site so there's no gap.</li>
 <li>The curved right side sits <b>1.00 in clear</b> of the middle frame. The shape does not touch the top or bottom frame.</li></ul>
 <h2>B · Right glass: printed graphics</h2><ul>
 <li><b>Material:</b> printed vinyl, contour-cut to the elements, no background (clear glass between them).</li>
@@ -74,11 +78,11 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></
 <div><h1 style="font-size:14pt">Placement</h1><div class="sub">Pane art with the black frame overlap drawn. All dimensions in inches, measured from the inside edge of the black frame.</div>
 <div class="row"><div style="text-align:center"><b>A · LEFT GLASS</b><br>{dl}</div><div style="text-align:center"><b>B · RIGHT GLASS</b><br>{dr}</div>
 <div style="flex:1"><h2>Glass and frame</h2><table>
-<tr><td>Glass pane (each side)</td><td>{W} × {H}</td></tr><tr><td>Visible glass inside the frame</td><td>≈ {vis_w:.2f} × {vis_h:.2f}</td></tr>
-<tr><td>Frame overlap</td><td>outer side .87 · middle side .59 · top 1.38 · bottom 1.18</td></tr>
+<tr><td>Side panel incl. frame (drawing)</td><td>{W} × {H}</td></tr><tr><td><b>Clear glass inside the black frame</b></td><td>≈ {vis_w:.2f} × {vis_h:.2f}</td></tr>
+<tr><td>Black frame + seal</td><td>outer side 1.74 · middle side 1.46 · top 1.88 · bottom 1.88</td></tr>
 <tr><td>Glass starts above floor</td><td>≈ 4</td></tr></table>
-<p>The glass sizes come from the manufacturer drawing. The frame overlaps are estimates from that drawing.</p>
-<div class="note"><b>Please verify on site before cutting:</b> measure the visible glass of both panes. If it differs, keep each element's size and these spacings, centre the graphics on pane B, and keep the frosted shape 1.00 in from the middle frame.</div>
+<p>The panel size comes from the manufacturer drawing. The black frame widths were measured from that drawing (about ±0.15 in), so they need checking on site.</p>
+<div class="note"><b>Please verify on site before cutting:</b> measure the clear glass inside the black frame on both panes. If it differs, keep each element's size and these spacings, centre the graphics on pane B, and keep the frosted shape 1.00 in from the middle frame.</div>
 <h2>Please send before production</h2><ul><li>A digital proof with sizes, and an orange colour proof if possible.</li><li>Your recommended films (frosted, printed with white ink, laminate).</li><li>Price, turnaround, and whether you install.</li></ul>
 </div></div></div></body></html>'''
 open('spec.html','w').write(html)

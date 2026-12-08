@@ -5,7 +5,7 @@ Hi [Printer name],
 We'd like a quote and a proof for window graphics on the front glass of one of our Workspace Pod Rentals event pods. The print-ready files and a spec sheet are attached.
 
 What we need:
-- Pane A (left glass): one frosted / etched-glass vinyl shape, contour-cut, about 21.44" x 50.67". It is not printed.
+- Pane A (left glass): one frosted / etched-glass vinyl shape, contour-cut, about 18.83" x 50.14". It is not printed.
 - Pane B (right glass): printed vinyl, contour-cut, with no background:
   - an 11.2" QR code on an opaque white tile with a thin 0.12" black outline (please don't scale it down)
   - the text "BOOK A POD" and "Workspace Pod Rentals" in black
@@ -13,14 +13,14 @@ What we need:
 - The door stays clear.
 
 Files (full size, 1:1, vector, text outlined):
-- pod-glass_OPTION6_LEFT-glass_frosted-vinyl-cut_23.03x83.86in_PRINT.pdf
-- pod-glass_OPTION6_RIGHT-glass_printed-graphics_23.03x83.86in_PRINT.pdf
+- pod-glass_OPTION6_LEFT-glass_frosted-vinyl-cut_19.83x80.10in_PRINT.pdf
+- pod-glass_OPTION6_RIGHT-glass_printed-graphics_19.83x80.10in_PRINT.pdf
 - pod-glass_OPTION6_PRINTER-SPEC-SHEET.pdf (placement and dimensions)
 
 Details:
 - The graphics go on the outside face of the glass, inside the black frame.
-- Each glass pane is 23.03" x 83.86". The visible glass is about 21.57" x 81.30". We worked out the frame overlap from the manufacturer drawing, so please confirm the measurements on site, or tell us if you'd like us to measure.
-- The frosted shape is cut flush against the left frame. Its curved side stays 1" clear of the middle frame.
+- The artwork files are sized to the clear glass inside the black frame, about 19.83" x 80.10" per pane. Each side panel is 23.03" x 83.86" including its frame. We measured the frame widths from the manufacturer drawing, so please confirm the measurements on site, or tell us if you'd like us to measure.
+- The frosted shape sits flush against the black left frame. Its curved side stays 1" clear of the middle frame.
 - This is a rental unit used at events, so we'd prefer an outdoor / UV-rated film with removable adhesive.
 
 Could you please send:

@@ -2,26 +2,26 @@
  "left": {
   "bbox": [
    0.0,
-   19.64,
-   21.44,
-   70.31
+   18.22,
+   18.83,
+   68.36
   ],
-  "w": 21.44,
-  "h": 50.67
+  "w": 18.83,
+  "h": 50.14
  },
  "right": {
-  "cx": 11.38,
-  "qr_top": 18.1,
+  "cx": 9.91,
+  "qr_top": 16.220000000000002,
   "qr": 11.2,
   "bap_w": 12.4,
   "bap_cap": 1.43,
-  "bap_base": 32.6,
-  "name_top": 36.0,
-  "name_bottom": 59.7,
+  "bap_base": 30.72,
+  "name_top": 34.12,
+  "name_bottom": 57.82,
   "name_len": 23.7,
   "name_band": 7.69,
   "logo": 8.2,
-  "logo_top": 62.1,
-  "logo_bottom": 70.3
+  "logo_top": 60.22,
+  "logo_bottom": 68.42
  }
 }

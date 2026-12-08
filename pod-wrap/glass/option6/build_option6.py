@@ -7,7 +7,10 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from shapely.geometry import box
 from shapely import affinity
-W,H=23.03,83.86
+# Panel module from the vendor drawing (incl. black frame + seal): 23.03 x 83.86.
+# Black frame + seal measured on the drawing (inside edge of the black band): outer side 1.74, middle side 1.46, top 1.88, bottom 1.88.
+PW,PH=23.03,83.86;FO,FM,FT,FB=1.74,1.46,1.88,1.88
+W,H=round(PW-FO-FM,2),round(PH-FT-FB,2)   # artboard = clear glass inside the black frame
 O,INK='#F26A1B','#1a1a1a'
 FONT=TTFont(os.path.join(sys.argv[1],'inter.ttf'))
 def tw(t,size):c=FONT.getBestCmap();hm=FONT['hmtx'];return sum(hm[c[ord(ch)]][0] for ch in t)*size/FONT['head'].unitsPerEm
@@ -38,22 +41,20 @@ def poly_d(g):
     return ' '.join(d)
 def svg(body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}in" height="{H}in" viewBox="0 0 {W} {H}">{body}</svg>'
 # visible glass inside the frame (from the vendor drawing): .87" outer side, .59" mullion side, 1.38" top, 1.18" bottom
-VT,VB=1.38,H-1.18
 spec={}
 # ---------- LEFT GLASS: frosted logo shape (one contour-cut piece) ----------
 s,deg=50,10;r=.36*s
 outer=box(-s/2+r,-s/2+r,s/2-r,s/2-r).buffer(r,quad_segs=64)
 ri=.11*s;inner=box(-.25*s+ri,-.25*s+ri,.25*s-ri,.25*s-ri).buffer(ri,quad_segs=64)
 ring=affinity.rotate(outer.difference(inner),deg,origin=(0,0))
-LX1=W-.59                                   # visible right edge (mullion frame)
-ring=affinity.translate(ring,LX1-1-ring.bounds[2],44.2)   # curved side 1" clear of the mullion frame
-ring=ring.intersection(box(0,0,W,H))        # straight cut at the left glass edge (0.87" of it sits under the frame -> trim on site)
+ring=affinity.translate(ring,W-1-ring.bounds[2],44.2-FT)   # same height as approved; curved side 1" clear of the black middle frame   # curved side 1" clear of the mullion frame
+ring=ring.intersection(box(0,0,W,H))        # straight cut flush against the black left frame
 FROST='#A9B3BC'   # stands for frosted / etched-glass vinyl (single colour, not printed)
 open('left.svg','w').write(svg(f'<path fill="{FROST}" fill-rule="evenodd" d="{poly_d(ring)}"/>'))
 b=ring.bounds;spec['left']=dict(bbox=[round(v,2) for v in b],w=round(b[2]-b[0],2),h=round(b[3]-b[1],2))
 # ---------- RIGHT GLASS: QR / BOOK A POD / name (reads upward) / logo ----------
-cx=(.59+(W-.87))/2                          # centred between the frame edges
-ft,fb,q,lg=18.1,70.3,11.2,8.2
+cx=W/2                                      # centred between the black frame edges
+ft,fb,q,lg=18.1-FT,70.3-FT,11.2,8.2   # same heights from the floor as approved
 out=[qr(cx,ft,q)]
 bw=12.4;bs=bw/tw('BOOK A POD',1);bb=ft+q+3.3;out.append(text('BOOK A POD',bs,cx,bb,'middle'))
 nb=fb-lg-2.4;nt=ft+q+3.3+3.4;L=nb-nt;ws=L/tw('Pod Rentals',1);band=1.88*ws;x1=cx-band/2+.73*ws
