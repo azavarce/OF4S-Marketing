@@ -5,6 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 FD=sys.argv[1]
+OL=' stroke="#111111" stroke-width=".24" stroke-linejoin="round" paint-order="stroke"'
 W,H=23.03,83.86
 O='#F26A1B';INK='#2a2a2a';FROST='rgba(255,255,255,0.82)'
 fonts={k:TTFont(os.path.join(FD,f)) for k,f in (('inter','inter.ttf'),('arch','archi.ttf'))}
@@ -16,10 +17,10 @@ def text(font,t,size,x,y,anchor='start',track=0,fill=INK):
     w=tw(font,t,size,track);x=x-w/2 if anchor=='middle' else x;out=[]
     for ch in t:
         g=c[ord(ch)];p=SVGPathPen(gs);gs[g].draw(TransformPen(p,(sc,0,0,-sc,x,y)));out.append(p.getCommands());x+=hm[g][0]*sc+track*size
-    return f'<path fill="{fill}" d="{" ".join(out)}"/>'
+    return f'<path fill="{fill}"{OL} d="{" ".join(out)}"/>'
 def size_for(font,t,width,track=0):return width/tw(font,t,1,track)
 def rr(x,y,w,h,r):return f'M{x+r},{y} h{w-2*r} a{r},{r} 0 0 1 {r},{r} v{h-2*r} a{r},{r} 0 0 1 -{r},{r} h-{w-2*r} a{r},{r} 0 0 1 -{r},-{r} v-{h-2*r} a{r},{r} 0 0 1 {r},-{r}z'
-def mark(x,y,s):return f'<path fill-rule="evenodd" fill="{O}" d="{rr(x,y,s,s,s*.36)} {rr(x+s*.25,y+s*.25,s*.5,s*.5,s*.11)}"/>'
+def mark(x,y,s):return f'<path fill-rule="evenodd" fill="{O}"{OL} d="{rr(x,y,s,s,s*.36)} {rr(x+s*.25,y+s*.25,s*.5,s*.5,s*.11)}"/>'
 QR=open(os.path.join(os.path.dirname(__file__),'..','qr.txt')).read().strip().split('|')
 def qr(x,y,s,pad=.5):
     n=int(QR[1]);return f'<rect x="{x-pad}" y="{y-pad}" width="{s+2*pad}" height="{s+2*pad}" rx=".4" fill="#fff"/><g transform="translate({x},{y}) scale({s/n})" fill="#000">{QR[0]}</g>'
@@ -37,7 +38,7 @@ def door_outline():
     p+=f' V59.4 C0,56.4 {CUT},57.3 {CUT},54.3 V30.6 C{CUT},27.6 0,28.5 0,24.1 V{r} A{r},{r} 0 0 1 {r},0 Z'
     return p
 def qr_tile(x,y,s,pad=.6):
-    n=int(QR[1]);return f'<path fill="#ffffff" d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.7)}"/><g transform="translate({x},{y}) scale({s/n})" fill="#1a1a1a">{QR[0]}</g>'
+    n=int(QR[1]);return f'<path fill="#ffffff"{OL} d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.7)}"/><g transform="translate({x},{y}) scale({s/n})" fill="#1a1a1a">{QR[0]}</g>'
 def stack(cx,top,ms=7.5,tw_=17.5,qs=8.6):
     """Logo / wordmark / QR / CTA, sized + spaced like reference option 1."""
     b=[mark(cx-ms/2,top,ms)];ws=size_for('inter','Pod Rentals',tw_)
@@ -58,7 +59,7 @@ b=[];y0,y1=10,72;ms=5.4;gap=1.6;L=(y1-y0)-ms-gap
 ws=size_for("inter","Workspace Pod Rentals",L);bx=3.0+ws*.73   # baseline x; caps sit in [bx-.73ws, bx]
 mcx=bx-ws*.365;b.append(mark(mcx-ms/2,y1-ms,ms))
 b.append(f'<g transform="translate({bx},{y1-ms-gap}) rotate(-90)">{text("inter","Workspace Pod Rentals",ws,0,0,fill=WHITE)}</g>')
-lx=max(bx+ws*.2,mcx+ms/2)+1.2;b.append(f'<rect x="{lx}" y="{y0}" width=".3" height="{y1-y0}" fill="{O}"/>')
+lx=max(bx+ws*.2,mcx+ms/2)+1.2;b.append(f'<rect x="{lx}" y="{y0}" width=".3" height="{y1-y0}" fill="{O}"{OL}/>')
 rc=(lx+.3+W)/2;qs=8.2;cs=size_for('arch','BOOK A POD',qs+1.2,.04);gh=qs+1.2+1.4+cs*.72;qy=(y0+y1)/2-gh/2+.6
 b.append(qr_tile(rc-qs/2,qy,qs));b.append(text('arch','BOOK A POD',cs,rc,qy+qs+.6+1.4+cs*.72,'middle',.04,fill=WHITE))
 open('glass_rotated.svg','w').write(svg(''.join(b)));print('rotated ws',round(ws,2),'line x',round(lx,2),'qr col',round(rc,2))

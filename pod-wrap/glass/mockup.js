@@ -16,10 +16,10 @@ function pod(where,label,x0){
  x+=DW+M;side(null);
  g.push(`<text x="${x0+TW/2}" y="${TH+6}" font-size="3.2" font-weight="700" text-anchor="middle" fill="#111">${label}</text>`);
  return g.join('');}
-const gap=14,W=3*TW+2*gap+8,H=TH+16;
+const LIGHT=process.env.LIGHT==='1';const gap=14,W=3*TW+2*gap+8,H=TH+16;
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="${Math.round(2400*H/W)}" viewBox="-4 -6 ${W} ${H}" font-family="Inter,Arial">
-<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/></linearGradient></defs>
+<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">${LIGHT?'<stop offset="0" stop-color="#f4f4f2"/><stop offset=".6" stop-color="#e3e4e2"/><stop offset="1" stop-color="#d2d4d3"/>':'<stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/>'}</linearGradient></defs>
 ${pod('panel','Option 1 — Left glass',0)}${pod('door','Option 2 — Door',TW+gap)}${pod('rotated','Option 3 — Left glass, vertical text',2*(TW+gap))}</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2400,height:Math.round(2400*H/W)}});
 await p.setContent(`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=block" rel="stylesheet"></head><body style="margin:0;background:#fff">${svg}</body></html>`,{waitUntil:'networkidle'});
-await p.screenshot({path:'pod-glass-options-mockup.png'});await b.close();})();
+await p.screenshot({path:LIGHT?'pod-glass-options-mockup_light-background.png':'pod-glass-options-mockup.png'});await b.close();})();
