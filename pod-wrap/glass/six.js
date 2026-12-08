@@ -48,7 +48,7 @@ function frost(){const s=50,deg=10,cy=G(44.2);const pts=[];const r=s*.36;
  const c=Math.cos(deg*Math.PI/180),sn=Math.sin(deg*Math.PI/180);const rot=sample.map(([x,y])=>[x*c-y*sn,x*sn+y*c]);
  const maxX=Math.max(...rot.map(p=>p[0])),minY=Math.min(...rot.map(p=>p[1])),maxY=Math.max(...rot.map(p=>p[1]));
  const cx=LX1-1-maxX;console.error('frost bbox y',(cy+minY-F).toFixed(1),(cy+maxY-F).toFixed(1));
- return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${ring(-s/2,-s/2,s,.15,(LIGHT?'rgba(120,135,150,.26)':'rgba(255,255,255,.42)'))}</g></g>`;}
+ return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${ring(-s/2,-s/2,s,.25,(LIGHT?'rgba(120,135,150,.26)':'rgba(255,255,255,.42)'))}</g></g>`;}
 // 2 · Frosted shape, everything centred on the door
 const [w7,w7b]=wm(DC,G(22+9.4+2.2),19.5);
 const c2=pod(frost()+mark(DC-4.7,G(22),9.4)+w7+qr(DC,w7b+3,10)+bap(DC,w7b+3+10+3.4,12.2));
