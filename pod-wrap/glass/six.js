@@ -31,10 +31,10 @@ const c1=pod(bar(LX0+.9,G(10.6),.55,66.3)+mark(LC+1.3-5.2,G(17),10.4)+rotName(LC
 // 2 · Modern geometric, high (pic 1, #3): shape cut at the left frame, curved side 1" clear of the mullion; right column centred on the shape
 function geo(top,s,cx,gTop){const x=LX1-3-s;const [w,wb]=wm(cx,gTop,17.5);
  return `<g clip-path="url(#cl)">${mark(x,top,s,O,false)}</g>`+w+qr(cx,wb+3.4,12.1)+bap(cx,wb+3.4+12.1+3.6,13.4);}
-// 2 · shape high, name + QR moved to the door, centred on the shape's height
-const c2=pod(geo(G(19.4),40.9,DC,G(39.85-12.3)));
-// 3 · shape low; name + QR on the right glass, brought down so the QR sits level with the top of the shape
-const c3=pod(geo(G(42.2),38,RC,G(42.2-6.05-3.4-5.5)));
+// 3 · Modern geometric: orange shape low on the left glass; right glass = QR, BOOK A POD, short orange line, name reading upward (name top level with the shape top)
+const D3=G(42.2);
+const c3=pod(`<g clip-path="url(#cl)">${mark(LX1-3-38,D3,38,O,false)}</g>`+rotName(RC,G(74.7),74.7-42.2)
+ +bar(RC-6.5,D3-2.8,13,.45)+bap(RC,D3-2.8-3.4,12)+qr(RC,D3-2.8-3.4-1.6-2.2-12,12));
 // 4 · Centered & clean (pic 2, #2): everything centred on the door, side lines level with the name
 const [w4,w4b]=wm(DC,G(29.1),22);const ly=(G(29.1)+w4b)/2-.27;
 const c4=pod(mark(DC-4.6,G(17.5),9.2)+w4+qr(DC,w4b+3.2,9.2)+bap(DC,w4b+3.2+9.2+3.4,12.2)
@@ -48,18 +48,21 @@ function frost(){const s=50,deg=10,cy=G(44.2);const pts=[];const r=s*.36;
  const maxX=Math.max(...rot.map(p=>p[0])),minY=Math.min(...rot.map(p=>p[1])),maxY=Math.max(...rot.map(p=>p[1]));
  const cx=LX1-1-maxX;console.error('frost bbox y',(cy+minY-F).toFixed(1),(cy+maxY-F).toFixed(1));
  return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${ring(-s/2,-s/2,s,.15,'rgba(255,255,255,.42)')}</g></g>`;}
-// 6a · logo + name on the door, QR on the right glass level with the logo; both lowered toward the frosted shape
-const [w6,w6b]=wm(DC,G(30+10+2.4),20);
-const c6a=pod(frost()+mark(DC-5,G(30),10)+w6+qr(RC,G(30),11.6)+bap(RC,G(30+11.6+3.6),13));
-// 6b · everything stacked on the door: logo, name, QR, BOOK A POD
-const [w7,w7b]=wm(DC,G(24+9+2.2),19);
-const c6b=pod(frost()+mark(DC-4.5,G(24),9)+w7+qr(DC,w7b+3,10.4)+bap(DC,w7b+3+10.4+3.4,12.4));
-const T=[[c1,'1 · Vertical bold'],[c2,'2 · Modern geometric (high) — name + QR on the door'],[c3,'3 · Modern geometric (low)'],[c4,'4 · Centered & clean'],[c6a,'6a · Frosted shape — QR on the right glass'],[c6b,'6b · Frosted shape — QR under the name']];
+// 2 · Frosted shape, everything centred on the door
+const [w7,w7b]=wm(DC,G(22+9.4+2.2),19.5);
+const c2=pod(frost()+mark(DC-4.7,G(22),9.4)+w7+qr(DC,w7b+3,10)+bap(DC,w7b+3+10+3.4,12.2));
+// 5 · Split layout: logo + name reading upward on the left glass, orange base line; QR on the right glass, top level with the name
+const n5t=G(32.9),n5b=G(65);
+const c5=pod(mark(LC-5.1,G(18.2),10.2)+rotName(LC,n5b,n5b-n5t)+bar(LX0,G(74.5),LX1-LX0,.6)+qr(RC,n5t,11.8)+bap(RC,n5t+11.8+4,13.2));
+// 6 · Frosted shape + vertical lockup on the right glass, spanning the height of the shape (QR top = shape top, logo bottom = shape bottom)
+const ft=G(18.1),fb=G(70.3),w6=8.2,lg6=fb-w6,nb6=lg6-2.4,nt6=ft+w6+3.1+3.4;
+const c6=pod(frost()+qr(RC,ft,w6)+bap(RC,ft+w6+3.1,w6+1.2)+rotName(RC,nb6,nb6-nt6)+mark(RC-w6/2,lg6,w6));
+const T=[[c1,'1 · Vertical bold'],[c2,'2 · Frosted shape — centred on the door'],[c3,'3 · Modern geometric'],[c4,'4 · Centered & clean'],[c5,'5 · Split layout'],[c6,'6 · Frosted shape — vertical name']];
 const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/></linearGradient>`;
 const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=block" rel="stylesheet"><style>
 body{margin:0;font-family:Inter;background:#fff;color:#1a1a1a;width:2400px}.w{padding:50px 60px}h1{font-size:44px;margin:0 0 30px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 50px}.t svg{width:100%;display:block}.t b{display:block;font-size:28px;margin-top:10px;text-align:center}</style></head>
 <body><div class="w"><h1>Front glass layouts</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
 fs.writeFileSync('six2.html',html);
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2400,height:900}});
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2400,height:900},deviceScaleFactor:2});
 await p.goto('file://'+process.cwd()+'/six2.html',{waitUntil:'networkidle'});await p.screenshot({path:process.argv[2],fullPage:true});await b.close();})();
