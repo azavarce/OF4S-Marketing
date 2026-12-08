@@ -55,12 +55,16 @@ body,bot=stack(W/2,TOP);open('glass_panel.svg','w').write(svg(body));print('pane
 # B) door: centred in the clear area between the handle recess and the hinges
 dcx=(CUT+DW-HN)/2;body,bot=stack(dcx,TOP);open('glass_door.svg','w').write(svg_sz(DW,DH,body));print('door x',round(dcx,2),round(bot,2))
 open('door_outline.txt','w').write(door_outline())
-# C) side glass: logo + wordmark as one lockup rotated 90deg (logo at the bottom, text reads upward), QR upright beside it
-b=[];y0,y1=10,72;ms=5.4;gap=1.6;L=(y1-y0)-ms-gap
-ws=size_for("inter","Workspace Pod Rentals",L);bx=3.0+ws*.73   # baseline x; caps sit in [bx-.73ws, bx]
-mcx=bx-ws*.365;b.append(mark(mcx-ms/2,y1-ms,ms))
-b.append(f'<g transform="translate({bx},{y1-ms-gap}) rotate(-90)">{text("inter","Workspace Pod Rentals",ws,0,0,fill=WHITE)}</g>')
-lx=max(bx+ws*.2,mcx+ms/2)+1.2;b.append(f'<rect x="{lx}" y="{y0}" width=".3" height="{y1-y0}" fill="{O}"{OL}/>')
-rc=(lx+.3+W)/2;qs=8.2;cs=size_for('arch','BOOK A POD',qs+1.2,.04);gh=qs+1.2+1.4+cs*.72;qy=(y0+y1)/2-gh/2+.6
-b.append(qr_tile(rc-qs/2,qy,qs));b.append(text('arch','BOOK A POD',cs,rc,qy+qs+.6+1.4+cs*.72,'middle',.04,fill=WHITE))
-open('glass_rotated.svg','w').write(svg(''.join(b)));print('rotated ws',round(ws,2),'line x',round(lx,2),'qr col',round(rc,2))
+# C) side glass: QR on top (upright), then the logo + two-line wordmark as one lockup rotated 90deg
+#    (logo at the bottom, "Workspace" / "Pod Rentals" read upward on two lines)
+b=[];cx=W/2;qs=8.6;qtop=19
+b.append(qr_tile(cx-qs/2,qtop+.6,qs));cs=size_for('arch','BOOK A POD',qs+1.2,.04)
+cy=qtop+qs+1.2+1.4+cs*.72;b.append(text('arch','BOOK A POD',cs,cx,cy,'middle',.04,fill=WHITE))
+y0=cy+3.2;y1=79.5                      # lockup runs from y1 (bottom) up to y0
+a=tw('inter','Pod Rentals',1);ws=min((y1-y0)/(1.9+.55+a),15.5/1.83)
+ms=1.9*ws;gap=.55*ws;band=1.83*ws    # band = cap-top of line 1 -> baseline of line 2
+L=ms+gap+a*ws;ybot=(y0+y1)/2+L/2     # centre the lockup in its space
+x1=cx-band/2+.73*ws                  # baseline x of line 1 ("Workspace")
+b.append(f'<g transform="translate({x1},{ybot-ms-gap}) rotate(-90)">{text("inter","Workspace",ws,0,0,fill=WHITE)}{text("inter","Pod Rentals",ws,0,ws*1.1,fill=WHITE)}</g>')
+b.append(mark(cx-ms/2,ybot-ms,ms))
+open('glass_rotated.svg','w').write(svg(''.join(b)));print('rotated ws',round(ws,2),'lockup',round(ybot-L,2),'->',round(ybot,2),'band',round(band,2))
