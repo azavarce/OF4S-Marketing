@@ -6,7 +6,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 FD=sys.argv[1]
 BLACK=os.environ.get('BLACK')=='1'   # BLACK=1 -> black text, no outline
-OL='' if BLACK else ' stroke="#111111" stroke-width=".32" stroke-linejoin="round" paint-order="stroke"'
+CARD=os.environ.get('CARD')=='1'     # CARD=1 -> white text on a charcoal background (vertical layout)
+OL='' if (BLACK or CARD) else ' stroke="#111111" stroke-width=".32" stroke-linejoin="round" paint-order="stroke"'
 W,H=23.03,83.86
 O='#F26A1B';INK='#2a2a2a';FROST='rgba(255,255,255,0.82)'
 fonts={k:TTFont(os.path.join(FD,f)) for k,f in (('inter','inter.ttf'),('arch','archi.ttf'))}
@@ -57,10 +58,10 @@ dcx=(CUT+DW-HN)/2;body,bot=stack(dcx,TOP);open('glass_door.svg','w').write(svg_s
 open('door_outline.txt','w').write(door_outline())
 # C) side glass: QR on top (upright), then the logo + two-line wordmark as one lockup rotated 90deg
 #    (logo at the bottom, "Workspace" / "Pod Rentals" read upward on two lines)
-b=[];cx=W/2;qs=8.6;qtop=19
+b=[f'<rect x="2.8" y="18.8" width="{W-5.6}" height="58.4" rx="1.2" fill="#2a2a2a"/>'] if CARD else [];cx=W/2;qs=8.6;qtop=22
 b.append(qr_tile(cx-qs/2,qtop+.6,qs));cs=size_for('arch','BOOK A POD',qs+1.2,.04)
 cy=qtop+qs+1.2+1.4+cs*.72;b.append(text('arch','BOOK A POD',cs,cx,cy,'middle',.04,fill=WHITE))
-y0=cy+3.2;y1=79.5                      # lockup runs from y1 (bottom) up to y0
+y0=cy+3.2;y1=73.9                      # lockup runs from y1 (bottom) up to y0
 a=tw('inter','Pod Rentals',1);ws=min((y1-y0)/(1.9+.55+a),15.5/1.83)
 ms=1.9*ws;gap=.55*ws;band=1.83*ws    # band = cap-top of line 1 -> baseline of line 2
 L=ms+gap+a*ws;ybot=(y0+y1)/2+L/2     # centre the lockup in its space
