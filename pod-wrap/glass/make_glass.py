@@ -38,12 +38,12 @@ def door_outline():
     return p
 def qr_tile(x,y,s,pad=.6):
     n=int(QR[1]);return f'<path fill="#ffffff" d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.7)}"/><g transform="translate({x},{y}) scale({s/n})" fill="#1a1a1a">{QR[0]}</g>'
-def stack(cx,top,ms=7.5,tw_=19,qs=8.6):
+def stack(cx,top,ms=7.5,tw_=17.5,qs=8.6):
     """Logo / wordmark / QR / CTA, sized + spaced like reference option 1."""
     b=[mark(cx-ms/2,top,ms)];ws=size_for('inter','Pod Rentals',tw_)
-    y=top+ms+1.5+ws*.73;b.append(text('inter','Workspace',ws,cx,y,'middle',fill=WHITE))
+    G=2.3;y=top+ms+G+ws*.73;b.append(text('inter','Workspace',ws,cx,y,'middle',fill=WHITE))
     y+=ws*1.1;b.append(text('inter','Pod Rentals',ws,cx,y,'middle',fill=WHITE))
-    y+=2.4;b.append(qr_tile(cx-qs/2,y,qs));y+=qs+.6+1.3
+    y+=G+.6;b.append(qr_tile(cx-qs/2,y,qs));y+=qs+.6+1.4
     cs=size_for('arch','BOOK A POD',qs+1.2,.04);b.append(text('arch','BOOK A POD',cs,cx,y+cs*.72,'middle',.04,fill=WHITE))
     return ''.join(b),y+cs*.72
 def svg_sz(w,h,body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}in" height="{h}in" viewBox="0 0 {w} {h}">{body}</svg>'
@@ -58,6 +58,6 @@ b=[];L=62;ws=size_for("inter","Workspace Pod Rentals",L);y0=10;tx=3.6;CT=y0+L/2-
 b.append(f'<g transform="translate({tx+ws*.36},{y0+L}) rotate(-90)">{text("inter","Workspace Pod Rentals",ws,0,0,fill=WHITE)}</g>')
 b.append(f'<rect x="{tx+ws*.36+1.4}" y="{y0}" width=".3" height="{L}" fill="{O}"/>')
 rc=(tx+ws*.36+1.7+W)/2;ms=6.8;b.append(mark(rc-ms/2,CT,ms))
-qs=8.2;qy=CT+ms+2.6;b.append(qr_tile(rc-qs/2,qy,qs))
-cs=size_for('arch','BOOK A POD',qs+1.2,.04);b.append(text('arch','BOOK A POD',cs,rc,qy+qs+.6+1.3+cs*.72,'middle',.04,fill=WHITE))
+qs=8.2;qy=CT+ms+2.3+.6;b.append(qr_tile(rc-qs/2,qy,qs))
+cs=size_for('arch','BOOK A POD',qs+1.2,.04);b.append(text('arch','BOOK A POD',cs,rc,qy+qs+.6+1.4+cs*.72,'middle',.04,fill=WHITE))
 open('glass_rotated.svg','w').write(svg(''.join(b)));print('rotated text size',round(ws,2),'right col',round(rc,2))
