@@ -56,8 +56,8 @@ const c2=pod(frost()+mark(DC-4.7,G(22),9.4)+w7+qr(DC,w7b+3,10)+bap(DC,w7b+3+10+3
 const n5t=G(32.9),n5b=G(65);
 const c5=pod(mark(LC-5.1,G(18.2),10.2)+rotName(LC,n5b,n5b-n5t)+bar(LX0,G(74.5),LX1-LX0,.6)+qr(RC,n5t,11.8)+bap(RC,n5t+11.8+4,13.2));
 // 6 · Frosted shape + vertical lockup on the right glass, spanning the height of the shape (QR top = shape top, logo bottom = shape bottom)
-const ft=G(18.1),fb=G(70.3),w6=8.2,lg6=fb-w6,nb6=lg6-2.4,nt6=ft+w6+3.1+3.4;
-const c6=pod(frost()+qr(RC,ft,w6)+bap(RC,ft+w6+3.1,w6+1.2)+rotName(RC,nb6,nb6-nt6)+mark(RC-w6/2,lg6,w6));
+const ft=G(18.1),fb=G(70.3),w6=8.2,q6=11.2,lg6=fb-w6,nb6=lg6-2.4,nt6=ft+q6+3.3+3.4;
+const c6=pod(frost()+qr(RC,ft,q6)+bap(RC,ft+q6+3.3,12.4)+rotName(RC,nb6,nb6-nt6)+mark(RC-w6/2,lg6,w6));
 const T=[[c1,'1 · Vertical bold'],[c2,'2 · Frosted shape — centred on the door'],[c3,'3 · Modern geometric'],[c4,'4 · Centered & clean'],[c5,'5 · Split layout'],[c6,'6 · Frosted shape — vertical name']];
 const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">${LIGHT?'<stop offset="0" stop-color="#f4f4f2"/><stop offset=".6" stop-color="#e3e4e2"/><stop offset="1" stop-color="#d2d4d3"/>':'<stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/>'}</linearGradient>`;
 const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=block" rel="stylesheet"><style>
