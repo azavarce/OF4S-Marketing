@@ -9,6 +9,7 @@ const LC=(LX0+LX1)/2,RC=(RX0+RX1)/2,DC=D0+(4.75+DGW-.95)/2,G=y=>F+y; // G: inche
 const O='#F26A1B',OL='stroke="#111" stroke-width=".3" stroke-linejoin="round" paint-order="stroke"';
 const rr=(x,y,w,h,r)=>`M${x+r},${y} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 -${r},${r} h-${w-2*r} a${r},${r} 0 0 1 -${r},-${r} v-${h-2*r} a${r},${r} 0 0 1 ${r},-${r}z`;
 const mark=(x,y,s,fill=O,ol=true)=>`<path fill-rule="evenodd" fill="${fill}" ${ol?OL:''} d="${rr(x,y,s,s,s*.36)} ${rr(x+s*.25,y+s*.25,s*.5,s*.5,s*.11)}"/>`;
+const ring=(x,y,s,t,fill)=>`<path fill-rule="evenodd" fill="${fill}" d="${rr(x,y,s,s,s*.36)} ${rr(x+s*t,y+s*t,s*(1-2*t),s*(1-2*t),s*(.36-t))}"/>`;
 const A=5.97; // "Pod Rentals" width per 1" of Inter Bold font size
 const wm=(cx,top,w)=>{const s=w/A;return [`<text x="${cx}" font-family="Inter" font-weight="700" font-size="${s}" text-anchor="middle" fill="#fff" ${OL}><tspan x="${cx}" y="${top+.73*s}">Workspace</tspan><tspan x="${cx}" y="${top+.73*s+1.15*s}">Pod Rentals</tspan></text>`,top+1.88*s];};
 const qr=(cx,top,s)=>{const n=+QR[1],p=s*.06,q=s-2*p;return `<path fill="#fff" ${OL} d="${rr(cx-s/2,top,s,s,s*.05)}"/><g transform="translate(${cx-s/2+p},${top+p}) scale(${q/n})" fill="#1a1a1a">${QR[0]}</g>`;};
@@ -28,19 +29,16 @@ function pod(art){
 const c1=pod(bar(LX0+.9,G(10.6),.55,66.3)+mark(LC+1.3-5.2,G(17),10.4)+rotName(LC+1.3,G(64.2),34.1)
  +qr(RC,G(30.1),12.1)+bap(RC,G(30.1+12.1+4.2),13.4));
 // 2 · Modern geometric, high (pic 1, #3): shape cut at the left frame, curved side 1" clear of the mullion; right column centred on the shape
-function geo(top,s,rTop){const x=LX1-1-s;const [w,wb]=wm(RC,rTop,17.5);
- return `<g clip-path="url(#cl)">${mark(x,top,s,O,false)}</g>`+w+qr(RC,wb+3.4,12.1)+bap(RC,wb+3.4+12.1+3.6,13.4);}
-const c2=pod(geo(G(19.4),40.9,G(39.85)-F-12.3+F));
-// 3 · Modern geometric, low (pic 2, #3): shape low; right column ends where the shape begins
-const c3=pod(geo(G(42.2),38,G(42.2-24.6)));
+function geo(top,s,cx,gTop){const x=LX1-3-s;const [w,wb]=wm(cx,gTop,17.5);
+ return `<g clip-path="url(#cl)">${mark(x,top,s,O,false)}</g>`+w+qr(cx,wb+3.4,12.1)+bap(cx,wb+3.4+12.1+3.6,13.4);}
+// 2 · shape high, name + QR moved to the door, centred on the shape's height
+const c2=pod(geo(G(19.4),40.9,DC,G(39.85-12.3)));
+// 3 · shape low; name + QR on the right glass, brought down so the QR sits level with the top of the shape
+const c3=pod(geo(G(42.2),38,RC,G(42.2-6.05-3.4-5.5)));
 // 4 · Centered & clean (pic 2, #2): everything centred on the door, side lines level with the name
 const [w4,w4b]=wm(DC,G(29.1),22);const ly=(G(29.1)+w4b)/2-.27;
 const c4=pod(mark(DC-4.6,G(17.5),9.2)+w4+qr(DC,w4b+3.2,9.2)+bap(DC,w4b+3.2+9.2+3.4,12.2)
  +bar(LX0+1.7,ly,(LX1-2)-(LX0+1.7),.55)+bar(RX0+2,ly,(RX1-1.7)-(RX0+2),.55));
-// 5 · Split layout (pic 2, #4): logo + name + underline on the left, QR top-aligned with the logo on the right, orange line on the door
-const [w5,w5b]=wm(LC,G(33.5),17);
-const c5=pod(mark(LC-4.15,G(22.6),8.3)+w5+bar(LC-5.1,w5b+3.6,10.2,.55)+bar(D0+8.4,G(41.6),.55,36)
- +qr(RC,G(22.6),10.2)+bap(RC,G(22.6+10.2+3.6),12.6));
 // 6 · Frosted logo shape (pic 2, #5): big tilted frosted shape cut at the left frame, kept 1" clear of the mullion, top and bottom
 function frost(){const s=50,deg=10,cy=G(44.2);const pts=[];const r=s*.36;
  for(let a=0;a<360;a+=2){const t=a*Math.PI/180;for(const [ox,oy] of [[1,1],[-1,1],[-1,-1],[1,-1]]){} }
@@ -49,15 +47,19 @@ function frost(){const s=50,deg=10,cy=G(44.2);const pts=[];const r=s*.36;
  const c=Math.cos(deg*Math.PI/180),sn=Math.sin(deg*Math.PI/180);const rot=sample.map(([x,y])=>[x*c-y*sn,x*sn+y*c]);
  const maxX=Math.max(...rot.map(p=>p[0])),minY=Math.min(...rot.map(p=>p[1])),maxY=Math.max(...rot.map(p=>p[1]));
  const cx=LX1-1-maxX;console.error('frost bbox y',(cy+minY-F).toFixed(1),(cy+maxY-F).toFixed(1));
- return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${mark(-s/2,-s/2,s,'rgba(255,255,255,.42)',false)}</g></g>`;}
-const [w6,w6b]=wm(DC,G(22+10+2.4),20);
-const c6=pod(frost()+mark(DC-5,G(22),10)+w6+qr(RC,G(22),11.6)+bap(RC,G(22+11.6+3.6),13));
-const T=[[c1,'1 · Vertical bold'],[c2,'2 · Modern geometric (high)'],[c3,'3 · Modern geometric (low)'],[c4,'4 · Centered & clean'],[c5,'5 · Split layout'],[c6,'6 · Frosted logo shape']];
+ return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${ring(-s/2,-s/2,s,.15,'rgba(255,255,255,.42)')}</g></g>`;}
+// 6a · logo + name on the door, QR on the right glass level with the logo; both lowered toward the frosted shape
+const [w6,w6b]=wm(DC,G(30+10+2.4),20);
+const c6a=pod(frost()+mark(DC-5,G(30),10)+w6+qr(RC,G(30),11.6)+bap(RC,G(30+11.6+3.6),13));
+// 6b · everything stacked on the door: logo, name, QR, BOOK A POD
+const [w7,w7b]=wm(DC,G(24+9+2.2),19);
+const c6b=pod(frost()+mark(DC-4.5,G(24),9)+w7+qr(DC,w7b+3,10.4)+bap(DC,w7b+3+10.4+3.4,12.4));
+const T=[[c1,'1 · Vertical bold'],[c2,'2 · Modern geometric (high) — name + QR on the door'],[c3,'3 · Modern geometric (low)'],[c4,'4 · Centered & clean'],[c6a,'6a · Frosted shape — QR on the right glass'],[c6b,'6b · Frosted shape — QR under the name']];
 const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/></linearGradient>`;
 const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=block" rel="stylesheet"><style>
 body{margin:0;font-family:Inter;background:#fff;color:#1a1a1a;width:2400px}.w{padding:50px 60px}h1{font-size:44px;margin:0 0 30px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 50px}.t svg{width:100%;display:block}.t b{display:block;font-size:28px;margin-top:10px;text-align:center}</style></head>
-<body><div class="w"><h1>Front glass — six layouts</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
+<body><div class="w"><h1>Front glass layouts</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
 fs.writeFileSync('six2.html',html);
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2400,height:900}});
 await p.goto('file://'+process.cwd()+'/six2.html',{waitUntil:'networkidle'});await p.screenshot({path:process.argv[2],fullPage:true});await b.close();})();
