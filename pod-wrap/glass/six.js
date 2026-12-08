@@ -1,58 +1,63 @@
+// Six front-glass layouts, recreated from the reference mockups and fitted to the real glass (to scale).
 const {chromium}=require('playwright');const fs=require('fs');
-const inner=f=>fs.readFileSync(f,'utf8').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
 const DOOR=fs.readFileSync('door_outline.txt','utf8');const QR=fs.readFileSync('qr.txt','utf8').trim().split('|');
 const PW=23.03,DW=33.03,PH=83.86,DGW=31.6,DGH=83.39,F=1.6,M=1.2,TW=F+PW+M+DW+M+PW+F,TH=PH+2*F+1.2;
-const rr=(x,y,w,h,r)=>`M${x+r},${y} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 -${r},${r} h-${w-2*r} a${r},${r} 0 0 1 -${r},-${r} v-${h-2*r} a${r},${r} 0 0 1 ${r},-${r}z`;
-const OL='stroke="#111" stroke-width=".32" stroke-linejoin="round" paint-order="stroke"';
-const qr=(x,y,s,pad=.6)=>{const n=+QR[1];return `<path fill="#fff" ${OL} d="${rr(x-pad,y-pad,s+2*pad,s+2*pad,.7)}"/><g transform="translate(${x},${y}) scale(${s/n})" fill="#1a1a1a">${QR[0]}</g>`};
-const txt=(t,x,y,sz,o={})=>`<text x="${x}" y="${y}" font-size="${sz}" font-family="${o.f||'Inter'}" font-weight="${o.w||700}" text-anchor="middle" letter-spacing="${o.ls||0}" fill="${o.fill||'#fff'}" ${o.ol===false?'':OL}>${t}</text>`;
-// p1 = extra art on panel 1 (panel coords), base = svg file for panel1, across = art in pod coords
-function pod({base,p1='',across='',floor='',defs=''}){
- const g=[`<rect x="0" y="0" width="${TW}" height="${TH}" rx="3.5" fill="#1f1f21"/>`];let x=F;
- const P1x=x;g.push(`<rect x="${x}" y="${F}" width="${PW}" height="${PH}" fill="url(#gl)"/>`);
- g.push(`<svg x="${x}" y="${F}" width="${PW}" height="${PH}" viewBox="0 0 ${PW} ${PH}" overflow="hidden">${base?inner(base):''}${p1}</svg>`);
- x+=PW+M;const dx=x+(DW-DGW)/2,dy=F+(PH-DGH)/2;
- g.push(`<g transform="translate(${dx},${dy})"><path d="${DOOR}" fill="url(#gl)" stroke="#111" stroke-width=".25"/><rect x="2.2" y="30.9" width="1.9" height="22.3" rx=".9" fill="#9a6a3c"/></g>`);
- x+=DW+M;g.push(`<rect x="${x}" y="${F}" width="${PW}" height="${PH}" fill="url(#gl)"/>`);
- return `<defs>${defs}</defs>`+floor+g.join('')+across;}
 const D0=F+PW+M+(DW-DGW)/2,DY=F+(PH-DGH)/2,P3=F+PW+M+DW+M;
-const mark=(x,y,s,fill='#F26A1B')=>`<path fill-rule="evenodd" fill="${fill}" ${fill=='#F26A1B'?OL:''} d="${rr(x,y,s,s,s*.36)} ${rr(x+s*.25,y+s*.25,s*.5,s*.5,s*.11)}"/>`;
-const A=5.97,L1=F+PW/2,R3=P3+PW/2,DC=D0+(4.75+DGW-.95)/2;
-// safe areas: frame overlap from the drawing + 1" breathing room
-const SAFE={l:.87+1,r:.59+1,t:1.38+1,b:1.18+1};
-const clipP=(id,x0)=>`<clipPath id="${id}"><rect x="${x0+SAFE.l}" y="${F+SAFE.t}" width="${PW-SAFE.l-SAFE.r}" height="${PH-SAFE.t-SAFE.b}"/></clipPath>`;
-const wm=(cx,ytop,sz)=>txt('Workspace',cx,ytop+sz*.73,sz)+txt('Pod Rentals',cx,ytop+sz*.73+sz*1.15,sz); // returns block of height ~1.9sz
-const qrc=(cx,ytop,qs=8.6)=>qr(cx-qs/2,ytop+.6,qs)+txt('BOOK A POD',cx,ytop+qs+1.2+1.4+1.0,1.38,{f:'Archivo Black',w:400,ls:.1});
-function lockTop(cx,ytop,ybot,maxBand){ // logo on top, two-line name below reading upward
- let ws=Math.min((ybot-ytop-10)/A,maxBand/1.83);const ms=Math.min(8,1.9*ws),gap=2,L=A*ws,yb=ytop+ms+gap+L,band=1.83*ws,x1=cx-band/2+.73*ws;
- return mark(cx-ms/2,ytop,ms)+`<g transform="translate(${x1},${yb}) rotate(-90)"><text font-family="Inter" font-weight="700" font-size="${ws}" fill="#fff" ${OL}><tspan x="0" y="0">Workspace</tspan><tspan x="0" y="${ws*1.1}">Pod Rentals</tspan></text></g>`;}
-const T0=F+18; // common top line for logo / QR (QR centre ~61" off the floor)
-// 1 Vertical bold
-const c1=pod({across:`<rect x="${F+SAFE.l+.6}" y="${F+12}" width=".5" height="${66}" fill="#F26A1B"/>`+lockTop(L1+1.3,T0,F+76,13.5)+qrc(R3,T0)});
-// 2 Modern geometric (shape high)  /  3 Modern geometric (shape low)
-function geo(top){const s=26,x=F-5;return `<g clip-path="url(#c1)">${mark(x,top,s,'#F26A1B')}</g>`+wm(R3,top,3.1)+qrc(R3,top+3.1*1.9+3)}
-const c2=pod({defs:clipP('c1',F),across:geo(T0)}),c3=pod({defs:clipP('c1',F),across:geo(F+40)});
-// 4 Centered & clean (door stack + side lines)
-const ly=T0+8+2.2+3.2*.95;
-const c4=pod({across:mark(DC-3.75,T0-4,7.5)+wm(DC,T0+5.7,3.2)+qrc(DC,T0+5.7+3.2*1.9+2.6)+
- `<rect x="${F+PW-SAFE.r-11}" y="${ly-2.4}" width="11" height=".5" fill="#F26A1B"/><rect x="${P3+SAFE.l}" y="${ly-2.4}" width="11" height=".5" fill="#F26A1B"/>`});
-// 5 Split layout
-const c5=pod({across:mark(L1-3.75,T0,7.5)+wm(L1,T0+9.8,3.1)+`<rect x="${L1-3}" y="${T0+9.8+3.1*1.9+1.6}" width="6" height=".45" fill="#F26A1B"/>`+
- `<rect x="${D0+4.75+2.4}" y="${DY+44}" width=".45" height="${30}" fill="#F26A1B"/>`+qrc(R3,T0)});
-// 6 Subtle pattern (frosted logo shape) + logo & name centred on the door + QR on the right glass
-const c6=pod({defs:clipP('c6',F),across:`<g clip-path="url(#c6)">${mark(F-16.3,F+27,37.5,'rgba(255,255,255,.5)')}</g>`+mark(DC-4,T0,8)+wm(DC,T0+10.3,3.4)+qrc(R3,T0)});
-const T=[[c1,'1 · Vertical bold','Logo on top, name reading upward, thin orange line; QR on the right glass, top aligned with the logo'],
- [c2,'2 · Modern geometric (high)','Big orange logo shape cut 1" before the frame; name + QR on the right glass, aligned to the top of the shape'],
- [c3,'3 · Modern geometric (low)','Same, with the shape lower on the glass; right side lines up with the top of the shape'],
- [c4,'4 · Centered & clean','Logo, name and QR centred on the door; short orange lines on both side glasses stop before the frame'],
- [c5,'5 · Split layout','Logo + name on the left, QR on the right (tops aligned), thin orange line on the door beside the handle'],
- [c6,'6 · Frosted logo shape ★','Big frosted logo shape on the left glass, kept inside the glass; logo + name centred on the door, QR on the right']];
-const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c6c0"/><stop offset="1" stop-color="#e9e7e3"/></linearGradient>`;
-const tile=([c,t,d])=>`<div class="t"><svg viewBox="-7 -2 ${TW+14} ${TH+20}">${'<defs>'+gl+'</defs>'+c}</svg><b>${t}</b><span>${d}</span></div>`;
-const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Archivo+Black&family=JetBrains+Mono:wght@700&display=block" rel="stylesheet"><style>
+// visible glass (frame overlap from the drawing: .87 outer side, .59 mullion side, 1.38 top, 1.18 bottom)
+const LX0=F+.87,LX1=F+PW-.59,RX0=P3+.59,RX1=P3+PW-.87,VT=F+1.38,VB=F+PH-1.18;
+const LC=(LX0+LX1)/2,RC=(RX0+RX1)/2,DC=D0+(4.75+DGW-.95)/2,G=y=>F+y; // G: inches from top of glass -> pod y
+const O='#F26A1B',OL='stroke="#111" stroke-width=".3" stroke-linejoin="round" paint-order="stroke"';
+const rr=(x,y,w,h,r)=>`M${x+r},${y} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 -${r},${r} h-${w-2*r} a${r},${r} 0 0 1 -${r},-${r} v-${h-2*r} a${r},${r} 0 0 1 ${r},-${r}z`;
+const mark=(x,y,s,fill=O,ol=true)=>`<path fill-rule="evenodd" fill="${fill}" ${ol?OL:''} d="${rr(x,y,s,s,s*.36)} ${rr(x+s*.25,y+s*.25,s*.5,s*.5,s*.11)}"/>`;
+const A=5.97; // "Pod Rentals" width per 1" of Inter Bold font size
+const wm=(cx,top,w)=>{const s=w/A;return [`<text x="${cx}" font-family="Inter" font-weight="700" font-size="${s}" text-anchor="middle" fill="#fff" ${OL}><tspan x="${cx}" y="${top+.73*s}">Workspace</tspan><tspan x="${cx}" y="${top+.73*s+1.15*s}">Pod Rentals</tspan></text>`,top+1.88*s];};
+const qr=(cx,top,s)=>{const n=+QR[1],p=s*.06,q=s-2*p;return `<path fill="#fff" ${OL} d="${rr(cx-s/2,top,s,s,s*.05)}"/><g transform="translate(${cx-s/2+p},${top+p}) scale(${q/n})" fill="#1a1a1a">${QR[0]}</g>`;};
+const bap=(cx,base,w)=>`<text x="${cx}" y="${base}" font-family="Inter" font-weight="700" font-size="${w/6.9}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="#fff" ${OL}>BOOK A POD</text>`;
+const bar=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${O}" ${OL}/>`;
+function rotName(cx,bottom,len){const s=len/A,band=1.83*s,x1=cx-band/2+.73*s;
+ return `<g transform="translate(${x1},${bottom}) rotate(-90)"><text font-family="Inter" font-weight="700" font-size="${s}" fill="#fff" ${OL}><tspan x="0" y="0">Workspace</tspan><tspan x="0" y="${1.15*s}">Pod Rentals</tspan></text></g>`;}
+const clipL=`<clipPath id="cl"><rect x="${LX0}" y="${VT}" width="${LX1-LX0}" height="${VB-VT}"/></clipPath>`;
+function pod(art){
+ const g=[`<rect x="0" y="0" width="${TW}" height="${TH}" rx="3.5" fill="#1f1f21"/>`,
+  `<rect x="${F}" y="${F}" width="${PW}" height="${PH}" fill="url(#gl)"/>`,`<rect x="${P3}" y="${F}" width="${PW}" height="${PH}" fill="url(#gl)"/>`,
+  `<g transform="translate(${D0},${DY})"><path d="${DOOR}" fill="url(#gl)" stroke="#111" stroke-width=".25"/><rect x="2.2" y="30.9" width="1.9" height="22.3" rx=".9" fill="#9a6a3c"/></g>`,art];
+ for(const [x0,l,r] of [[F,.87,.59],[P3,.59,.87]]) // frame lip over the glass edges
+  g.push(`<g fill="#1f1f21"><rect x="${x0}" y="${F}" width="${l}" height="${PH}"/><rect x="${x0+PW-r}" y="${F}" width="${r}" height="${PH}"/><rect x="${x0}" y="${F}" width="${PW}" height="1.38"/><rect x="${x0}" y="${F+PH-1.18}" width="${PW}" height="1.18"/></g>`);
+ return `<defs>${clipL}</defs>`+g.join('');}
+// 1 · Vertical bold (pic 1, #1)
+const c1=pod(bar(LX0+.9,G(10.6),.55,66.3)+mark(LC+1.3-5.2,G(17),10.4)+rotName(LC+1.3,G(64.2),34.1)
+ +qr(RC,G(30.1),12.1)+bap(RC,G(30.1+12.1+4.2),13.4));
+// 2 · Modern geometric, high (pic 1, #3): shape cut at the left frame, curved side 1" clear of the mullion; right column centred on the shape
+function geo(top,s,rTop){const x=LX1-1-s;const [w,wb]=wm(RC,rTop,17.5);
+ return `<g clip-path="url(#cl)">${mark(x,top,s,O,false)}</g>`+w+qr(RC,wb+3.4,12.1)+bap(RC,wb+3.4+12.1+3.6,13.4);}
+const c2=pod(geo(G(19.4),40.9,G(39.85)-F-12.3+F));
+// 3 · Modern geometric, low (pic 2, #3): shape low; right column ends where the shape begins
+const c3=pod(geo(G(42.2),38,G(42.2-24.6)));
+// 4 · Centered & clean (pic 2, #2): everything centred on the door, side lines level with the name
+const [w4,w4b]=wm(DC,G(29.1),22);const ly=(G(29.1)+w4b)/2-.27;
+const c4=pod(mark(DC-4.6,G(17.5),9.2)+w4+qr(DC,w4b+3.2,9.2)+bap(DC,w4b+3.2+9.2+3.4,12.2)
+ +bar(LX0+1.7,ly,(LX1-2)-(LX0+1.7),.55)+bar(RX0+2,ly,(RX1-1.7)-(RX0+2),.55));
+// 5 · Split layout (pic 2, #4): logo + name + underline on the left, QR top-aligned with the logo on the right, orange line on the door
+const [w5,w5b]=wm(LC,G(33.5),17);
+const c5=pod(mark(LC-4.15,G(22.6),8.3)+w5+bar(LC-5.1,w5b+3.6,10.2,.55)+bar(D0+8.4,G(41.6),.55,36)
+ +qr(RC,G(22.6),10.2)+bap(RC,G(22.6+10.2+3.6),12.6));
+// 6 · Frosted logo shape (pic 2, #5): big tilted frosted shape cut at the left frame, kept 1" clear of the mullion, top and bottom
+function frost(){const s=50,deg=10,cy=G(44.2);const pts=[];const r=s*.36;
+ for(let a=0;a<360;a+=2){const t=a*Math.PI/180;for(const [ox,oy] of [[1,1],[-1,1],[-1,-1],[1,-1]]){} }
+ // sample the rounded-square outline, rotate, measure the right-most point
+ const sample=[];for(const [cx0,cy0,a0] of [[s/2-r,-s/2+r,-90],[s/2-r,s/2-r,0],[-s/2+r,s/2-r,90],[-s/2+r,-s/2+r,180]])for(let a=a0;a<=a0+90;a+=3){const t=a*Math.PI/180;sample.push([cx0+r*Math.cos(t),cy0+r*Math.sin(t)]);}
+ const c=Math.cos(deg*Math.PI/180),sn=Math.sin(deg*Math.PI/180);const rot=sample.map(([x,y])=>[x*c-y*sn,x*sn+y*c]);
+ const maxX=Math.max(...rot.map(p=>p[0])),minY=Math.min(...rot.map(p=>p[1])),maxY=Math.max(...rot.map(p=>p[1]));
+ const cx=LX1-1-maxX;console.error('frost bbox y',(cy+minY-F).toFixed(1),(cy+maxY-F).toFixed(1));
+ return `<g clip-path="url(#cl)"><g transform="translate(${cx},${cy}) rotate(${deg})">${mark(-s/2,-s/2,s,'rgba(255,255,255,.42)',false)}</g></g>`;}
+const [w6,w6b]=wm(DC,G(22+10+2.4),20);
+const c6=pod(frost()+mark(DC-5,G(22),10)+w6+qr(RC,G(22),11.6)+bap(RC,G(22+11.6+3.6),13));
+const T=[[c1,'1 · Vertical bold'],[c2,'2 · Modern geometric (high)'],[c3,'3 · Modern geometric (low)'],[c4,'4 · Centered & clean'],[c5,'5 · Split layout'],[c6,'6 · Frosted logo shape']];
+const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/></linearGradient>`;
+const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=block" rel="stylesheet"><style>
 body{margin:0;font-family:Inter;background:#fff;color:#1a1a1a;width:2400px}.w{padding:50px 60px}h1{font-size:44px;margin:0 0 30px}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 50px}.t svg{width:100%;display:block}.t b{display:block;font-size:28px;margin-top:6px}.t span{font-size:20px;color:#666}
-</style></head><body><div class="w"><h1>Front glass — six layouts</h1><p style='font-size:22px;color:#666;margin:-18px 0 28px'>Drawn to scale from the pod drawing. Nothing touches the black frame: everything stays at least 1" inside the visible glass.</p><div class="g">${T.map(tile).join('')}</div></div></body></html>`;
-fs.writeFileSync('concepts.html',html);
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 50px}.t svg{width:100%;display:block}.t b{display:block;font-size:28px;margin-top:10px;text-align:center}</style></head>
+<body><div class="w"><h1>Front glass — six layouts</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
+fs.writeFileSync('six2.html',html);
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2400,height:900}});
-await p.goto('file://'+process.cwd()+'/concepts.html',{waitUntil:'networkidle'});await p.screenshot({path:process.argv[2],fullPage:true});await b.close();})();
+await p.goto('file://'+process.cwd()+'/six2.html',{waitUntil:'networkidle'});await p.screenshot({path:process.argv[2],fullPage:true});await b.close();})();
