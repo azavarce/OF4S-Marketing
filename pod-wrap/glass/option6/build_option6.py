@@ -21,9 +21,21 @@ def text(t,size,x,y,anchor='start',fill=INK):
 def rr(x,y,w,h,r):return f'M{x+r},{y} h{w-2*r} a{r},{r} 0 0 1 {r},{r} v{h-2*r} a{r},{r} 0 0 1 -{r},{r} h-{w-2*r} a{r},{r} 0 0 1 -{r},-{r} v-{h-2*r} a{r},{r} 0 0 1 {r},-{r}z'
 def mark(x,y,s):return f'<path fill-rule="evenodd" fill="{O}" d="{rr(x,y,s,s,s*.36)} {rr(x+s*.25,y+s*.25,s*.5,s*.5,s*.11)}"/>'
 QR=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','qr.txt')).read().strip().split('|')
+import re as _re
+from shapely.ops import unary_union
 def qr(cx,top,s):
-    n=int(QR[1]);p=s*.06;q=s-2*p
-    return f'<path fill="#ffffff" d="{rr(cx-s/2,top,s,s,s*.05)}"/><g transform="translate({cx-s/2+p},{top+p}) scale({q/n})" fill="#000">{QR[0]}</g>'
+    # modules merged into ONE path (no seams between squares), exact module size
+    n=int(QR[1]);p=s*.06;q=s-2*p;m=q/n;x0,y0=cx-s/2+p,top+p
+    cells=[box(x0+float(a)*m,y0+float(b)*m,x0+(float(a)+1)*m,y0+(float(b)+1)*m) for a,b in _re.findall(r'x="([\d.]+)" y="([\d.]+)"',QR[0])]
+    u=unary_union(cells).buffer(0)
+    k=.06  # black outline 0.12" centred on the tile edge, as in the approved mockup (drawn as a filled ring, not a live stroke)
+    return f'<path fill="{INK}" fill-rule="evenodd" d="{rr(cx-s/2-k,top-k,s+2*k,s+2*k,s*.05+k)} {rr(cx-s/2+k,top+k,s-2*k,s-2*k,s*.05-k)}"/><path fill="#ffffff" d="{rr(cx-s/2+k,top+k,s-2*k,s-2*k,s*.05-k)}"/><path fill="#000" fill-rule="evenodd" d="{poly_d(u)}"/>'
+def poly_d(g):
+    gs=getattr(g,'geoms',[g]);d=[]
+    for p in gs:
+        for ringc in [p.exterior,*p.interiors]:
+            c=list(ringc.coords);d.append('M'+' L'.join(f'{x:.4f},{y:.4f}' for x,y in c)+'Z')
+    return ' '.join(d)
 def svg(body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}in" height="{H}in" viewBox="0 0 {W} {H}">{body}</svg>'
 # visible glass inside the frame (from the vendor drawing): .87" outer side, .59" mullion side, 1.38" top, 1.18" bottom
 VT,VB=1.38,H-1.18
@@ -36,12 +48,6 @@ ring=affinity.rotate(outer.difference(inner),deg,origin=(0,0))
 LX1=W-.59                                   # visible right edge (mullion frame)
 ring=affinity.translate(ring,LX1-1-ring.bounds[2],44.2)   # curved side 1" clear of the mullion frame
 ring=ring.intersection(box(0,0,W,H))        # straight cut at the left glass edge (0.87" of it sits under the frame -> trim on site)
-def poly_d(g):
-    gs=getattr(g,'geoms',[g]);d=[]
-    for p in gs:
-        for ringc in [p.exterior,*p.interiors]:
-            c=list(ringc.coords);d.append('M'+' L'.join(f'{x:.4f},{y:.4f}' for x,y in c)+'Z')
-    return ' '.join(d)
 FROST='#A9B3BC'   # stands for frosted / etched-glass vinyl (single colour, not printed)
 open('left.svg','w').write(svg(f'<path fill="{FROST}" fill-rule="evenodd" d="{poly_d(ring)}"/>'))
 b=ring.bounds;spec['left']=dict(bbox=[round(v,2) for v in b],w=round(b[2]-b[0],2),h=round(b[3]-b[1],2))

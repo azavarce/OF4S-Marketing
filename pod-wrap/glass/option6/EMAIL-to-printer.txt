@@ -7,7 +7,7 @@ We'd like a quote and a proof for window graphics on the front glass of one of o
 What we need:
 - Pane A (left glass): one frosted / etched-glass vinyl shape, contour-cut, about 21.44" x 50.67". It is not printed.
 - Pane B (right glass): printed vinyl, contour-cut, with no background:
-  - an 11.2" QR code on an opaque white tile (please don't scale it down)
+  - an 11.2" QR code on an opaque white tile with a thin 0.12" black outline (please don't scale it down)
   - the text "BOOK A POD" and "Workspace Pod Rentals" in black
   - our orange logo (#F26A1B, about Pantone 1585 C), printed over a white underbase
 - The door stays clear.

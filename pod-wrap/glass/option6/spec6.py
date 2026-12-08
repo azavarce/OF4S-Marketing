@@ -65,7 +65,7 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></
 <li>The curved right side sits <b>1.00 in clear</b> of the middle frame. The shape does not touch the top or bottom frame.</li></ul>
 <h2>B · Right glass: printed graphics</h2><ul>
 <li><b>Material:</b> printed vinyl, contour-cut to the elements, no background (clear glass between them).</li>
-<li><span class="sw" style="background:#fff"></span>QR tile: <b>opaque white</b>, 11.20 in square. Do not scale it down or change it. It links to workspacepodrentals.com.</li>
+<li><span class="sw" style="background:#fff"></span>QR tile: <b>opaque white</b>, 11.20 in square, with a <b>0.12 in black outline</b> (#1A1A1A) centred on its edge (11.32 in outside). Do not scale it down or change it. It links to workspacepodrentals.com.</li>
 <li><span class="sw" style="background:#1a1a1a"></span>Text "BOOK A POD" and "Workspace / Pod Rentals": black #1A1A1A, reads bottom to top.</li>
 <li><span class="sw" style="background:#F26A1B"></span>Logo: orange #F26A1B (about Pantone 1585 C). Print it <b>over a white underbase</b> so it stays bright on glass.</li></ul>
 <h2>Both panes</h2><ul><li>Apply to the <b>outside</b> face of the glass, in the visible area inside the black frame.</li>
