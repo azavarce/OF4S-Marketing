@@ -65,13 +65,13 @@ const c7=pod(mark(XC-3.75,G(21),7.5)+w8+qr(XC,w8b+2.3,9.8)+bap(XC,w8b+2.3+9.8+1.
 const ws8=36.5/(1.9+.55+A),ms8=1.9*ws8,nb8=G(73.9)-ms8-.55*ws8;
 const c8=pod(qr(XC,G(22),9.8)+bap(XC,G(22+9.8+1.4+1.0),9.8)+rotName(XC,nb8,A*ws8)+mark(XC-ms8/2,G(73.9)-ms8,ms8));
 const CH='#2a2a2a',W_=t=>t.replace('fill="'+INK+'"','fill="#fff"');
-const c6c=pod(frost()+`<rect x="${RX0}" y="${VT}" width="${RX1-RX0}" height="${VB-VT}" fill="${CH}"/>`+qr(RC,ft,q6)+W_(bap(RC,ft+q6+3.3,12.4))+W_(rotName(RC,nb6,nb6-nt6))+mark(RC-w6/2,lg6,w6));
-const T=[[c6,'Option 6 — as approved (clear glass)'],[c6c,'Option 6 — charcoal background on the right glass']];
+const c6c=pod(frost()+`<rect x="${RC-7.6}" y="${ft-2.2}" width="15.2" height="${fb-ft+4.4}" rx="1.2" fill="${CH}"/>`+qr(RC,ft,q6)+W_(bap(RC,ft+q6+3.3,12.4))+W_(rotName(RC,nb6,nb6-nt6))+mark(RC-w6/2,lg6,w6));
+const T=[[c6,'Option 6 — as approved (clear glass)'],[c6c,'Option 6 — charcoal panel behind the graphics']];
 const gl=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">${LIGHT?'<stop offset="0" stop-color="#f4f4f2"/><stop offset=".6" stop-color="#e3e4e2"/><stop offset="1" stop-color="#d2d4d3"/>':'<stop offset="0" stop-color="#5d7488"/><stop offset=".55" stop-color="#3f5466"/><stop offset="1" stop-color="#33424f"/>'}</linearGradient>`;
 const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=block" rel="stylesheet"><style>
 body{margin:0;font-family:Inter;background:#fff;color:#1a1a1a;width:1700px}.w{padding:50px 60px}h1{font-size:44px;margin:0 0 30px}
 .g{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 50px}.t svg{width:100%;display:block}.t b{display:block;font-size:28px;margin-top:10px;text-align:center}</style></head>
-<body><div class="w"><h1>Option 6 — charcoal background on the right glass</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
+<body><div class="w"><h1>Option 6 — charcoal panel behind the right-glass graphics</h1><div class="g">${T.map(([c,t])=>`<div class="t"><svg viewBox="-2 -2 ${TW+4} ${TH+4}"><defs>${gl}</defs>${c}</svg><b>${t}</b></div>`).join('')}</div></div></body></html>`;
 fs.writeFileSync('opt6c.html',html);
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1700,height:900},deviceScaleFactor:2});
 await p.goto('file://'+process.cwd()+'/opt6c.html',{waitUntil:'networkidle'});await p.screenshot({path:process.argv[2],fullPage:true});await b.close();})();
