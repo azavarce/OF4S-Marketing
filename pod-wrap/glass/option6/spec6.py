@@ -18,27 +18,33 @@ def dim(x1,y1,x2,y2,label,side=0,c='#d2261f'):
     t=(f'<text x="{tx+(off if vert else 0)}" y="{ty+(.35 if vert else -.5)}" font-size="1.25" fill="{c}" '
        f'text-anchor="{("end" if side else "start") if vert else "middle"}" font-family="Inter,Arial" font-weight="700">{label}</text>')
     return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width=".12" marker-start="url(#a)" marker-end="url(#a)"/>'+t)
-DEFS='<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><circle cx="5" cy="5" r="3" fill="#d2261f"/></marker></defs>'
+DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d2261f"/></marker><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><circle cx="5" cy="5" r="3" fill="#d2261f"/></marker></defs>'
 pts=[tuple(map(float,p.split(','))) for p in re.findall(r'-?[\d.]+,-?[\d.]+',open('left.svg').read().split(' d=')[1])]
 YR=max(pts)[1]-3
+def din(x1,y1,x2,y2,label,fs=1.3,c='#d2261f'):
+    # dimension drawn INSIDE the clear glass, arrows touching the inside edge of the black frame
+    vert=abs(x1-x2)<1e-6;tx,ty=(x1+x2)/2,(y1+y2)/2
+    t=(f'<text transform="translate({tx+fs*.9},{ty}) rotate(-90)" font-size="{fs}" text-anchor="middle" fill="{c}" font-family="Inter,Arial" font-weight="800">{label}</text>' if vert else
+       f'<text x="{tx}" y="{ty+fs*1.2}" font-size="{fs}" text-anchor="middle" fill="{c}" font-family="Inter,Arial" font-weight="800">{label}</text>')
+    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{fs*.11}" marker-start="url(#ar)" marker-end="url(#ar)"/>'+t
 L,R=inner('left.svg'),inner('right.svg')
 # ---- page 1: pod front elevation ----
 DGW=33.03;M=1.6
-elev=(f'<svg viewBox="-3 -6 {W*2+DGW+2*M+6} {H+12}" style="height:5.15in">{DEFS}'+pane(L,0,False)+dim(VL_L,H+3,W-VL_R,H+3,'')+f'<text x="{W/2}" y="{H+5.6}" font-size="2" text-anchor="middle" font-family="Inter,Arial" font-weight="700" fill="#d2261f">clear glass {W-VL_L-VL_R:.2f} × {H-VT-VB:.2f}"</text>'+dim(W+2*M+DGW+VL_R,H+3,2*W+2*M+DGW-VL_L,H+3,'')+f'<text x="{W*1.5+2*M+DGW}" y="{H+5.6}" font-size="2" text-anchor="middle" font-family="Inter,Arial" font-weight="700" fill="#d2261f">clear glass {W-VL_L-VL_R:.2f} × {H-VT-VB:.2f}"</text>'
+elev=(f'<svg viewBox="-3 -6 {W*2+DGW+2*M+6} {H+12}" style="height:5.15in">{DEFS}'+pane(L,0,False)
       +f'<rect x="{W}" y="0" width="{M}" height="{H}" fill="#222"/><g transform="translate({W+M},0)"><rect width="{DGW}" height="{H}" fill="#eef3f6" stroke="#222" stroke-width="1"/>'
       f'<text x="{DGW/2}" y="{H/2}" font-size="2.4" text-anchor="middle" fill="#7a8894" font-family="Inter,Arial" font-weight="700">DOOR</text>'
       f'<text x="{DGW/2}" y="{H/2+3.2}" font-size="2" text-anchor="middle" fill="#7a8894" font-family="Inter,Arial">leave clear</text></g>'
       f'<rect x="{W+M+DGW}" y="0" width="{M}" height="{H}" fill="#222"/>'+pane(R,W+2*M+DGW,True)
       +''.join(f'<text x="{x}" y="-2" font-size="2.6" text-anchor="middle" font-family="Inter,Arial" font-weight="800" fill="#1a1a1a">{t}</text>'
-               for x,t in ((W/2,'A · LEFT GLASS'),(W+M+DGW/2,'DOOR'),(W*1.5+2*M+DGW,'B · RIGHT GLASS')))+'</svg>')
+               for x,t in ((W/2,'A · LEFT GLASS'),(W+M+DGW/2,'DOOR'),(W*1.5+2*M+DGW,'B · RIGHT GLASS')))+din(VL_L,VT+3,W-VL_R,VT+3,f'{W-VL_L-VL_R:.2f}"',2.1)+din(W-VL_R-3.2,VT,W-VL_R-3.2,H-VB,f'{H-VT-VB:.2f}"',2.1)+f'<g transform="translate({W+2*M+DGW},0)">'+din(VL_R,VT+3,W-VL_L,VT+3,f'{W-VL_L-VL_R:.2f}"',2.1)+din(W-VL_L-3.2,VT,W-VL_L-3.2,H-VB,f'{H-VT-VB:.2f}"',2.1)+'</g>'+'</svg>')
 # ---- page 2: dimensioned panes ----
 s=S['right'];fl=S['left']['bbox']
-dl=(f'<svg viewBox="-19 -5 {W+30} {H+9}" style="height:6.6in">{DEFS}'+pane(L,0,False)+dim(VL_L,-2,W-VL_R,-2,f'{W-VL_L-VL_R:.2f}" clear width')+dim(-9,VT,-9,H-VB,f'{H-VT-VB:.2f}" high',1)
+dl=(f'<svg viewBox="-9 -4 {W+20} {H+8}" style="height:6.6in">{DEFS}'+pane(L,0,False)+din(VL_L,VT+2.2,W-VL_R,VT+2.2,f'{W-VL_L-VL_R:.2f}" clear width')+din(VL_L+.7,VT,VL_L+.7,H-VB,f'{H-VT-VB:.2f}" clear height')
     +dim(-3,VT,-3,fl[1],f'{fl[1]-VT:.2f}"',1)+dim(-3,fl[1],-3,fl[3],f'{fl[3]-fl[1]:.2f}"',1)+dim(-3,fl[3],-3,H-VB,f'{H-VB-fl[3]:.2f}"',1)
     +dim(fl[2],YR,W-VL_R,YR,'1.00"')
     +f'<text x="{W/2}" y="{H+3}" font-size="1.3" text-anchor="middle" font-family="Inter,Arial" fill="#444">Dimensions from inside edge of the black frame</text></svg>')
 cx=s['cx']
-dr=(f'<svg viewBox="-4 -5 {W+26} {H+9}" style="height:6.6in">{DEFS}'+pane(R,0,True)+dim(VL_R,-2,W-VL_L,-2,f'{W-VL_L-VL_R:.2f}" clear width')+dim(W+13,VT,W+13,H-VB,f'{H-VT-VB:.2f}" high')
+dr=(f'<svg viewBox="-4 -4 {W+20} {H+8}" style="height:6.6in">{DEFS}'+pane(R,0,True)+din(VL_R,VT+2.2,W-VL_L,VT+2.2,f'{W-VL_L-VL_R:.2f}" clear width')+din(W-VL_L-2.6,VT,W-VL_L-2.6,H-VB,f'{H-VT-VB:.2f}" clear height')
     +dim(W+3,VT,W+3,s['qr_top'],f'{s["qr_top"]-VT:.2f}"')+dim(W+3,s['qr_top'],W+3,s['qr_top']+s['qr'],'11.20" QR')
     +dim(W+3,s['qr_top']+s['qr'],W+3,s['name_top'],f'{s["name_top"]-s["qr_top"]-s["qr"]:.2f}"')
     +dim(W+3,s['name_top'],W+3,s['name_bottom'],f'{s["name_len"]:.2f}" name')
