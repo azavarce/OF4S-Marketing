@@ -5,7 +5,8 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 FD=sys.argv[1]
-OL=' stroke="#111111" stroke-width=".32" stroke-linejoin="round" paint-order="stroke"'
+BLACK=os.environ.get('BLACK')=='1'   # BLACK=1 -> black text, no outline
+OL='' if BLACK else ' stroke="#111111" stroke-width=".32" stroke-linejoin="round" paint-order="stroke"'
 W,H=23.03,83.86
 O='#F26A1B';INK='#2a2a2a';FROST='rgba(255,255,255,0.82)'
 fonts={k:TTFont(os.path.join(FD,f)) for k,f in (('inter','inter.ttf'),('arch','archi.ttf'))}
@@ -25,7 +26,7 @@ QR=open(os.path.join(os.path.dirname(__file__),'..','qr.txt')).read().strip().sp
 def qr(x,y,s,pad=.5):
     n=int(QR[1]);return f'<rect x="{x-pad}" y="{y-pad}" width="{s+2*pad}" height="{s+2*pad}" rx=".4" fill="#fff"/><g transform="translate({x},{y}) scale({s/n})" fill="#000">{QR[0]}</g>'
 def svg(body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}in" height="{H}in" viewBox="0 0 {W} {H}">{body}</svg>'
-WHITE='#ffffff'
+WHITE='#1a1a1a' if BLACK else '#ffffff'
 # Door glass, traced from the vendor drawing (inches, origin = top-left of the door glass).
 DW,DH=31.6,83.39          # 26.85" (handle recess -> right edge) + 4.75" recess depth; 83.39" tall
 CUT=4.75                  # depth of the handle recess on the left edge
@@ -38,7 +39,7 @@ def door_outline():
     p+=f' V59.4 C0,56.4 {CUT},57.3 {CUT},54.3 V30.6 C{CUT},27.6 0,28.5 0,24.1 V{r} A{r},{r} 0 0 1 {r},0 Z'
     return p
 def qr_tile(x,y,s,pad=.6):
-    n=int(QR[1]);return f'<path fill="#ffffff"{OL} d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.7)}"/><g transform="translate({x},{y}) scale({s/n})" fill="#1a1a1a">{QR[0]}</g>'
+    n=int(QR[1]);return f'<path fill="#ffffff"{OL if not BLACK else ' stroke="#1a1a1a" stroke-width=".12"'} d="{rr(x-pad,y-pad,s+2*pad,s+2*pad,.7)}"/><g transform="translate({x},{y}) scale({s/n})" fill="#1a1a1a">{QR[0]}</g>'
 def stack(cx,top,ms=7.5,tw_=17.5,qs=8.6):
     """Logo / wordmark / QR / CTA, sized + spaced like reference option 1."""
     b=[mark(cx-ms/2,top,ms)];ws=size_for('inter','Pod Rentals',tw_)

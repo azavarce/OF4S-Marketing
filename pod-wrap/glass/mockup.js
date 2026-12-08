@@ -22,4 +22,4 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="${Math.r
 ${pod('panel','Option 1 — Left glass',0)}${pod('door','Option 2 — Door',TW+gap)}${pod('rotated','Option 3 — Left glass, vertical text',2*(TW+gap))}</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2400,height:Math.round(2400*H/W)}});
 await p.setContent(`<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=block" rel="stylesheet"></head><body style="margin:0;background:#fff">${svg}</body></html>`,{waitUntil:'networkidle'});
-await p.screenshot({path:LIGHT?'pod-glass-options-mockup_light-background.png':'pod-glass-options-mockup.png'});await b.close();})();
+await p.screenshot({path:(process.env.OUT||'pod-glass-options-mockup')+(LIGHT?'_light-background.png':'.png')});await b.close();})();
