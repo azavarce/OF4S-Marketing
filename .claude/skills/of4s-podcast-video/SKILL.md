@@ -475,3 +475,15 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
   - **Solo covers** (EPGD reels 2/7/8): bottom fade that gets darker toward the bottom, no blur, no vignette. `for y in 1000..1920: a=min(1,(y-1000)/520)**1.3; alpha=200*a` (full strength from y=1520). Name y=1265; title Schibsted 700, 100 px, white line y=1320, gold (246,181,96) line y=1422.
   - **Split covers** (EPGD reels 3/6; "What made him / start his own firm?" is a SPLIT cover): navy seam rectangle y 957–963; under it `for y in 960..1300: a=max(0,1-(y-960)/340)**1.6; alpha=150*a` (fades DOWN from the seam), plus a left-side shade `alpha=70*max(0,1-x/1000)**1.3` over y 960–1280, GaussianBlur 30. Label y=995, title 128 px at y=1045 (white) / 1172 (gold), x=80.
   - Martínez-Cid Reel 3 cover rebuilt with the solo spec.
+
+- **Martínez-Cid Reel 3 IG caption (approved Dec 9).** Rejected hooks: "What's one hire you should never rush?" and anything with "turn down work". Approved:
+  > The right people matter more than the right numbers.
+  >
+  > Jordi Martínez-Cid, Managing Partner at @martinezcidlaw, explains why he never compromises on the people he brings in.
+  >
+  > 🎙️ Watch the full episode at the link in bio.
+  >
+  > What do you look for in a new hire? 👇
+  >
+  > #hiring #companyculture #BusinessLeaders #Miamibusiness #lawfirm
+  Cover uploaded to the Martínez-Cid Drive Covers folder `1xBVWTcX6Q2DAc515meTC6_fBNjauzr9M` (approved covers go there).
