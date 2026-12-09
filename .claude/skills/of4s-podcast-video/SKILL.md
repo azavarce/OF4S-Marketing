@@ -487,3 +487,9 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
   >
   > #hiring #companyculture #BusinessLeaders #Miamibusiness #lawfirm
   Cover uploaded to the Martínez-Cid Drive Covers folder `1xBVWTcX6Q2DAc515meTC6_fBNjauzr9M` (approved covers go there).
+
+- **George LinkedIn reel posts: use the format that performed well on EPGD** (Joanne, Dec 9). 3 parts only:
+  1. One-line hook = question + short answer ("The fastest way to stop growing your business? Try to do it all yourself.")
+  2. "Catch the full conversation with [@guest tag]: [YouTube link]"
+  3. 5 hashtags on the next line (e.g. #entrepreneurship #leadership #businessgrowth #businessadvice #miamibusiness).
+  No extra body text, no sign-off. Martínez-Cid Reel 3: "The quickest way to weaken your team? Hire just to hit a number." / #hiring #leadership #talent #businessadvice #miamibusiness.
