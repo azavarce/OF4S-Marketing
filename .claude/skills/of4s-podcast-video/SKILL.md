@@ -492,4 +492,4 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
   1. One-line hook = question + short answer ("The fastest way to stop growing your business? Try to do it all yourself.")
   2. "Catch the full conversation with [@guest tag]: [YouTube link]"
   3. 5 hashtags on the next line (e.g. #entrepreneurship #leadership #businessgrowth #businessadvice #miamibusiness).
-  No extra body text, no sign-off. Martínez-Cid Reel 3: "The quickest way to weaken your team? Hire just to hit a number." / #hiring #leadership #talent #businessadvice #miamibusiness.
+  No extra body text, no sign-off. Martínez-Cid Reel 3: "Hiring fast to hit a number? It'll cost you a lot more later." (keep the angle of the hook she already liked; she rejected "The quickest way to weaken your team?") / #hiring #leadership #talent #businessadvice #miamibusiness.
