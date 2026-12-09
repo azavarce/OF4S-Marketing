@@ -493,3 +493,5 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
   2. "Catch the full conversation with [@guest tag]: [YouTube link]"
   3. 5 hashtags on the next line (e.g. #entrepreneurship #leadership #businessgrowth #businessadvice #miamibusiness).
   No extra body text, no sign-off. Martínez-Cid Reel 3: "Hiring fast to hit a number? It'll cost you a lot more later." (keep the angle of the hook she already liked; she rejected "The quickest way to weaken your team?") / #hiring #leadership #talent #businessadvice #miamibusiness.
+
+- **OF4S company LinkedIn, full-episode post: copy the EPGD format** (Joanne, Dec 9). Episode intro line + 🎙️; "Our CEO @George Dargham sits down with business leaders we've worked with…" (first episode only, shorten after); "Our [nth] guest is our client @Guest, Title of @Firm, on:" + 3–4 "→" topic lines; "Thank you [first name] for…"; "Watch the full episode: [link]" in the body; 6–7 hashtags (#BusinessPodcast #Entrepreneurship #BusinessOwners #FloridaBusiness #Leadership #MiamiBusiness #BusinessAdvice).
