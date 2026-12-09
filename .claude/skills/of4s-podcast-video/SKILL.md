@@ -456,3 +456,13 @@ Nothing goes to Joanne until every line passes. If one fails, fix it first; neve
 | YouTube SRT had the firm name misheard and 196 overlapping cues | Search the SRT for the client's name variants; clamp each cue start to the previous cue's end | §10 |
 
 - **Cover frame picking (Dec 7):** to grab an exact frame, seek accurately: `ffmpeg -ss <t-1> -i in.mp4 -ss 1 -frames:v 1` (a fast `-ss` before `-i` alone can land on a different frame, e.g. eyes looking down). Check the eyes with a tight eye-crop strip (`fps=10,crop=...,tile=8x1`) before you render. Reel 2 cover frame: YouTube 206.0 s (3rd frame of a fps=4 strip from 205.5). When she says "the Nth frame of the strip", re-extract with the SAME command that made the strip (`-ss 205.5 -i ... -vf fps=4`), never re-seek by guessed time. Zoomed out: crop x=420 w=920, scaled to 1080 wide, placed at y=250, top/bottom filled with blurred stretched edge rows; she wants room around the head, not a tight face crop. Title: "Salary or culture: / what keeps talent?" (rejected: "Money vs. vibes.", "What makes people / want to stay?"). Cover titles should read as B2B value for owners browsing the page, not vague lifestyle phrasing.
+
+- **George LinkedIn, Martínez-Cid intro post (approved Dec 9):** Joanne liked "I sat down with..." in George's voice and rejected "to talk about exactly that". Approved:
+  > What does it really take to leave a firm and build your own?
+  >
+  > I sat down with Jordi Martínez-Cid, Managing Partner at Martínez-Cid Law, to hear his story, from opening his firm to hiring, keeping talent and where AI fits in.
+  >
+  > The full conversation is up now: [YouTube link]
+  >
+  > OfficeFurniture4Sale.com / "Furnishing The Entrepreneurial Spirit Since 2005!" / #podcast #entrepreneurship #miami #lawfirm #smallbusiness
+  Later reel posts on George's page: new hook, credit him as "Jordi", different CTA wording ("Watch the full episode:"), no sign-off unless asked.
