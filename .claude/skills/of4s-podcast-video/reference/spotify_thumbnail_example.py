@@ -48,7 +48,7 @@ for y in range(700,H): gd.line([(0,y),(W,y)],fill=(8,16,32,int(170*((y-700)/380)
 im=Image.alpha_composite(im,g)
 F=D+'fonts/'
 import glob
-anton=glob.glob(D+'**/Anton-Regular.ttf',recursive=True)[0]; osw=glob.glob(D+'**/Oswald[[]wght].ttf',recursive=True)[0]
+anton=glob.glob(D+'**/Anton-Regular.ttf',recursive=True)[0]; osw=(glob.glob(D+'**/Oswald-Variable.ttf',recursive=True)+glob.glob(D+'**/Oswald[[]wght].ttf',recursive=True))[0]
 Y=(251,211,87)
 def ctext(d,txt,font,y,fill,cx=W//2,track=0):
     w=d.textlength(txt,font=font)+track*(len(txt)-1); x=cx-w/2
