@@ -69,7 +69,7 @@ Then propose a **topic list** for reels (one idea per reel), each with a 1-line 
 - 2–3 words per caption chunk; sentence case; correct spelling of names/brands.
 - Position: lower third, block centred ~62% height, bottom ≤ 70%. Stay inside IG/TikTok safe zones (top 220, bottom 480, left 60, right 140 px). **Never cover faces.** In split screens, sit on the seam.
 - Captions **pause while an animation card is up**; a caption already showing ends when the card starts.
-- **Brand spelling:** always "OfficeFurniture4Sale" (one word, with 4) in captions and SRTs. The generic phrase "office furniture" stays lowercase.
+- **Brand spelling:** always "OfficeFurniture4Sale" (one word, with 4, no spaces) in captions, SRTs, descriptions, posts and anything else written. The generic phrase "office furniture" stays lowercase.
 - A soft click plays only when a gold keyword pops, snapped to the actual voice onset (−1 frame).
 
 ## 7. Animations / cards
@@ -84,7 +84,9 @@ Then propose a **topic list** for reels (one idea per reel), each with a 1-line 
 
 ## 8. Music & sound effects
 
-- Music stays **low under the voices** but must be **audible** (a bed nobody can hear is a bug). Under the hook it can be a few dB louder.
+- Music stays **low under the voices** but must be **audible** (a bed nobody can hear is a bug). Under the hook it can be a few dB louder; **after the hook, drop the music clearly lower** under the conversation (Reel 8 note).
+- **Hook music and bed must feel like one song.** Two tracks from different composers/styles sound like "something else" at the switch. Approved default (Reel 8, option A): **one continuous track** that builds under the hook, hits on the whip, then keeps playing quietly under the conversation.
+- **Voice processing: keep it natural.** Only a low-rumble high-pass and very light compression, plus a true-peak limiter at about −1 dBTP. **No peak-reshaping / declipping that colours the voice, and no high-frequency cut**: that made Eric sound "alien".
 - **Two tracks per reel** when it helps: a cinematic build under the hook whose **hit lands on the black screen**, then a bed under the conversation.
 - Match the mood and pace: advice reels → steady/serious (no motivational "building" music); testimonials → warm/light; serious legal stories → dramatic; "badass" energy when she asks for it. When she doesn't like a track, send **3 short (20 s) previews (A/B/C)** and let her pick.
 - SFX: soft click on gold keywords; swoosh on card entries; pops on card beats; riser + cinematic impact into the black beat. **The "thud" is only for funny moments.** No chime/ding on the OF4S logo card.
@@ -172,7 +174,8 @@ Reply on the original email thread. Joanne prefers short, plain sign-offs ("Than
 - **Nothing extreme or misleading** out of context (rejected: "ChatGPT is making up cases that don't exist"). Host lines in a guest trailer must connect to what the guest says, or drop them.
 
 **Framing**
-- **Don't over-zoom the host** (George). Head and shoulders, with some chest visible, like the guest framing. Check a still of every shot.
+- **Don't over-zoom the host** (George). Head and shoulders, with some chest visible, **framed the same way as the guest** (same head size and height). Check a still of every shot.
+- **No desk clutter in any shot** (papers, calculators, cards). Crop tighter or reframe. This applies to the host too.
 - Keep the head at the same height across neighbouring shots. No empty wall above the head, no head cut at the top.
 
 **Music**
@@ -189,11 +192,14 @@ Reply on the original email thread. Joanne prefers short, plain sign-offs ("Than
 - Use frames where both people look **engaged, not frowning**, with mouths closed or mid-natural-expression. Use a **different frame for each reel**.
 - Title = a short title, **not a fake quote**. Avoid leading with numbers unless she asks. Don't change the text size unless asked.
 - When she dislikes a frame, offer 3 alternatives side by side.
+- **Solo covers** (one speaker, approved for Reels 2, 7, 8): tight framing like the reel (no desk clutter), a navy fade at the bottom, a tracked name label (e.g. "ERIC GROS-DUBOIS") over a two-line title, white line + gold line, left-aligned at x = 80. If desk clutter still shows, add a second, stronger navy fade at the very bottom. Recipe in `TECH.md` §10.
+- Cover title = the reel's caption title, shortened (e.g. "AI is changing / legal careers.", "The cost of a free / internet contract.").
 
 **YouTube thumbnail**
 - 1280x720. Host and guest **cut out, large, at the edges, facing each other**, placed symmetrically (same distance from each edge so lighting/shadow is even). **Dark moody background** (blurred OF4S install photo, darkened) with edge vignette. Brightened faces.
 - **3–5 words stacked in the centre**, one word in a **gold box with navy text**. Thumbnail text complements the title, doesn't repeat it. Nothing in the bottom-right corner (timestamp).
 - No reaching arms or limbs touching the other person — pick frames with arms crossed or close to the body.
+- **George must like his own frame.** He rejected frames on both the YouTube and Spotify thumbnails. Offer 3 George frames side by side (approved pick on the Spotify thumbnail: relaxed half-smile, looking toward the guest). When you swap in a new frame, **match its lighting to the guest's** (brightness, warmth, contrast; measure the face averages) so they look like the same room.
 
 **Language & legal**
 - Never call a lawyer (or any guest) an "expert", "specialist" or "the best" in captions, titles, covers or posts (Florida Bar rules). Use their actual title.
@@ -206,10 +212,30 @@ Several clips from the same episode go out over a few weeks, so **captions must 
 - Before writing a caption, **look at the captions already posted for that episode** (ask Joanne or check this thread) and don't reuse the same hook structure, the same credit phrase or the same CTA.
 - Rotate hooks: a question / the guest's own line / a turning point / a surprising fact / a short lesson.
 - Rotate how the guest is credited. Say "my friend and client" at most once per episode. Otherwise use "Eric Gros-Dubois of EPGD Business Law", "Eric", "our first guest", etc.
-- Rotate CTAs: "Watch the full episode: [link]" / "Full conversation here: [link]" / "Hear the rest of the story: [link]" / "The whole episode is up: [link]" / Instagram: "Watch the full story at the link in bio."
+- Rotate CTAs: "Catch the full conversation: [link]" / "Watch the full episode: [link]" / "Full conversation here: [link]" / "The whole episode is up: [link]" / Instagram: "Watch the full story at the link in bio." **Never "Hear the rest of the story"** (Joanne rejected it).
 - Rotate hashtags slightly per post (keep 2–3 core tags, swap the topic tags).
 - Each caption says what **this** clip is about, not a summary of the whole episode (the full-episode post already did that).
 - George's page = his voice (short, upbeat, personal). OF4S page = brand voice, more official. Never post the same clip on both pages on the same day.
+
+**Approved LinkedIn caption format (George's page).** The "two hands" post got 1,000+ impressions, so this is the template:
+> The fastest way to stop growing your business? Try to do it all yourself.
+>
+> Catch the full conversation with @Eric Gros-Dubois: [link]
+>
+> #entrepreneurship #leadership #businessgrowth #businessadvice #miamibusiness
+
+- **Hook = one line, question → answer**, built from the guest's real advice, written for people looking for business advice. Captivating, but **not too bold** (no clickbait emoji, no "honest take").
+- Then the CTA line with the guest @-tagged, then 4–5 hashtags. At most one short middle line ("In this clip, Eric Gros-Dubois shares why…"). Keep it short.
+- **Don't list the guest's career steps** or story details (no "partner at a DC firm, then…", no "a mentor's push"). Let the clip tell the story.
+- Don't write "Eric and I" / "Eric Gros-Dubois and I". Don't credit one person for advice both of them gave.
+- Be specific: "a proper contract" / "a written contract", never a vague "the contract".
+- Instagram/TikTok captions: short title line + one sentence on what the guest shares + hashtags (approved: "AI is changing legal careers." / "Eric Gros-Dubois shares his thoughts on what AI means for the legal field, and how his firm is already adapting." and "The cost of a free contract from the internet." / "Eric Gros-Dubois shares the story of a business owner who used a downloaded non-compete, and what it ended up costing him.").
+
+**Comments on the guest's post** (when the guest's company page posts a clip):
+- **From George:** warm and short, e.g. "Thank you Eric for being our very first guest! Loved this conversation. Your advice is something every business owner should hear. 🙌" Don't call advice "gold". Say "your advice", not "that advice". Don't name the specific topic.
+- **From the OF4S page:** must **not repeat George's comment** (no "first guest", "loved this conversation", "advice"). Avoid "thank you for sharing" and "proud". Approved direction: "Thank you to the EPGD Business Law team for joining us on the podcast! 🎙️" + @-tag the guest. If the guest's company page posted it, speak to the team; the guest's name isn't needed.
+- **OF4S repost line:** about this clip's topic only; don't repeat what the full-episode post already said ("first episode", "first guest").
+- Leave a few hours between George's and the company's comments.
 
 ## 15. Outside producer's feedback (on EPGD Reel 1 "networking" + George's series trailer)
 
@@ -227,6 +253,11 @@ Reel 1 was the earliest edit and used the most B-roll; later reels already used 
 - **No literal "illustrate the sentence" animations** (rejected: an empty chair with a question mark for "imaginary boss").
 - When showing a room/space (e.g. "invited to be on the board"), **use a real OF4S install photo**. That's a chance to show the work.
 - Diagrams that explain an idea (the word-of-mouth diagram) are good; give them enough screen time to read (slightly longer).
+- **Show the conversation, not a card, during an exchange.** When the host asks a question mid-story (e.g. "As an attorney here?"), cut away from the card to the host asking it and the guest answering, then bring the card back on the next relevant line.
+- **Time every card beat to the word, measured in the original audio** (not estimated from an old edit). A card shouldn't sit on screen for long with only a title. Start it just before its first beat.
+- Prefer **numbers only** over icons that just illustrate "people"/"things" (law clerks card: "10 → 6–7" in big type, no people icons). Also removed as literal: the envelope card, the "WRONG" stamp.
+
+**Recording levels (tell George before each shoot).** The producer heard Eric's voice "rompiendo… like it is saturating" (clipping). Normal speech around −12 dB, loudest moments no higher than about −6 dB. On the meter, green is good, yellow/orange only on the loudest laugh, never red. Use the mic's safety track or 32-bit float if it has one. Do a loud sound check first. Clip the lav a hand's width below the chin, away from rubbing fabric.
 
 **Set & filming (pass these to George before each shoot)**
 - **Clean, spotless set.** "You sell furniture, it has to be impeccable." Clear the desk of cards, pens, remotes, old calculators, cups. Frame to show good furniture and hide clutter; in edits, crop tighter or blur/cover clutter that's left in.
@@ -238,9 +269,40 @@ Reel 1 was the earliest edit and used the most B-roll; later reels already used 
 
 - **Never a black screen** between hook and story.
 - **Default transition = the WHIP** (Joanne's choice): 0.3 s horizontal slide with motion blur (`xfade=slideleft` + horizontal blur) and a soft whoosh (`whoosh_ds.mp3`), the music hit in the middle of the whip.
-  - **Breathing room:** the speaker finishes his last word, holds on screen **0.2 s**, then the whip starts. The next speaker starts talking **0.1 s after** he's fully on screen. Keep ~0.4 s of extra footage before his first word so his lips stay in sync. The whoosh never overlaps a word.
+  - **Timing (updated on Reel 8):** the whip starts **the moment the speaker's last word ends** (hold = 0). Don't hold on him after the word: holding shows him breathing or opening his mouth for the next word, which Joanne rejected. If the next frames still show his mouth opening, freeze his last frame during the whip. The next speaker starts talking **0.1 s after** he's fully on screen. Keep ~0.4 s of extra footage before his first word so his lips stay in sync. The whoosh never overlaps a word.
+  - **The last word must be complete, but no breath after it:** end right after its final consonant (e.g. the "d" of "transformed") with a short fade. Find the word's real start and end on the waveform. Whisper timestamps can be off by up to 1 s (it put "Listen" at 535.5 when it starts at 536.42).
   - Voices are never blended across the whip.
 - The white flash was shown as an alternative; use it **only if Joanne asks**.
 - **Words are never cut at a transition.** Find the real silence before the first word and after the last word on the waveform (10 ms steps). If two words run together with no gap (e.g. "And you…"), keep both. After rendering, **transcribe the finished file** and confirm every word is complete before sending. Always build from the original camera audio, never by cutting a finished reel (its mixed music hides the gaps between words).
 - **Animations and effects must never be literal or gimmicky** (the producer's feedback): no illustrating the sentence (empty chair for "imaginary boss", stamps, random icons), no AI-looking stock. Only add a card/diagram when it **explains** something (numbers, a comparison, a process, a checklist), or a **real OF4S photo** when a space is mentioned. When in doubt, stay on the speaker.
 - Reference build: Reel 8 hook → George's question, rebuilt from the raw 4K cameras (Eric 539.00–544.02 in "Shot 2 Client.MOV", George 499.95–501.52 + 502.36–505.98, George video offset −3.25 s).
+
+## 17. Spotify: "In the Chair with George Dargham" (set up Dec 2026)
+
+**Show (done once, already live on Spotify for Creators under the OfficeFurniture4Sale account)**
+- **Show name:** In the Chair with George Dargham. Don't add "OF4S" to it: the abbreviation doesn't help search, and top shows keep the company in the creator name.
+- **Creator name:** OfficeFurniture4Sale (that's how the company name shows under the show and gets found in search).
+- **Category:** Business → Entrepreneurship. Language English. Explicit: No.
+- **Show description:**
+  > In the Chair with George Dargham sits down with South Florida's business leaders for honest conversations about how they built their companies: the turning points, the mistakes, and the lessons along the way.
+  >
+  > Hosted by George Dargham, CEO of OfficeFurniture4Sale, a family-owned commercial office furniture company serving South Florida since 2005.
+- **Show cover (approved, `assets/spotify/InTheChair_show_cover.jpg`, 3000x3000).** It follows the top business podcast covers, not the OF4S website design system:
+  - George cut out large (studio portrait, `portrait/george_portrait.webp` source), on a dark ink-navy "studio" background (base #081020, soft lit pool #1E385C behind the head, edge vignette). No white fades, no office photo, no outlines, no spotlight, no rings, no oblique rectangles, no background text.
+  - Title **"IN THE / CHAIR"** in **Anton** (tall condensed font), one colour: the references' yellow **#FBD357**, no outline, tight word spacing ("IN THE" with no big gap).
+  - **"WITH GEORGE DARGHAM"** in **Oswald Regular** (thinner), white, exactly as wide as the title.
+  - Small OF4S logo top-left.
+  - George's skin: natural, **never orange** (desaturate ~10%; compare against the original photo).
+  - Optional variant (not confirmed): two faint line-drawn podcast mics leaning apart, `InTheChair_show_cover_mics_option.jpg`.
+
+**Video or audio:** post the **video**. Spotify plays it as audio when the phone is locked, and sends the audio to other apps via RSS. Upload video **on the website** (creators.spotify.com → New episode → Select a file), not the phone app.
+- Specs: MP4, H.264, 16:9, 1080p, AAC ≥192 kbps stereo, about **−16 LUFS**, peaks ≤ −1 dB. Use the YouTube episode **without the YouTube end screen** ("subscribe" ending). Keep the file **under 400 MB** if it has to be sent through chat (re-encode at ~2.2 Mbps).
+- Audio-only backup if ever needed: MP3 192 kbps, −16 LUFS.
+
+**Each episode**
+- **Title** (top-show pattern: guest, colon, specific promise with a number, under ~80 characters; don't repeat the show name). Ep 1 recommendation: "Eric Gros-Dubois: The $250K Contract Mistake and How He Built a 65-Person Law Firm" (the upload originally used "The $250K Contract Mistake | Eric Gros-Dubois (EPGD Business Law)"; check which is live).
+- **Description:** hook question in the first two lines (they show before "…more") → "In the very first episode of In the Chair, George Dargham sits down with [Guest], [title] of [Company]…" → 4–5 bullets "In this episode:" using only facts from the episode → last line "In the Chair is presented by OfficeFurniture4Sale (OF4S)."
+- **Episode thumbnail** (Details → Thumbnail): **1920x1080**. Same look as the show cover: ink-navy studio background, host and guest cut out at the edges facing each other, the hook number huge in Anton yellow ("$250K"), 2–3 words in white Oswald under it ("INTERNET CONTRACT / MISTAKE"), small "IN THE CHAIR / WITH GEORGE DARGHAM" at the bottom, OF4S logo top centre. Keep the spacing even (the text block sits high, near the logo, with room before the bottom lockup). Match the two people's lighting. Example: `assets/spotify/InTheChair_E01_episode_thumbnail.jpg`, built with `reference/spotify_thumbnail_example.py`.
+- **Content checks:** 18+ No, Explicit No (search the transcript for swearing first), Promotional No (OF4S produces the show; no paid ad or sponsor read).
+- **Poll (optional):** one question tied to the hook, e.g. "Have you ever used a free contract template from the internet?" → "Yes, and it worked fine" / "Yes, and it caused problems" / "No, I always use a lawyer".
+- **After publishing:** new shows take hours, sometimes 1–2 days, to appear in search. Search the show name, not the company. Check the episode is "Published" and open its share link to confirm it's live. A Spotify user profile stays empty; podcasts don't attach to it.

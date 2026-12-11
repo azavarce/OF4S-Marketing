@@ -104,3 +104,12 @@ Don't change voice levels unless she asks.
 - **Contact sheet:** take one still per segment plus one at each card's mid-point (`ffmpeg -ss t -frames:v 1`), tile them and look at the sheet before sending.
 - **Cut check:** for each cut, plot or print the RMS in 10 ms steps over ±150 ms. The level should be at the noise floor at the cut point.
 - **Frame-count asserts:** every `vNN.mp4` must equal `nf`, and the picture must equal `TOTALF`. Audio length must equal `TOTALF*1600` samples.
+
+## 10. Covers, show art and thumbnails (Pillow)
+**Instagram solo cover (1080x1920):** frame from the reel's tight framing. Navy fade full width from y=1000 to 1920, colour N900 (15,29,51), alpha `200*min(1,(y-1000)/520)**1.3` (fades in toward the bottom, no blur, no vignette). If clutter still shows, add a second fade from y=1530: alpha `238*min(1,(y-1530)/220)**1.2`. Text left at x=80: name label Schibsted 44 px tracked +7 px, navy-100 (221,229,238), y=1265; title Schibsted 700 100 px, white line y=1320, gold (246,181,96) line y=1422. Text shadow (0,0,0,150), +5 px y, GaussianBlur 14.
+
+**Instagram split cover:** navy seam rectangle [0,957,1080,963] in N900. Band under it, y 960→1300, alpha `150*max(0,1-(y-960)/340)**1.6`. Plus a left shade over y 960–1280, alpha `70*max(0,1-x/1000)**1.3`, GaussianBlur 30. Label y=995, title 128 px at y 1045 (white) / 1172 (gold).
+
+**Spotify show cover / episode thumbnail:** fonts `assets/fonts/Anton-Regular.ttf` (title, yellow #FBD357) and `assets/fonts/Oswald[wght].ttf` (names; `set_variation_by_axes([400])` for Regular). Studio background = radial light pool (#1E385C) falling off to #081020 with an edge vignette and slight noise. Cutouts with `rembg` (`u2net_human_seg`). See `reference/spotify_thumbnail_example.py`. When relighting a swapped-in person, measure the mean RGB of both faces and scale until the brightness is within ~10% (Ep 1: George ×(0.83, 0.87, 0.90), contrast ×1.10).
+
+**Losing files:** the scratchpad can be wiped. Remind Joanne to save every final (videos, covers, thumbnails) to Drive right away.
