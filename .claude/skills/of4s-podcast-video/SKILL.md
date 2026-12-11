@@ -1,11 +1,21 @@
 ---
 name: of4s-podcast-video
-description: Edit an OF4S client podcast into a YouTube full episode and vertical short clips (Instagram Reels, TikTok, YouTube Shorts) using the rules Joanne approved on the EPGD Law podcast. Use for any OF4S podcast / interview / testimonial video edit: picking clip topics, writing the cut script, hooks, framing, captions, animations, music, SFX, end card, YouTube intro/chapters/captions, QA and client review.
+description: Edit an OF4S client podcast into a YouTube full episode and vertical short clips (Instagram Reels, TikTok, YouTube Shorts), and publish it on Spotify, using what Joanne approved on the EPGD Law podcast. Use for any OF4S podcast / interview / testimonial video work: picking clip topics, writing the cut script, hooks, framing, captions, animations, music, SFX, end card, YouTube intro/chapters/captions, reel covers, YouTube and Spotify thumbnails, Spotify show art and episode setup, LinkedIn/Instagram captions and comments, QA and client review.
 ---
 
 # OF4S Podcast Video Playbook
 
 Everything below was decided with Joanne (OF4S marketing) while editing the EPGD Law podcast (Eric Gros-Dubois x George Dargham, Nov 2026). Follow it from the first edit so she does not have to repeat feedback. `TECH.md` in this folder has the build recipe. **`assets/` holds the exact sounds, music, end cards, fonts and approved animation templates from the EPGD videos — use these by default (catalogue in `assets/README.md`); only look for new music/SFX when Joanne asks or the mood needs something different.**
+
+
+### Fixed rules vs. defaults (read this first)
+
+Most of this playbook is **what worked on the EPGD videos, not law**. Every podcast, reel and recording is different (the sound, the guest's energy, the topic, the framing of the cameras), so use judgment:
+
+- **Fixed rules (never break):** never clip a word; never invent facts, quotes or numbers; never call a guest an "expert"/"specialist"; spell the brand "OfficeFurniture4Sale"; no plain black screen; no distorted voice; no literal/gimmicky animations or AI-looking stock; check music licensing; send the plan before building and never apply big changes without her OK; keep old versions.
+- **Defaults (start here, adapt per video):** everything else — music tracks and levels, whether to use one track or two, whip timing numbers, which transition, card styles, caption sizes/positions, cover and thumbnail layouts, fonts, colours, frame choices, caption wording and hashtags. Numbers in this file (dB, seconds, pixels) are starting points that worked on EPGD, not targets to hit blindly.
+- **When a video doesn't fit a default** (different mood, a word that ends abruptly, a different camera setup, a different show brand), **say what you'd do differently and why, and let Joanne decide.** When unsure, show 2–3 options (A/B/C) instead of guessing.
+- Examples of approved wording (captions, comments, titles) show the **tone and structure**; write new text for each clip rather than copying them.
 
 ---
 
@@ -85,8 +95,8 @@ Then propose a **topic list** for reels (one idea per reel), each with a 1-line 
 ## 8. Music & sound effects
 
 - Music stays **low under the voices** but must be **audible** (a bed nobody can hear is a bug). Under the hook it can be a few dB louder; **after the hook, drop the music clearly lower** under the conversation (Reel 8 note).
-- **Hook music and bed must feel like one song.** Two tracks from different composers/styles sound like "something else" at the switch. Approved default (Reel 8, option A): **one continuous track** that builds under the hook, hits on the whip, then keeps playing quietly under the conversation.
-- **Voice processing: keep it natural.** Only a low-rumble high-pass and very light compression, plus a true-peak limiter at about −1 dBTP. **No peak-reshaping / declipping that colours the voice, and no high-frequency cut**: that made Eric sound "alien".
+- **Hook music and bed must feel like one song.** Two tracks from different composers/styles sound like "something else" at the switch. What worked on Reel 8 (option A): **one continuous track** that builds under the hook, hits on the whip, then keeps playing quietly under the conversation. This is a default, not a rule: two tracks are fine when the mood changes and they clearly belong together (same composer/style). Pick music per reel; when unsure, send A/B previews.
+- **Voice processing: keep it natural.** What worked on EPGD: a low-rumble high-pass, very light compression and a true-peak limiter at about −1 dBTP. Avoid peak-reshaping/declipping and high-frequency cuts that colour the voice: they made Eric sound "alien". Every recording is different, though: listen to each source first and use only what that recording needs (a clean recording may need almost nothing; a noisy room may need light noise reduction). If you add anything stronger, say so and let Joanne listen before sending.
 - **Two tracks per reel** when it helps: a cinematic build under the hook whose **hit lands on the black screen**, then a bed under the conversation.
 - Match the mood and pace: advice reels → steady/serious (no motivational "building" music); testimonials → warm/light; serious legal stories → dramatic; "badass" energy when she asks for it. When she doesn't like a track, send **3 short (20 s) previews (A/B/C)** and let her pick.
 - SFX: soft click on gold keywords; swoosh on card entries; pops on card beats; riser + cinematic impact into the black beat. **The "thud" is only for funny moments.** No chime/ding on the OF4S logo card.
@@ -269,7 +279,7 @@ Reel 1 was the earliest edit and used the most B-roll; later reels already used 
 
 - **Never a black screen** between hook and story.
 - **Default transition = the WHIP** (Joanne's choice): 0.3 s horizontal slide with motion blur (`xfade=slideleft` + horizontal blur) and a soft whoosh (`whoosh_ds.mp3`), the music hit in the middle of the whip.
-  - **Timing (updated on Reel 8):** the whip starts **the moment the speaker's last word ends** (hold = 0). Don't hold on him after the word: holding shows him breathing or opening his mouth for the next word, which Joanne rejected. If the next frames still show his mouth opening, freeze his last frame during the whip. The next speaker starts talking **0.1 s after** he's fully on screen. Keep ~0.4 s of extra footage before his first word so his lips stay in sync. The whoosh never overlaps a word.
+  - **Timing (default since Reel 8; adjust by watching each one):** the whip starts **the moment the speaker's last word ends** (hold = 0). Don't hold on him after the word: holding shows him breathing or opening his mouth for the next word, which Joanne rejected. If the next frames still show his mouth opening, freeze his last frame during the whip. The next speaker starts talking **0.1 s after** he's fully on screen. Keep ~0.4 s of extra footage before his first word so his lips stay in sync. The whoosh never overlaps a word. These numbers depend on the speaker and the line: if a word ends abruptly and the cut feels rushed, a few frames of hold is fine as long as no breath or mouth-opening shows. The goal is "complete word, nothing awkward after it", not a fixed number.
   - **The last word must be complete, but no breath after it:** end right after its final consonant (e.g. the "d" of "transformed") with a short fade. Find the word's real start and end on the waveform. Whisper timestamps can be off by up to 1 s (it put "Listen" at 535.5 when it starts at 536.42).
   - Voices are never blended across the whip.
 - The white flash was shown as an alternative; use it **only if Joanne asks**.
@@ -287,13 +297,7 @@ Reel 1 was the earliest edit and used the most B-roll; later reels already used 
   > In the Chair with George Dargham sits down with South Florida's business leaders for honest conversations about how they built their companies: the turning points, the mistakes, and the lessons along the way.
   >
   > Hosted by George Dargham, CEO of OfficeFurniture4Sale, a family-owned commercial office furniture company serving South Florida since 2005.
-- **Show cover (approved, `assets/spotify/InTheChair_show_cover.jpg`, 3000x3000).** It follows the top business podcast covers, not the OF4S website design system:
-  - George cut out large (studio portrait, `portrait/george_portrait.webp` source), on a dark ink-navy "studio" background (base #081020, soft lit pool #1E385C behind the head, edge vignette). No white fades, no office photo, no outlines, no spotlight, no rings, no oblique rectangles, no background text.
-  - Title **"IN THE / CHAIR"** in **Anton** (tall condensed font), one colour: the references' yellow **#FBD357**, no outline, tight word spacing ("IN THE" with no big gap).
-  - **"WITH GEORGE DARGHAM"** in **Oswald Regular** (thinner), white, exactly as wide as the title.
-  - Small OF4S logo top-left.
-  - George's skin: natural, **never orange** (desaturate ~10%; compare against the original photo).
-  - Optional variant (not confirmed): two faint line-drawn podcast mics leaning apart, `InTheChair_show_cover_mics_option.jpg`.
+- **Show cover (approved, `assets/spotify/InTheChair_show_cover.jpg`, 3000x3000).** See "Show art & thumbnails" below for how it was made and what to reuse.
 
 **Video or audio:** post the **video**. Spotify plays it as audio when the phone is locked, and sends the audio to other apps via RSS. Upload video **on the website** (creators.spotify.com → New episode → Select a file), not the phone app.
 - Specs: MP4, H.264, 16:9, 1080p, AAC ≥192 kbps stereo, about **−16 LUFS**, peaks ≤ −1 dB. Use the YouTube episode **without the YouTube end screen** ("subscribe" ending). Keep the file **under 400 MB** if it has to be sent through chat (re-encode at ~2.2 Mbps).
@@ -302,7 +306,32 @@ Reel 1 was the earliest edit and used the most B-roll; later reels already used 
 **Each episode**
 - **Title** (top-show pattern: guest, colon, specific promise with a number, under ~80 characters; don't repeat the show name). Ep 1 recommendation: "Eric Gros-Dubois: The $250K Contract Mistake and How He Built a 65-Person Law Firm" (the upload originally used "The $250K Contract Mistake | Eric Gros-Dubois (EPGD Business Law)"; check which is live).
 - **Description:** hook question in the first two lines (they show before "…more") → "In the very first episode of In the Chair, George Dargham sits down with [Guest], [title] of [Company]…" → 4–5 bullets "In this episode:" using only facts from the episode → last line "In the Chair is presented by OfficeFurniture4Sale (OF4S)."
-- **Episode thumbnail** (Details → Thumbnail): **1920x1080**. Same look as the show cover: ink-navy studio background, host and guest cut out at the edges facing each other, the hook number huge in Anton yellow ("$250K"), 2–3 words in white Oswald under it ("INTERNET CONTRACT / MISTAKE"), small "IN THE CHAIR / WITH GEORGE DARGHAM" at the bottom, OF4S logo top centre. Keep the spacing even (the text block sits high, near the logo, with room before the bottom lockup). Match the two people's lighting. Example: `assets/spotify/InTheChair_E01_episode_thumbnail.jpg`, built with `reference/spotify_thumbnail_example.py`.
+- **Episode thumbnail** (Details → Thumbnail): **1920x1080 (16:9)**. See "Show art & thumbnails" below.
 - **Content checks:** 18+ No, Explicit No (search the transcript for swearing first), Promotional No (OF4S produces the show; no paid ad or sponsor read).
 - **Poll (optional):** one question tied to the hook, e.g. "Have you ever used a free contract template from the internet?" → "Yes, and it worked fine" / "Yes, and it caused problems" / "No, I always use a lawyer".
 - **After publishing:** new shows take hours, sometimes 1–2 days, to appear in search. Search the show name, not the company. Check the episode is "Published" and open its share link to confirm it's live. A Spotify user profile stays empty; podcasts don't attach to it.
+
+### Show art & thumbnails (how we built them, and what to reuse)
+
+**Process that worked (use it for every new show cover or thumbnail):**
+1. **Check the platform's own rules first** (Spotify show art: square, 1400–3000 px, readable at thumbnail size, no tiny text, few fonts; episode thumbnail: 16:9, 1920x1080).
+2. **Look at what the best shows do.** Pull 15–20 covers/thumbnails from Spotify's top business playlist and Apple's top business podcasts. Note the sizes: how big the person is, how big the title is, where the text sits, the background and colours. Joanne's rule: **"Follow the best-practice references"**, even when they differ from the OF4S website design system. Spotify has its own look.
+3. **Show 2–3 options side by side**, with a small preview of how each looks in the Spotify list. Change one thing at a time when she gives feedback, and **never move elements she didn't ask to move**.
+4. **Check the person's skin and lighting** on every version (natural, never orange; matching the other person on a two-person thumbnail).
+
+**In the Chair look (this show's approved style; reuse it for its episodes, rethink it for a different show):**
+- **Background:** dark ink-navy "studio" (base #081020, a soft lit pool #1E385C behind the head, edge vignette). Plain colour with a shadow on one side, like the references.
+- **George:** cut out large (the references' host fills about half the cover), studio portrait (`portrait/george_portrait.webp`), skin desaturated ~10% so he isn't orange.
+- **Title:** "IN THE / CHAIR" in **Anton** (tall condensed font, like the references), one colour, the references' yellow **#FBD357**, no outline, no big gap between "IN" and "THE".
+- **Name:** "WITH GEORGE DARGHAM" in **Oswald Regular** (thinner, like the references), white, exactly as wide as the title.
+- **Logo:** small OF4S logo top-left.
+- **Tried and rejected on this cover:** a white outline on George, a yellow/gold outline on the text, a spotlight, a ring with doubled dots, the show name repeated in the background, too much empty space, an office photo background, a plain navy that looked "cheap", white fades, an oblique rectangle behind the name, two title colours, a compass-like dial. Liked but not final: a faint Tim Ferriss-style background pattern, and two faint line-drawn podcast mics leaning apart (`assets/spotify/InTheChair_show_cover_mics_option.jpg`). Offer them again only if she asks for "something extra".
+
+**Episode thumbnail (Spotify, 1920x1080), Ep 1 example `assets/spotify/InTheChair_E01_episode_thumbnail.jpg`, built with `reference/spotify_thumbnail_example.py`:**
+- Same look as the show cover so the show feels consistent: ink-navy studio background, Anton yellow, Oswald white, OF4S logo top centre.
+- Host and guest cut out **large at the edges, facing each other** (reuse the YouTube thumbnail's people when they're approved, so the episode looks the same everywhere).
+- The **hook number huge in the middle** ("$250K"), with 2–3 white words under it ("INTERNET CONTRACT / MISTAKE"), and a small "IN THE CHAIR / WITH GEORGE DARGHAM" lockup at the bottom.
+- **Even spacing:** keep the main text block up near the logo and leave clear room before the bottom lockup. Joanne flagged the first version as "too low, cluttered at the bottom".
+- **George picks his own frame** (offer 3). **Relight the swapped-in person to match the other one** (measure both faces; within ~10% brightness, same warmth).
+- The text changes per episode. Use the episode's own hook, only facts from that episode, and check it reads at a small size.
+
