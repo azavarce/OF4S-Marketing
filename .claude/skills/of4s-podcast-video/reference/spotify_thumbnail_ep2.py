@@ -24,7 +24,8 @@ def place(c,head_w_target,side):
     HC[side]=hc*s; return c
 G=Image.open(D+f'cut_G_{gf}.png'); J=Image.open(D+f'cut_J_{jf}.png')
 HW=float(sys.argv[7]) if len(sys.argv)>7 else 300
-G=place(G,HW,'r'); J=place(J,HW,'l')
+GK=float(sys.argv[8]) if len(sys.argv)>8 else 1.0
+G=place(G,HW*GK,'r'); J=place(J,HW,'l')
 # relight: match brightness of faces (within ~10%), desaturate George 10%
 def adj(img,mul=None,sat=1.0):
     a=np.asarray(img).astype(np.float32); rgb=a[...,:3]
@@ -41,7 +42,8 @@ def feather(part,side,n=200):
     part.putalpha(Image.fromarray((a*r[None,:]**1.3).astype(np.uint8))); return part
 im=studio()
 # J on left (faces right), G on right (faces left)
-jx=int(290-HC['l']); jy=H-J.height+30; gx=int(W-290-HC['r']); gy=H-G.height+30
+TOP=int(sys.argv[9]) if len(sys.argv)>9 else 200
+jx=int(290-HC['l']); jy=TOP; gx=int(W-290-HC['r']); gy=TOP+int(sys.argv[10]) if len(sys.argv)>10 else TOP
 print('headtops',jy,gy)
 J=feather(J,'l'); G=feather(G,'r')
 for part,(x,y) in ((J,(jx,jy)),(G,(gx,gy))):
@@ -50,7 +52,7 @@ for part,(x,y) in ((J,(jx,jy)),(G,(gx,gy))):
     im=Image.alpha_composite(im,sh.filter(ImageFilter.GaussianBlur(40)))
     tmp=Image.new('RGBA',im.size,(0,0,0,0)); tmp.alpha_composite(part,(max(x,0),y),(max(-x,0),0)); im=Image.alpha_composite(im,tmp)
 g=Image.new('RGBA',(W,H),(0,0,0,0)); gd=ImageDraw.Draw(g)
-for y in range(700,H): gd.line([(0,y),(W,y)],fill=(8,16,32,int(170*((y-700)/380)**1.4)))
+for y in range(640,H): gd.line([(0,y),(W,y)],fill=(8,16,32,int(255*min(1,((y-640)/400))**1.3)))
 im=Image.alpha_composite(im,g)
 anton=K+'fonts/Anton-Regular.ttf'; osw=K+'fonts/Oswald-Variable.ttf'; Y=(251,211,87)
 def ctext(d,txt,font,y,fill,cx=W//2,track=0):
