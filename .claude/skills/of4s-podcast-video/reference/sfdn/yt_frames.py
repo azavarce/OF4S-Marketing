@@ -11,10 +11,11 @@ def grab(cam, t, crop, W, H):
     out = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', f'{ts:.3f}', '-i', SRC[cam], '-frames:v', '1', '-vf',
         f"crop={w}:{h}:{x0}:{y0},scale={W}:{H}:flags=lanczos,{TM},{GR[cam]},format=bgr24", '-f', 'rawvideo', '-'])
     return np.frombuffer(out, np.uint8).reshape(H, W, 3).copy()
-L = {'T1': ('T', (545, 947, 1440, 810)),          # Tyree single: head 18% from top; left edge past the TV cables (they end at x~523); cup top (y 1856) below frame
-     'G1': ('G', (571, 1428, 1210, 680)),         # George single: 0.84x Tyree's crop so both heads are the same size; head 18%; cup lid (y 2256) below frame
-     'T2': ('T', (545, 949, 800, 900)),           # two-shot halves (8:9), heads 16%; bottom edge 1849 < cup top 1856
-     'G2': ('G', (961, 1429, 672, 756))}         # 0.84x (same head size), bottom 2185 < cup lid 2256
+L = {'T1': ('T', (299, 989, 1440, 810)),          # APPROVED v4 (Joanne Dec 15): Tyre single, head ~13% from top, ~37% across; cable patch via cable_patch_T1_at(img, ref_y947, 56)
+     'G1': ('G', (433, 1445, 1440, 810)),         # George single: same crop size (zoomed out), head ~13%, at ~60% across; bottom 2255 < cup lid 2256
+     'T2': ('T', (545, 978, 780, 878)),           # two-shot halves (8:9): heads ~13%; T2 bottom 1856 = cup top
+     'G2': ('G', (829, 1436, 780, 878))}          # George at 60% of his half (space between them); right edge 1609 < cup 1640
+# George's head moves during the shoot (e.g. +200 px right, -56 px up at 12:22): shift his crops by his tracked head offset, only at camera switches
 if __name__ == '__main__':
     tT, tG = float(sys.argv[2]), float(sys.argv[3])
     a = grab(*L['T1'][:1], tT, L['T1'][1], 1920, 1080); b = grab('G', tG, L['G1'][1], 1920, 1080)
@@ -69,3 +70,9 @@ def cable_patch_T1(img, ref):
     # 3) wood right of the soundbar's end, where the loop hangs: x 252-300, rows 296-328
     w = rf[296:328, 312:360]; blend(252, 300, 296, 328, w[:, ::-1], fe=10)
     return np.clip(out, 0, 255).astype(np.uint8)
+
+def cable_patch_T1_at(img, ref_old, d):
+    """Same patch when the Tyre crop is moved DOWN by d output px (crop y0 + 3d/4 source px): pad d rows on top so the patch's
+    coordinates (measured on the y0=947 crop, ref_old) still line up, patch, then drop the padding."""
+    tmp = np.vstack([np.zeros((d, img.shape[1], 3), np.uint8), img])
+    return cable_patch_T1(tmp, ref_old)[d:d + img.shape[0]]
