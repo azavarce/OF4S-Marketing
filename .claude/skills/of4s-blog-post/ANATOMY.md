@@ -114,6 +114,10 @@ is swapping each named placeholder for its photo.
 </div>
 ```
 
+Add the row/mosaic layout CSS from `PHOTOS.md` §4 to this same `<style>` block.
+Space galleries use those rows and mosaics (uncropped, full-width) instead of a
+plain `of4s-gallery` whenever there are more than a few photos.
+
 The skin lives at CSS attachment `35837` (`of4s-blog-v3.css`). Keep this link and
 the `.of4s-blog` wrapper on every post. The `<style>` block powers the partner
 strip (§8); keep it ONCE near the top — it rides inside the post content and
@@ -254,10 +258,11 @@ logo versions.** Available assets:
 </div>
 <p>[Turnkey scope: the spaces furnished and how one consistent palette tied them together.]</p>
 <ul>
-  <li>[Space one]</li>
-  <li>[Space two]</li>
-  <li>[Space three]</li>
+  <li><a href="/cubicles"><u><strong>[Space one]</strong></u></a> – [one line on it]</li>
+  <li><a href="/private-offices"><u><strong>[Space two]</strong></u></a> – [one line on it]</li>
+  <li><a href="/conference-rooms"><u><strong>[Space three]</strong></u></a> – [one line on it]</li>
 </ul>
+<!-- Link each space to its category page; see POLISH.md for the link list. -->
 <div style="text-align:center;margin:2.5em auto;">
   <p class="of4s-eyebrow" style="text-align:center;">Furniture partners on this project</p>
   <div class="of4s-partners">

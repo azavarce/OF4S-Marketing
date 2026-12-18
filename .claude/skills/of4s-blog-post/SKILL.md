@@ -6,10 +6,12 @@ description: >-
   to publish a new client case study / project story to the "Explore Our
   Projects" blog. The skill gathers the project facts as a friendly checklist,
   reads the project photos from a Google Drive folder and classifies them into
-  slots, drafts the prose in OF4S voice from her bullet notes, assembles the v3
-  content HTML with a filename-labeled placeholder at every image slot (she
-  uploads each named photo in Odoo's editor), and creates the post as a DRAFT for
-  human review. It NEVER publishes — a person reviews in Odoo, uploads the photos,
+  slots, lets her pick and rank the photos in a picker, checks color, lays the
+  photos out in uncropped rows and mosaics, drafts the prose in OF4S voice from
+  her bullet notes, assembles the v3 content HTML with a simply named
+  placeholder at every image slot (she uploads each named photo in Odoo's
+  editor), switches the uploads to full quality, and finishes with bold, links,
+  tags and SEO/GEO. It creates the post as a DRAFT for human review. It NEVER publishes — a person reviews in Odoo, uploads the photos,
   and clicks Publish.
 ---
 
@@ -25,6 +27,12 @@ knowledge.
 - `ANATOMY.md` — the exact component structure and markup. Follow it precisely.
 - `VOICE.md` — the OF4S blog voice. Draft all prose to this.
 - `template.html` — the fillable skeleton of the whole post.
+- `PHOTOS.md` — photo picker, color check, simple naming, row/mosaic layouts,
+  and keeping uploads at full quality.
+- `POLISH.md` — bold, links, tags, title options, SEO & GEO, pre-publish check.
+
+Everything in PHOTOS.md and POLISH.md is a **standard, not a rulebook**: use
+judgment, show her options, and iterate with previews.
 
 ---
 
@@ -125,7 +133,8 @@ MEDIA
 EXTRAS
 - Client or team quote (+ who said it), optional:
 - Salesperson/designer name (for the at-work photo caption):
-- Post title (or ask me to propose 2–3 options):
+- Project type (new office, renovation, move, expansion…):
+- Post title (or ask me to propose 3–4 options):
 - Google Drive folder link (the project photos):
 - SEO title / description (or ask me to propose):
 ```
@@ -160,7 +169,10 @@ skips the SEO fields, propose a `website_meta_title` (≈50–60 chars) and
    - **Furnished-space gallery** photos
    - **Installation** photos
    - **Final-result** photos
-3. Present the proposed image→slot mapping back to her as a simple list and ask
+3. **Let her pick.** Build the photo picker artifact (PHOTOS.md §1) so she
+   marks each photo **Use** and/or **Standout** herself. Then run the color
+   check (PHOTOS.md §2) on her picks and rename everything simply (§3).
+4. Present the resulting image→slot mapping back to her as a simple list and ask
    her to correct it. Example:
 
    ```
@@ -177,7 +189,7 @@ skips the SEO fields, propose a `website_meta_title` (≈50–60 chars) and
    - Not used:             blurry-01.jpg
    ```
 
-4. If a slot has **no** suitable photo, tell her and either ask for one or omit
+5. If a slot has **no** suitable photo, tell her and either ask for one or omit
    that figure gracefully (see ANATOMY.md — never leave a broken `<img>`).
 
 ### Step 3 · Images — filename-labeled placeholders (DEFAULT)
@@ -189,11 +201,13 @@ exact source file. She then clicks each placeholder in Odoo's editor and uploads
 that named photo. Her only Odoo task becomes swapping placeholders for photos;
 all the copy and structure is already done.
 
-For each mapped image slot, keep the real figure structure (`of4s-wide`,
-`of4s-gallery`, `of4s-pair`) but put the placeholder box (from ANATOMY.md) where
+For the space galleries, lay the photos out as rows and mosaics (PHOTOS.md §4)
+and show her a **preview artifact** of the layout before building the draft.
+For each image slot, keep the real figure structure (`of4s-wide`, `of4s-pair`,
+`of4s-row`, `of4s-mosaic`) but put the placeholder box (from ANATOMY.md) where
 the `<img>` would go. Each placeholder shows:
 - `⬆ REPLACE WITH IMAGE`
-- the **exact source filename** from her Drive folder (e.g. `DSC_0591.webp`)
+- the **simple photo name** that matches the file she has (e.g. `Open office 3`)
 - the slot / classification (e.g. `Designer at work · planning photo`)
 - the intended caption text
 
@@ -250,6 +264,9 @@ Using `VOICE.md`, write the copy from her bullet notes:
 - Exactly one navy `<em>` accent word per `<h2>`.
 - No hype, no invented facts, active voice.
 - Write fresh headings in the OF4S pattern (see VOICE.md), one accent word each.
+- Write for search and AI search from the start (POLISH.md, SEO & GEO): the
+  intro states who, where, project type, size, timeline and spaces; key numbers
+  appear in sentences; spaces and industry are named plainly.
 
 ### Step 5 · Assemble the content HTML
 
@@ -262,8 +279,9 @@ helped design & furnish (body → **partner-logo strip** → gallery) →
 **render-vs-installed `of4s-pair`** → The installation (gallery) → The final
 results (gallery + optional quote band) → project stats strip → CTA (FIXED).
 
-Wrap in the stylesheet link + `.of4s-blog` div, and keep the partner-strip
-`<style>` block ONCE near the top (verbatim from ANATOMY.md):
+Wrap in the stylesheet link + `.of4s-blog` div, and keep ONE `<style>` block
+near the top: the partner-strip CSS (verbatim from ANATOMY.md) plus the layout
+CSS from PHOTOS.md §4:
 
 ```html
 <link rel="stylesheet" href="/web/content/35837/of4s-blog-v3.css"><div class="of4s-blog">
@@ -314,13 +332,24 @@ On her go-ahead, create the post with a single `odoo_create` on `blog.post`:
 - **Cover image** — set the confirmed LANDSCAPE hero as the post cover (it drives
   both the blog-list thumbnail and the top banner). If she hasn't uploaded it yet,
   remind her to set the cover to that photo in Odoo when she reviews.
-- (optional) tags if she provided them.
+- `tag_ids` = partner(s) + designer/salesperson + industry, from existing
+  `blog_tag` records (POLISH.md, Tags).
 
 **Verify (light):** read back `content->>'en_US'` (via `run_readonly_query` or a
 read on the record) and confirm it matches what you assembled — that the HTML is
 intact and not escaped. One check, then stop.
 
-### Step 7 · Hand off
+### Step 7 · After she uploads: quality + polish
+
+When she says the photos are in:
+
+1. **Re-read the live content first.** Keep anything she changed in Odoo.
+2. Swap every uploaded image to its **full-quality original** (PHOTOS.md §5).
+3. Do the polish pass (POLISH.md): propose the bold spots, links, tags and any
+   title/SEO tweaks as a short list, apply what she approves, and verify with
+   one light read. If the post is already published, say so before writing.
+
+### Step 8 · Hand off
 
 Give her the Odoo backend link to the new draft, e.g.
 `/odoo/action-website_blog.action_blog_post/<id>` (or the record URL your Odoo

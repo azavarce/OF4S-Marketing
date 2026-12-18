@@ -16,6 +16,9 @@ To create a new project blog post, **use the `of4s-blog-post` skill** at `.claud
 3. Drafts the copy in the **OF4S brand voice** (`.claude/skills/of4s-blog-post/VOICE.md`) from the user's notes.
 4. Assembles the post to the standardized **anatomy** (`.claude/skills/of4s-blog-post/ANATOMY.md`) — intro, snapshot, credibility strip, the salesperson-at-work photo, Discovery, Design & Layout Planning (with the autoplay project video), What We Helped Design & Furnish (with the grayscale partner-logo strip), the render-vs-installed pair, Installation, Final Results, stats, and CTA — with a filename-labeled placeholder at each image slot.
 5. Creates the post in Odoo as an **UNPUBLISHED DRAFT** for the user to review, drop the photos in, and publish.
+6. After the photos are uploaded, switches them to full quality and runs the polish pass: bold, links, tags, title and SEO/GEO.
+
+Photo picking, color checks and row/mosaic layouts are in `PHOTOS.md`. Bold, links, tags and SEO/GEO are in `POLISH.md`. Both sit next to the skill and are standards to apply with judgment, not strict rules.
 
 The reusable, up-to-date template lives in Odoo as the post **"TEMPLATE — OF4S Project Post (copy me)"** (unpublished); `.claude/skills/of4s-blog-post/template.html` mirrors it.
 
