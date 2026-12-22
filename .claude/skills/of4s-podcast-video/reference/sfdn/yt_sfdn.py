@@ -9,7 +9,7 @@ from scipy.io import wavfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 S = sys.argv[1]; STEP = sys.argv[2] if len(sys.argv) > 2 else 'all'
 sys.path.insert(0, S + '/tools'); import yt_frames as YF
-Y = S + '/yt'; R = Y + '/build'; os.makedirs(R, exist_ok=True)
+Y = S + '/yt'; R = Y + '/build_nz'; os.makedirs(R, exist_ok=True)   # v5 no-zoom build
 FPS = 30; SR = 48000; SPF = SR // FPS
 TYR = S + '/src/IMG_2538.MOV'; GEO = S + '/src/IMG_9230.MOV'; OG = lambda t: t + 1.7026e-5 * t - 1.2519
 def run(c): subprocess.run(c, check=True)
@@ -30,45 +30,90 @@ def tighten(s, e, minp, keep):
         else: i += 1
     pts = [s] + [x for c in out for x in c] + [e]; return [(pts[k], pts[k + 1]) for k in range(0, len(pts), 2)]
 
-# ---------- framing (approved v4) ----------
-T1 = YF.L['T1'][1]; G1 = YF.L['G1'][1]; T2 = YF.L['T2'][1]; G2 = YF.L['G2'][1]
-GREF = (1179.5, 1297, 1550)          # George's head (x, top) at the framing-still moment; crops are offset by his tracked movement
-_GH = json.load(open(Y + '/ghead.json'))   # [[t, dx, dy], ...] smoothed head offset vs GREF (source px)
+# ---------- framing v5 (Joanne, Dec 16): NO ZOOM for Tyre (1:1 source px), George zoomed a little (1680 wide, so the bookshelf on the
+# left never shows) and CENTRED (head at 50%); original camera lighting + light sharpen; cups back in frame -> Starbucks text blurred
+# (CupBlur, as in the reels; the clear SFDN cup is the client's brand and stays); TV cables painted out with the approved v3 plate ----------
+import cv2, ytcup
+from cupblur import CupBlur
+YF.GR.clear(); YF.GR.update({'T': 'unsharp=5:5:0.4:5:5:0', 'G': 'unsharp=5:5:0.4:5:5:0'}); GR = YF.GR
+T1 = (121, 953, 1920, 1080); T2 = (455, 951, 960, 1080)          # Tyre single / Tyre half of the two-shot (1:1)
+G1 = (457, 1427, 1680, 945); G2 = (721, 1409, 960, 1080)          # George at dx=dy=0 (single: 1680 -> 1920, head at 50%; half: 1:1)
+GREF = (1179.5, 1297, 1550)
+_GH = json.load(open(Y + '/ghead.json'))   # [[t, dx, dy], ...] smoothed head offset (source px)
 _gt = np.array([r[0] for r in _GH]); _gdx = np.array([r[1] for r in _GH]); _gdy = np.array([r[2] for r in _GH])
 def goff(t): return float(np.interp(t, _gt, _gdx)), float(np.interp(t, _gt, _gdy))
 _HOLD = {}
 def gcrop(base, t, single):
-    dx, dy = _HOLD.get(round(t, 3), goff(t)); x0, y0, w, h = base; x0 = int(min(max(x0 + dx, 0), 2160 - w)); y0 = int(y0 + dy)
-    if single or x0 + w > 1640: y0 = min(y0, 2255 - h)          # never let the cup (x >= 1640, y >= 2256) into George's frame
-    return (x0, max(0, y0), w, h)
-ref_T1 = __import__('cv2').imread(Y + '/ref_T1.png'); D_T1 = (T1[1] - 947) * 4 // 3
-_z = np.zeros((1080, 1920, 3), np.uint8); _P0 = YF.cable_patch_T1_at(_z, ref_T1, D_T1).astype(np.float32)
-_P1 = YF.cable_patch_T1_at(_z + 255, ref_T1, D_T1).astype(np.float32); PA = (_P1 - _P0) / 255.0; PB = _P0   # patch is linear: out = frame*PA + PB
-ys, xs = np.where(np.abs(PA - 1).max(2) + PB.max(2) > 1e-3); PY0, PY1, PX0, PX1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    dx, dy = _HOLD.get(round(t, 3), goff(t)); x0, y0, w, h = base
+    x0 = int(min(max(x0 + dx, 215 if single else 0), 2160 - w))      # single: never left of x 215 (bookshelf + outlet)
+    y0 = int(min(max(y0 + dy, 0), 3840 - h)); return (x0, y0, w, h)
+# TV-cable plate (approved v3, built on the T1 crop; it lives in source px, so it fits any 1:1 Tyre crop by offset)
+_PL = np.load(Y + '/cableC_P.npy'); _ML = np.load(Y + '/cableC_M.npy')
+def _plate_for(crop, W, H):
+    dx, dy = crop[0] - T1[0], crop[1] - T1[1]; ys0, xs0 = max(0, -dy), max(0, -dx); ye, xe = min(H, 1080 - dy), min(W, 1920 - dx)
+    m = _ML[ys0 + dy:ye + dy, xs0 + dx:xe + dx]; yy, xx = np.nonzero(m > 1e-3)
+    if not len(yy): return None
+    a, b, c, d = yy.min(), yy.max() + 1, xx.min(), xx.max() + 1
+    return (ys0 + a, ys0 + b, xs0 + c, xs0 + d, m[a:b, c:d][..., None], _PL[ys0 + dy + a:ys0 + dy + b, xs0 + dx + c:xs0 + dx + d])
+PLT = {'T1': _plate_for(T1, 1920, 1080), 'T2': _plate_for(T2, 960, 1080)}
+def cable(fr, k):
+    pl = PLT[k]
+    if pl is None: return fr
+    y0, y1, x0, x1, m, P = pl; fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - m) + P * m).astype(np.uint8); return fr
+# Starbucks text: template from one clean reference frame per cup position period, box from the cup's source position
+CUPREF = {('T', 0): 905.0, ('T', 1): 1400.0, ('G', 0): 300.0, ('G', 1): 700.0}
+_TPL = {}
+def cup_tracker(cam, t, crop, W, H):
+    pr = int(t >= (1330 if cam == 'T' else 447)); X, Y_, w, h = ytcup.cup_src(cam, t); x0, y0, cw, ch = crop; sc = W / cw
+    key = (cam, pr, round(sc, 4))
+    if key not in _TPL:   # reference region around the cup, same scale + grade as the piece
+        rx, ry = X - 40, Y_ - 40; rw, rh = min(w + 80, 2160 - rx), min(h + 80, 3840 - ry)
+        rw, rh = rw - rw % 2, rh - rh % 2; img = YF.grab(cam, CUPREF[(cam, pr)], (rx, ry, rw, rh), 2 * int(round(rw * sc / 2)), 2 * int(round(rh * sc / 2))); _TPL[key] = (img, rx, ry)   # even sizes for yuv420p
+    img, rx, ry = _TPL[key]
+    x, y = (X - x0) * sc, (Y_ - y0) * sc; bw, bh = w * sc, h * sc
+    bx0, by0, bx1, by1 = int(max(0, x)), int(max(0, y)), int(min(W, x + bw)), int(min(H, y + bh))
+    if bx1 - bx0 < 20 or by1 - by0 < 20: return None
+    ox, oy = int(round((x0 - rx) * sc)), int(round((y0 - ry) * sc)); tpl = img[by0 + oy:by1 + oy, bx0 + ox:bx1 + ox].copy()
+    if tpl.shape[0] != by1 - by0 or tpl.shape[1] != bx1 - bx0: return None
+    cw_, ch_ = bx1 - bx0, by1 - by0; b0, b1 = ytcup.BAND[cam]; L0, L1, R0, R1 = ytcup.SHAPE[cam]
+    band = ((y + b0 * bh - by0) / ch_, (y + b1 * bh - by0) / ch_)
+    shape = ((x + L0 * bw - bx0) / cw_, (x + L1 * bw - bx0) / cw_, 0.0 if x + bw > W else R0 * bw / cw_, 0.0 if x + bw > W else R1 * bw / cw_)
+    return CupBlur(tpl, (bx0, by0, cw_, ch_), band=band, shape=shape, sigma=5 * sc)
+CUPLOG = []
+def frames(src, ss, d, crop, W, H, nf, cam):
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{ss:.4f}', '-t', f'{d:.3f}', '-i', src, '-vf', f"fps=30,{vf(cam, crop, W, H)},format=bgr24",
+                            '-frames:v', str(nf), '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    for _ in range(nf):
+        b = dec.stdout.read(W * H * 3)
+        if len(b) < W * H * 3: break
+        yield np.frombuffer(b, np.uint8).reshape(H, W, 3).copy()
+    dec.stdout.close(); dec.wait()
+def blurred(gen, tr):
+    return tr.run(gen) if tr else gen
 def vf(cam, crop, W, H): x0, y0, w, h = crop; return f"crop={w}:{h}:{x0}:{y0},scale={W}:{H}:flags=lanczos,{TM},{GR[cam]}"
 def piece(name, st, en, lay):
     nf = round((en - st) * FPS); p = f"{R}/{name}.mp4"
     if os.path.exists(p) and nfr(p) == nf: return p, nf
     d = nf / FPS + 0.4
-    if lay == 'T':   # Tyre single: decode, add the static cable patch, encode
-        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{st:.4f}', '-t', f'{d:.3f}', '-i', TYR, '-vf', f"fps=30,{vf('T', T1, 1920, 1080)},format=bgr24",
-                                '-frames:v', str(nf), '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
-        enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '30', '-i', '-'] + ENC + [p], stdin=subprocess.PIPE)
-        for _ in range(nf):
-            b = dec.stdout.read(1920 * 1080 * 3)
-            if len(b) < 1920 * 1080 * 3: break
-            fr = np.frombuffer(b, np.uint8).reshape(1080, 1920, 3).copy(); reg = fr[PY0:PY1, PX0:PX1].astype(np.float32)
-            fr[PY0:PY1, PX0:PX1] = np.clip(reg * PA[PY0:PY1, PX0:PX1] + PB[PY0:PY1, PX0:PX1], 0, 255).astype(np.uint8)
-            enc.stdin.write(fr.tobytes())
-        enc.stdin.close(); enc.wait(); dec.wait()
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '30', '-i', '-'] + ENC + [p], stdin=subprocess.PIPE)
+    if lay == 'T':
+        tr = cup_tracker('T', st, T1, 1920, 1080)
+        out = blurred((cable(f, 'T1') for f in frames(TYR, st, d, T1, 1920, 1080, nf, 'T')), tr)
     elif lay == 'G':
-        run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{OG(st):.4f}', '-t', f'{d:.3f}', '-i', GEO, '-vf', f"fps=30,{vf('G', gcrop(G1, st, True), 1920, 1080)},format=yuv420p",
-             '-frames:v', str(nf), '-an'] + ENC + [p])
-    else:            # 'S' side-by-side two-shot, navy divider
-        run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{st:.4f}', '-t', f'{d:.3f}', '-i', TYR, '-ss', f'{OG(st):.4f}', '-t', f'{d:.3f}', '-i', GEO, '-filter_complex',
-             f"[0:v]fps=30,{vf('T', T2, 960, 1080)}[t];[1:v]fps=30,{vf('G', gcrop(G2, st, False), 960, 1080)}[g];[t][g]hstack,drawbox=x=957:y=0:w=6:h=1080:color=0x15273f:t=fill,format=yuv420p[v]",
-             '-map', '[v]', '-frames:v', str(nf), '-an'] + ENC + [p])
-    assert nfr(p) == nf, p
+        c = gcrop(G1, st, True); tr = cup_tracker('G', st, c, 1920, 1080)
+        out = blurred(frames(GEO, OG(st), d, c, 1920, 1080, nf, 'G'), tr)
+    else:
+        c = gcrop(G2, st, False); trT = cup_tracker('T', st, T2, 960, 1080); trG = cup_tracker('G', st, c, 960, 1080)
+        tg = blurred((cable(f, 'T2') for f in frames(TYR, st, d, T2, 960, 1080, nf, 'T')), trT)
+        gg = blurred(frames(GEO, OG(st), d, c, 960, 1080, nf, 'G'), trG)
+        def hs():
+            for a, b in zip(tg, gg):
+                fr = np.hstack([a, b]); fr[:, 957:963] = (63, 39, 21); yield fr     # navy divider 0x15273f (BGR)
+        out = hs(); tr = None
+    n = 0
+    for fr in out: enc.stdin.write(fr.tobytes()); n += 1
+    enc.stdin.close(); enc.wait()
+    assert nfr(p) == nf, (p, n, nf)
     return p, nf
 
 # ---------- 1) cold open: Joanne's 8 lines, whole (never trimmed to the beat) ----------
@@ -134,6 +179,13 @@ print('cold open pieces', len(COS), 'body pieces', len(BODY), 'layouts', dict(Co
 if STEP == 'plan':
     json.dump(BODY, open(R + '/body_plan.json', 'w')); sys.exit()
 
+if STEP == 'test':   # one piece per layout (cups + cable + framing check before the long render)
+    done = set()
+    for s_, e_, l_ in BODY:
+        if l_ in done or e_ - s_ < 3: continue
+        done.add(l_); print('test', l_, s_, e_, piece(f"test_{l_}_{s_:.2f}", s_, s_ + 3.0, l_), flush=True)
+    for k in [('T', 905), ('G', 700)]: pass
+    sys.exit()
 if STEP in ('all', 'video'):
     parts = []
     for nm, s, e, lay, _, _ in COS: parts.append(piece(nm, s, e, lay))
@@ -328,7 +380,7 @@ if STEP in ('all', 'audio'):
     run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/mix.wav', '-af', 'alimiter=limit=0.68:attack=1:release=60:level=false', '-c:a', 'pcm_s16le', R + '/mix_final.wav'])
     print('music: cold open from', round(tstart, 2), 'hit/title at', round(T0_TITLE / FPS, 2), 'last cold-open word ends', round((CO_F - HOLD_AFTER * FPS) / FPS, 2), flush=True)
 
-OUT = S + '/deliverables/SFDN_08_YouTube_FullEpisode_v1.mp4'
+OUT = S + '/deliverables/SFDN_08_YouTube_FullEpisode_v2.mp4'
 if STEP in ('all', 'mux'):
     run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/picture.mp4', '-i', R + '/mix_final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k',
          '-bsf:v', 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1', '-movflags', '+faststart', OUT])

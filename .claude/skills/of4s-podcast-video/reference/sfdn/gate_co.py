@@ -1,6 +1,6 @@
 import sys, subprocess, numpy as np
 from faster_whisper import WhisperModel
-S = sys.argv[1]; O = S + '/deliverables/SFDN_08_YouTube_FullEpisode_v1.mp4'
+S = sys.argv[1]; O = sys.argv[2] if len(sys.argv) > 2 else S + '/deliverables/SFDN_08_YouTube_FullEpisode_v1.mp4'
 d = [float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',S+'/yt/build/co%d.mp4'%i],capture_output=True,text=True).stdout) for i in range(8)]
 m = WhisperModel('large-v3', device='cpu', compute_type='int8'); t = 0
 for i, n in enumerate(d):

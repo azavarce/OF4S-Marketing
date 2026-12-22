@@ -24,6 +24,7 @@ TM = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:t=linear:npl=203,format=g
 # Tyree: light temporal denoise BEFORE the lift, softer shadow lift, no sharpening (Joanne: brightening showed noise; picked option F)
 GRADE = {'T': "hqdn3d=2:1.5:6:4.5,eq=brightness=0.02:contrast=1.05:saturation=1.04,curves=m='0/0 0.08/0.09 0.22/0.29 0.42/0.54 0.72/0.83 1/1',colorbalance=rm=0.03:bm=-0.02",
          'G': "eq=contrast=1.05:saturation=1.10:brightness=0.02,curves=m='0/0 0.2/0.23 0.5/0.56 0.8/0.84 1/1',colorbalance=rm=0.02:bm=-0.02"}   # Joanne picked option C (a bit lighter); no sharpening (matches Tyree)
+if CF.get('ytlook'): GRADE = {'T': 'unsharp=5:5:0.4:5:5:0', 'G': 'unsharp=5:5:0.4:5:5:0'}   # YouTube v2 look (Joanne Dec 18)
 # ---------- framing: ONE locked crop per camera for the whole reel ----------
 HP = 0.20                                                            # head top at 20% of the frame on both cameras
 # crop height per camera: Tyree 1400 (Joanne: 'too much table on the client's side'; 1700 showed ~20% table), George 1700
@@ -170,6 +171,19 @@ for cam in ('T', 'G'):
 CABLE = None
 _ft = next((s for s in segs if s['v']['cam'] == 'T'), None)
 if _ft: CABLE = CablePatch(ref_frame(_ft['v'], _ft['st'] + 0.2))   # static patch, built once per reel from Tyree's locked crop
+# 'ytlook' (Joanne Dec 18): YouTube v2 look on reels = original camera lighting + light sharpen, and the approved YouTube cable
+# plate (cableC v3, built 1:1 in the YouTube Tyre crop at source (121,953)) warped into this reel's crop instead of CablePatch.
+class CablePlate:
+    def __init__(self, v):
+        import cv2
+        P = np.load(S + '/yt/cableC_P.npy').astype(np.float32)[..., ::-1]; M = np.load(S + '/yt/cableC_M.npy').astype(np.float32)
+        x0, y0 = crop_xy(v); sc = 1080 / CWS['T']; A = np.float32([[sc, 0, (121 - x0) * sc], [0, sc, (953 - y0) * sc]])
+        Pw = cv2.warpAffine(P, A, (1080, 1920), flags=cv2.INTER_CUBIC); Mw = cv2.warpAffine(M, A, (1080, 1920), flags=cv2.INTER_LINEAR)
+        yy, xx = np.nonzero(Mw > 1e-3); self.b = (yy.min(), yy.max() + 1, xx.min(), xx.max() + 1)
+        a, b, c, d = self.b; self.M = np.clip(Mw[a:b, c:d], 0, 1)[..., None]; self.P = Pw[a:b, c:d]
+    def apply(self, fr):
+        a, b, c, d = self.b; fr[a:b, c:d] = np.clip(fr[a:b, c:d] * (1 - self.M) + self.P * self.M, 0, 255).astype(np.uint8); return fr
+if CF.get('ytlook') and _ft: CABLE = CablePlate(_ft['v'])
 
 if STEP == 'sheet':      # pre-render check: one graded + cup-blurred frame per shot (framing, lighting, blur)
     tiles = []
@@ -306,7 +320,7 @@ for k, s in enumerate(segs):
         if g in HLG:
             if wr: plain_run(wr, k, s); wr = []
             a, b, sm, big, sty = HLG[g]; wl = [WS[kk][ii] for kk, ii in ALLW[a:b]]; kb = ALLW[b - len(big.split())][0]
-            groups.append(dict(t0=wl[0][0], tbig=wl[-len(big.split())][0], t1=wl[-1][1], kind=sty if sm else 'big', small=sm, big=big, seg=kb, cam=segs[kb]['v']['cam'], endp=wl[-1][2][-1] in '.?!'))
+            groups.append(dict(t0=wl[0][0], tbig=wl[-len(big.split())][0], t1=wl[-1][1], kind=sty if sm else 'big', small=sm, big=big, seg=kb, cam=segs[kb]['v']['cam'], endp=wl[-1][2][-1] in '.?!', wt=[w[0] for w in wl[-len(big.split()):]]))
             # skip the highlight's words in this and the following segments
             for kk, ii in ALLW[a:b]: usedg[gidx[(kk, ii)]] = 'H'
             n += 1; continue
@@ -356,6 +370,81 @@ for k, s in enumerate(segs):           # nothing on the whip frames
             if g['t0'] < b0 < g['t1']: g['t1'] = b0
         groups = [g for g in groups if not (b0 <= g['t0'] < b1)]
 json.dump(groups, open(R + '/caps.json', 'w'), indent=0)
+# count-up timing (Joanne Dec 18): the roll lasts at most 60% of the highlight so the real figure ('110,000') holds on screen
+# number card (Joanne Dec 21, EPGD/Martinez-Cid card style = cards/r8time): paper card below the face, IN flip-up,
+# each number POPs on the exact word with a pop sound, OUT after the line. Captions pause while the card is up (skill section 7).
+NC = None
+if CF.get('numcard'):
+    _g = next(g for g in groups if g.get('big') == CF['numcard']['big'])
+    _nt = CF['numcard'].get('t') or _g['wt'][:len(CF['numcard']['nums'])]   # 't': word onsets measured on the finished reel (phrase fixes spread caption times evenly)
+    NC = dict(t_in=_nt[0] - 0.40, nt=_nt, t_out=CF['numcard'].get('t_out', _g['t1'] + 0.55), label=CF['numcard']['label'], nums=CF['numcard']['nums'])
+_ncf = {}
+def _ncfont(sz):
+    if sz not in _ncf: _ncf[sz] = ImageFont.truetype(S + '/fonts/schibsted-grotesk-latin-800-normal.woff', sz)
+    return _ncf[sz]
+def clockcard(t):
+    # Joanne Dec 21: 'draw a clock, not too literal': a 24-hour dial (24 soft ticks) whose gold arc fills to 12, 14, 15 of the
+    # day as he says each number; the number in the middle pops each time. Paper card, navy text, brand gold.
+    S2 = 2; W_ = H_ = 440; X0, Y0 = 320, 1000
+    card = Image.new('RGBA', (W_ * S2, H_ * S2), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, W_ * S2 - 1, H_ * S2 - 1), 28 * S2, fill=(250, 248, 244, 255))
+    cx, cy, R, wd = W_ * S2 / 2, (H_ / 2 + 6) * S2, 150 * S2, 22 * S2
+    import math
+    for k in range(24):
+        an = math.radians(-90 + k * 15); r0 = R + wd / 2 + 10 * S2; r1 = r0 + (14 if k % 6 == 0 else 7) * S2
+        d.line((cx + r0 * math.cos(an), cy + r0 * math.sin(an), cx + r1 * math.cos(an), cy + r1 * math.sin(an)), fill=(143, 169, 199), width=(4 if k % 6 == 0 else 2) * S2)
+    bb = (cx - R, cy - R, cx + R, cy + R); d.arc(bb, 0, 360, fill=(233, 228, 218), width=wd)
+    v = 0.0; cur = None; lastt = None
+    for num, tn in zip(NC['nums'], NC['nt']):
+        if t >= tn - 0.07:
+            prev = v; tgt = int(num) / 24; a_ = min(1, (t - (tn - 0.07)) / 0.40); v = prev + (tgt - prev) * (1 - (1 - a_) ** 3); cur = num; lastt = tn
+    if v > 0.002:
+        d.arc(bb, -90, -90 + 360 * v, fill=(246, 181, 96), width=wd)
+        for an in (math.radians(-90), math.radians(-90 + 360 * v)):   # round caps
+            ex, ey = cx + R * math.cos(an), cy + R * math.sin(an); d.ellipse((ex - wd / 2, ey - wd / 2, ex + wd / 2, ey + wd / 2), fill=(246, 181, 96))
+    lab = 'HOURS A DAY'; f = _ncfont(26 * S2); x = cx - (sum(d.textlength(c, font=f) for c in lab) + 3 * S2 * (len(lab) - 1)) / 2
+    for c in lab: d.text((x, cy + 52 * S2), c, font=f, fill=(70, 100, 137)); x += d.textlength(c, font=f) + 3 * S2
+    if cur:
+        a = min(1, (t - (lastt - 0.07)) / 0.28); e = 1 + 3.5 * (a - 1) ** 3 + 2.5 * (a - 1) ** 2; fs = max(8, int(118 * (0.6 + 0.4 * e))) * S2
+        f2 = _ncfont(fs); tw = d.textlength(cur, font=f2); d.text((cx - tw / 2, cy - 18 * S2 - fs * 0.62), cur, font=f2, fill=(21, 39, 63))
+    return card.resize((W_, H_), Image.LANCZOS), W_, H_, X0, Y0
+def numcard_frame(t):
+    if NC is None or not (NC['t_in'] <= t <= NC['t_out'] + 0.2): return None
+    if CF['numcard'].get('style') == 'clock': card, W_, H_, X0, Y0 = clockcard(t)
+    else:
+        W_, H_, X0, Y0 = 800, 300, 140, 1090
+        card = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+        d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 28, fill=(250, 248, 244, 255))
+        lab = NC['label']; f = _ncfont(30); x = (W_ - sum(d.textlength(c, font=f) + 3.6 for c in lab)) / 2
+        for c in lab: d.text((x, 34), c, font=f, fill=(70, 100, 137)); x += d.textlength(c, font=f) + 3.6
+        n = len(NC['nums'])
+        for i, (num, tn) in enumerate(zip(NC['nums'], NC['nt'])):
+            a = (t - (tn - 0.07)) / 0.28
+            if a <= 0: continue
+            a = min(1, a); c1, c3 = 2.5 + 1, 2.5; e = 1 + c1 * (a - 1) ** 3 + c3 * (a - 1) ** 2   # back.out(2.5)
+            sc = 0.5 + 0.5 * e; fs = max(8, int(120 * sc)); f2 = _ncfont(fs); tw = d.textlength(num, font=f2)
+            cx = W_ * (2 * i + 1) / (2 * n); col = (21, 39, 63)
+            lay = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); ImageDraw.Draw(lay).text((cx - tw / 2, 175 - fs * 0.62), num, font=f2, fill=col + (int(255 * min(1, a * 1.6)),))
+            card = Image.alpha_composite(card, lay)
+    # IN (0.45 s flip-up: rotationX 70 -> 0 shown as a vertical squash, y +220 -> 0, scale .85 -> 1) / OUT (0.2 s)
+    ti = min(1, max(0, (t - NC['t_in']) / 0.45)); ei = 1 - (1 - ti) ** 3
+    to = min(1, max(0, (t - NC['t_out']) / 0.2)); eo = to * to
+    sy = (0.35 + 0.65 * ei) * (1 - 0.08 * eo); sx = (0.85 + 0.15 * ei) * (1 - 0.08 * eo); dy = 220 * (1 - ei) + 30 * eo; al = ei * (1 - eo)
+    if al <= 0.01: return None
+    cw, ch = max(2, int(W_ * sx)), max(2, int(H_ * sy)); card = card.resize((cw, ch), Image.LANCZOS)
+    if al < 1: card.putalpha(card.getchannel('A').point(lambda v: int(v * al)))
+    sh = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); m = Image.new('L', (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw - 1, ch - 1), 28, fill=int(110 * al))
+    px, py = int(X0 + (W_ - cw) / 2), int(Y0 + H_ * 0.7 * (1 - sy) + dy)
+    sh.paste((15, 29, 51, 255), (px, py + 40), m); sh = sh.filter(ImageFilter.GaussianBlur(40))
+    out = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); out = Image.alpha_composite(out, sh); out.alpha_composite(card, (px, py)); return out
+def cu_dur(g):
+    cu = CF.get('countup', {}).get(g.get('big', '').split()[0]) if g['kind'] != 'plain' else None
+    return min(cu, 0.6 * (g['t1'] - g['tbig'])) if cu else None
+# 'jump' transitions (Joanne Dec 18): where the next piece comes from another moment of the talk (source jump > 2 s), the picture
+# settles in from a 4.5% punch-in with a faint lift over 0.35 s. Picture only: the audio cut and the captions are untouched.
+JUMPS = [off[k] / FPS for k in range(1, len(segs)) if CF.get('jumpfx') and 'K' not in (segs[k]['v']['cam'], segs[k - 1]['v']['cam'])
+         and abs(segs[k]['st'] - segs[k - 1]['en']) > 2.0]
+print('jump cuts', [round(x, 2) for x in JUMPS], flush=True)
 
 # ---------- photo cards (Joanne, Dec 2): real OF4S install photos of the client's office, from the OF4S project blog post ----------
 # CF['photos'] = [{'at': 'words he says', 'paths': [...], 'each': 1.4, 'dt': 0.0}]: the first photo lands on the first word of 'at',
@@ -394,6 +483,11 @@ for br in CF.get('broll', []):
             run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-t', str(du), '-i', pth, '-an', '-vf',
                  'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,'
                  'scale=1080:1920:flags=lanczos,fps=30,eq=saturation=1.04', '-frames:v', str(int(round(du * FPS))), '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', out])
+            if CF.get('stab'):   # Joanne Dec 21: stabilize the hand-held clips (vidstab 2-pass at output size, auto zoom hides the borders)
+                trf = out + '.trf'; tmp = out + '.tmp.mp4'
+                run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', f'vidstabdetect=shakiness=6:accuracy=15:result={trf}', '-f', 'null', '-'])
+                run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', f'vidstabtransform=input={trf}:smoothing=30:optzoom=1:interpol=bicubic,unsharp=5:5:0.25',
+                     '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', tmp]); os.replace(tmp, out)
             open(out + '.ok', 'w').close()
         BROLL.append(dict(t0=t, t1=t + du, path=out)); t += du
 print('broll', [(round(x['t0'], 2), round(x['t1'], 2)) for x in BROLL], flush=True)
@@ -468,16 +562,54 @@ def cap_img(g, sc, show_big, above=None):
     for x, yy, t, f, c in items: d.text((x, yy), t, font=f, fill=c + (255,))
     im = Image.alpha_composite(sh, lay); _c[key] = im; return im
 
+# smooth slide (Joanne Dec 18): at the start of the pieces named in CF['slides'] (lines from another part of the talk) the new
+# shot pushes the last frame of the old one out to the left over 9 frames (ease-in-out + motion blur). Picture only: the audio
+# cut, the words and the captions are untouched.
+_TX = lambda key: [off[k] for k, sg in enumerate(segs) if sg['name'].split('_')[0] in CF.get(key, []) and k > 0 and segs[k - 1]['name'].split('_')[0] != sg['name'].split('_')[0]]
+SLIDES = _TX('slides')
+DISS = _TX('dissolves')   # soft dissolve (Joanne Dec 18): the old shot's last frame melts into the new one over 8 frames, no motion
+def slide_body():
+    import cv2
+    L = 9; W_, H_ = 1080, 1920; out = R + '/body_tx.mp4'
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', R + '/body.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-'] + ENC + [out], stdin=subprocess.PIPE)
+    prev = None; held = None; hk = None; i = 0
+    while True:
+        b = dec.stdout.read(W_ * H_ * 3)
+        if len(b) < W_ * H_ * 3: break
+        fr = np.frombuffer(b, np.uint8).reshape(H_, W_, 3)
+        if i in SLIDES: held, hk = prev, i
+        if i in DISS: dh, dk = prev, i
+        if i in DISS or ('dk' in dir() and dh is not None and dk <= i < dk + 8):
+            a_ = (i - dk + 1) / 9; a_ = a_ * a_ * (3 - 2 * a_); fr = (dh.astype(np.float32) * (1 - a_) + fr.astype(np.float32) * a_).astype(np.uint8)
+        if held is not None and hk <= i < hk + L:
+            j = i - hk + 1; e = 0.5 - 0.5 * np.cos(np.pi * j / L); de = (0.5 - 0.5 * np.cos(np.pi * j / L)) - (0.5 - 0.5 * np.cos(np.pi * (j - 1) / L))
+            sx = int(round(e * W_)); o = np.empty_like(fr)
+            o[:, :W_ - sx] = held[:, sx:]; o[:, W_ - sx:] = fr[:, :sx] if sx else o[:, W_:]
+            if j < L:
+                o[:, W_ - sx:] = fr[:, :sx]; o[:, :W_ - sx] = held[:, sx:]
+                k_ = max(1, int(de * W_ * 0.6)); o = cv2.blur(o, (k_, 1)) if k_ > 2 else o
+            else: o = fr
+            fr = o
+        enc.stdin.write(np.ascontiguousarray(fr).tobytes()); prev = np.frombuffer(b, np.uint8).reshape(H_, W_, 3).copy(); i += 1
+    enc.stdin.close(); enc.wait(); dec.wait(); assert nfr(out) == TOTALF; return out
 if STEP in ('all', 'compose'):
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-i', R + '/body.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', '30', '-i', '-',
-        '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto[v]', '-map', '[v]', '-frames:v', str(TOTALF), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30', R + '/picture.mp4'], stdin=subprocess.PIPE)
+    BODY = slide_body() if (SLIDES or DISS) else R + '/body.mp4'
+    _z = '+'.join(f"0.045*pow(max(0,1-(t-{c:.4f})/0.35),2)*gte(t,{c:.4f})" for c in JUMPS) or '0'
+    _b = '+'.join(f"0.035*max(0,1-(t-{c:.4f})/0.12)*gte(t,{c:.4f})" for c in JUMPS) or '0'
+    JFX = (f"[0:v]scale=w='trunc(1080*(1+{_z})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920,eq=brightness='{_b}':eval=frame[b0];[b0]" if JUMPS else '[0:v]')
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-i', BODY, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', '30', '-i', '-',
+        '-filter_complex', JFX + '[1:v]overlay=0:0:format=auto[v]', '-map', '[v]', '-frames:v', str(TOTALF), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30', R + '/picture.mp4'], stdin=subprocess.PIPE)
     blank = bytes(1080 * 1920 * 4)
     _brr = _BR()
+    _CU = {}
     for fi in range(TOTALF):
         t = fi / FPS; g = next((g for g in groups if g['t0'] <= t < g['t1']), None)
+        ncf = numcard_frame(t)
+        if ncf is not None: g = None   # captions pause while the card is up
         up = [c for c in CARDS if c['t'] - 0.05 <= t <= c['t'] + c['dur']]
         bf = _brr.frame(t)
-        if g is None and not up and bf is None: p.stdin.write(blank); continue
+        if g is None and not up and bf is None and ncf is None: p.stdin.write(blank); continue
         im = bf.copy() if bf is not None else Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
         for c in up:
             cf = card_frame(c, t - c['t'])
@@ -485,7 +617,18 @@ if STEP in ('all', 'compose'):
         if g is not None:
             tb = g.get('tbig', g['t0']); sb = t >= tb; age = t - tb
             sc = 1.0 + 0.12 * max(0, 1 - age / 0.10) if g['kind'] != 'plain' and sb else 1.0
-            im = Image.alpha_composite(im, cap_img(g, sc, sb, (card_geom(up[0])[2] - 14) if up else None))
+            gg = g
+            # count-up (Joanne Dec 18): a gold number rolls up from 0 while he says it and lands on the real figure as he finishes
+            cu = cu_dur(g)
+            # word-by-word reveal (Joanne Dec 21: '12, 14, 15 hours'): each number pops in gold as he says it
+            if g.get('big') in CF.get('reveal', []) and sb:
+                nw = max(1, sum(t >= x for x in g['wt'])); lw = max([x for x in g['wt'] if t >= x], default=tb); sc = 1.0 + 0.12 * max(0, 1 - (t - lw) / 0.10)
+                key_ = (id(g), 'rv', nw); gg = _CU.get(key_) or _CU.setdefault(key_, dict(g, big=' '.join(g['big'].split()[:nw])))
+            elif cu and sb and age < cu:
+                tgt = int(g['big'].split()[0].replace(',', '')); e = 1 - (1 - age / cu) ** 3; n_ = int(round(tgt * e / (10 if tgt >= 1000 else 1))) * (10 if tgt >= 1000 else 1)
+                key_ = (id(g), n_); gg = _CU.get(key_) or _CU.setdefault(key_, dict(g, big=' '.join([f"{n_:,}"] + g['big'].split()[1:])))
+            im = Image.alpha_composite(im, cap_img(gg, sc, sb, (card_geom(up[0])[2] - 14) if up else None))
+        if ncf is not None: im = Image.alpha_composite(im, ncf)
         p.stdin.write(im.tobytes())
     p.stdin.close(); p.wait(); assert p.returncode == 0
     assert nfr(R + '/picture.mp4') == TOTALF; print('picture ok', flush=True)
@@ -528,8 +671,22 @@ if STEP in ('all', 'audio'):
     vpk = np.percentile(np.abs(voice[:END0 * SPF]), 99.9); G = lambda x, r: 20 * np.log10(r * vpk / (np.abs(x).max() + 1e-9))
     ck = load(S + '/sfx/click.mp3')
     for g in groups:
-        if g['kind'] != 'plain': put(ck, g['tbig'] - 0.10, G(ck, 0.30))
+        if g['kind'] != 'plain' and g['big'] not in CF.get('noclick', []) and not (NC and g['big'] == CF['numcard']['big']): put(ck, g['tbig'] - 0.10, G(ck, 0.30))   # noclick (Joanne Dec 21: pods: click on each picture only)
     for c in CARDS: put(ck, c['t'] + 0.02, G(ck, 0.30))   # click on each photo card (Joanne)
+    if NC:   # number card: soft swoosh in + a pop on each number (assets/README: pop 0.24 x voice peak, 0.07 s before each pop)
+        pp = load(S + '/sfx/pop.mp3'); swc = load(S + '/sfx/swoosh05.mp3')
+        put(fade(swc[:int(0.45 * SR)], 0.01, 0.12), NC['t_in'] - 0.05, G(swc, 0.10))
+        for tn in NC['nt']: put(pp, tn - 0.07, G(pp, 0.24))
+    # count-up ticks (Joanne Dec 18): very fast, soft clicks that slow down with the number and stop as it lands
+    rng = np.random.default_rng(7); nt = int(0.004 * SR)
+    for g in groups:
+        cu = cu_dur(g)
+        if not cu: continue
+        NT = 18
+        for j in range(1, NT + 1):
+            tt = g['tbig'] + cu * (1 - (1 - j / NT) ** (1 / 3))   # same ease-out as the digits: tick j when the roll passes j/NT
+            tk = rng.standard_normal(nt).astype(np.float32) * np.exp(-np.arange(nt) / (0.0007 * SR)); tk = np.diff(tk, prepend=0)   # bright, tiny tick
+            put(np.stack([tk, tk], 1), tt, G(tk, 0.07 if j < NT else 0.10))
     wh = load(S + '/sfx/whoosh_ds.mp3'); sw = load(S + '/sfx/swoosh05.mp3')
     put(wh, END0 / FPS - 0.9, G(wh, 0.22))
     if CF.get('music'):   # music: null -> no bed at all (Joanne, reel 5: 'do it without music for now')
