@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>In the Chair podcast page</title>
-<meta name="claude:search" content="Website page for the In the Chair podcast by OfficeFurniture4Sale. A navy banner with the host, then one card per client: the full episode with its summary and links, beside a vertical video on why they chose the company and a short quote. A blank episode block sits in the code comments.">
+<meta name="claude:search" content="Website page for the In the Chair podcast by OfficeFurniture4Sale. Dark navy page: a banner with the host, then one card per client: the full episode with its summary and links, with a vertical video on why they chose the company and a short quote. A blank episode block sits in the code comments.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400&family=Schibsted+Grotesk:wght@400;500;700&family=Geist:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--navy9:#0f1d33;--navy8:#15273f;--navy6:#2d4a6e;--navy3:#8fa9c7;--navy1:#dde5ee;--paper:#faf8f4;--paper1:#f3efe7;--ink:#1a1814;--soft:#555047;--line:rgba(15,29,51,.14);--show:#f6b560;--disp:'Schibsted Grotesk',sans-serif}
@@ -46,41 +46,48 @@ h1 span{display:block;font:400 clamp(21px,2.55vw,34px)/1.3 Oswald,sans-serif;col
 .pic img{position:absolute;right:calc((min(1240px,100vw - 40px) - 100vw)/2);bottom:-90px;width:490px;max-width:none;height:auto;--x:linear-gradient(90deg,transparent,#000 22%);--y:linear-gradient(transparent,#000 9%);-webkit-mask:var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--x),var(--y);mask-composite:intersect}
 
 /* episodes */
-.eps{padding:76px 0 84px;background:var(--paper1)}
-.ep{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:32px;padding:32px;background:#fff;border-radius:14px;overflow:hidden;margin-top:44px;box-shadow:0 1px 2px rgba(13,27,49,.06),0 14px 36px rgba(13,27,49,.07)}
-.tall,.vid{position:relative;display:block;overflow:hidden;background:var(--navy8)}
-.vid{aspect-ratio:16/9;border-radius:8px}.tall{aspect-ratio:9/16;border-radius:8px}
-.tall img,.tall iframe,.tall video,.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.eps{padding:68px 0 88px;background:var(--navy9);color:#fff}
+.eps .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.eps h2{grid-column:1/-1}.eps h2 em{color:var(--navy3)}
+.ep{display:flex;flex-direction:column}.full,.txt2{flex:1;display:flex;flex-direction:column}
+.tall,.vid{position:relative;display:block;overflow:hidden;background:#000}
+.vid{aspect-ratio:16/9;border-radius:8px}.tall{aspect-ratio:9/16;border-radius:6px}
+.tall img,.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .tall img,.vid img{transition:transform .4s}.tall:hover img,.vid:hover img{transform:scale(1.02)}
-.play{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy9);border-radius:4px;padding:13px 20px;font-weight:600}
+.play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy9);border-radius:4px;padding:10px 16px;font-size:15px;font-weight:600}
 .play svg{width:16px;height:16px;fill:currentColor}
-.tall .play{left:14px;bottom:14px;padding:9px 14px;font-size:15px}
+.tall .play{left:8px;bottom:8px;padding:7px;font-size:0;gap:0}
 .txt2{padding-top:24px}
-.meta{color:var(--soft);font-size:15px;margin-bottom:6px}.ep h3{font-size:clamp(25px,2.5vw,34px);text-wrap:balance}
-.who{margin-top:10px}.who b{font-weight:600}.who b::after{content:", "}.who span{color:var(--soft)}
-.sum{margin-top:14px;max-width:38em;color:var(--soft)}
-.lns{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}
-.ln{display:inline-flex;align-items:center;gap:8px;padding:8px 0;color:var(--navy6);font-weight:600;text-underline-offset:4px}.ln svg{width:21px;height:21px;fill:#1ed760;flex:none}.ln.sp{text-decoration:none}.ln.sp:hover{text-decoration:underline}
-.why{background:#e9eef5;border-radius:10px;padding:20px 20px 22px}
-.say{padding-top:16px}.why h4{margin:0 0 6px;font:400 15px/1.6 var(--body,inherit);font-family:inherit;color:var(--navy6)}
-.why blockquote{margin:0}.proj{margin-top:10px;font-size:15px;line-height:1.35}.big{font:400 clamp(20px,1.8vw,24px)/1.3 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.meta{color:var(--show);font-size:15px;font-weight:500;margin-bottom:6px}.ep h3{font-size:clamp(24px,2.2vw,29px);line-height:1.18}
+.who{margin-top:10px}.who b{font-weight:600}.who b::after{content:", "}.who span,.sum{color:#bcc7d4}
+.sum{margin-top:12px;max-width:36em}
+.lns{margin-top:auto;padding-top:14px}
+.ln{display:inline-flex;align-items:center;gap:8px;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:4px}.ln svg{width:21px;height:21px;fill:#1ed760;flex:none}.ln.sp{text-decoration:none}.ln.sp:hover{text-decoration:underline}
+.why{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:center;margin-top:18px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.why h4{margin:0 0 6px;font:inherit;font-size:15px;color:#bcc7d4}
+.why blockquote{margin:0}.big{font:400 clamp(20px,1.9vw,25px)/1.3 var(--disp);letter-spacing:-.01em;text-wrap:balance}.proj{margin-top:8px;font-size:15px;line-height:1.35}
+.eps a:focus-visible,.pop button:focus-visible{outline:3px solid var(--show);outline-offset:3px}
+.pop{padding:0;border:0;background:none;overflow:visible;margin:auto}.pop::backdrop{background:rgba(6,12,22,.88)}
+.pop .fr{aspect-ratio:9/16;height:min(86dvh,calc((100vw - 40px)*16/9));background:#000;border-radius:10px;overflow:hidden}
+.pop video,.pop iframe{display:block;width:100%;height:100%;border:0}
+.pop button{position:absolute;right:0;top:-46px;min-height:40px;padding:6px 0 6px 12px;background:none;border:0;color:#fff;font:600 16px/1 inherit;font-family:inherit;cursor:pointer}
 
-.cta{background:var(--navy8);color:#fff;padding:72px 0}
+.cta{background:var(--paper);color:var(--navy8);padding:72px 0;border-bottom:1px solid var(--line)}
 .cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
-.cta h2 em{color:var(--navy3)}.cta p{margin-top:12px;color:var(--navy1);max-width:36em}
+.cta p{margin-top:12px;color:var(--soft);max-width:36em}
+.cta .pale{background:var(--navy8);color:#fff}.cta .line{border-color:var(--navy8);color:var(--navy8)}
 footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
+@media(min-width:821px) and (max-width:1140px){.hero p{max-width:27em;font-size:17px}}
 @media(max-width:1080px){.top nav a:not([aria-current]):not(.keep){display:none}}
-@media(max-width:1080px){.ep{grid-template-columns:minmax(0,1fr) 262px;gap:24px;padding:24px}.why{padding:16px}.why h4{font-size:14px}}
 @media(max-width:820px){
  .hero .wrap{grid-template-columns:1fr;min-height:0}.hero .txt{padding:40px 0 0;order:0}.pic{height:360px}
  .pic img{width:330px;top:-14px;bottom:auto;right:-20px}
  h1{font-size:24vw}h1 span{font-size:6.1vw}.hero p{font-size:18px}
- .eps{padding-top:56px}.ep{grid-template-columns:minmax(0,1fr);margin-top:28px;padding:16px;gap:20px}.txt2{padding-top:18px}.vid .play{left:12px;bottom:12px;padding:10px 15px;font-size:15px}
- .why{display:grid;grid-template-columns:minmax(0,min(48%,260px)) minmax(0,1fr);gap:0 18px;align-items:center;padding:14px}.say{padding:0}.tall .play{left:8px;bottom:8px;padding:5px 11px;font-size:13px;gap:7px}
+ .eps{padding:52px 0 64px}.eps .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.ep+.ep{margin-top:28px}.txt2{padding-top:18px}.why{grid-template-columns:118px minmax(0,1fr);gap:18px}
  .top nav{display:none}.cta{padding:56px 0}
 }
-@media(max-width:520px){.why .tall .play{font-size:0;gap:0;padding:6px;left:6px;bottom:6px}.why{grid-template-columns:42% minmax(0,1fr);gap:0 14px}.why h4{font-size:14px}.vid .play{padding:7px 12px;font-size:14px}.pair{width:100%;gap:8px}.pair .btn{flex:1 1 auto;padding:12px 8px;gap:6px;font-size:14px}.pair .btn svg{width:20px;height:20px}}
+@media(max-width:520px){.pair{width:100%;gap:8px}.pair .btn{flex:1 1 auto;padding:12px 8px;gap:6px;font-size:14px}.pair .btn svg{width:20px;height:20px}}
 @media(max-width:380px){.pair .btn{font-size:13px;padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -121,7 +128,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
 
   <!-- ===== EPISODE BLOCK: newest goes first =====
        .vid is the full episode on YouTube. .tall is the client's vertical testimonial: an .mp4 file
-       or a https://www.youtube.com/shorts/VIDEO_ID link; either one plays inside the tall frame. -->
+       or a https://www.youtube.com/shorts/VIDEO_ID link; either one opens large when clicked. -->
   <article class="ep" id="martinez-cid">
     <div class="full">
       <a class="vid" href="https://www.youtube.com/watch?v=fYlYy-_qB2w">
@@ -204,36 +211,42 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
 </main>
 <footer><div class="wrap"><span>OfficeFurniture4Sale</span><span>1790 W 8th Ave, Hialeah, FL 33010</span><span>(305) 889-3364</span></div></footer>
 <script>
-// Plays videos on the page. Vertical clips are .mp4 files or YouTube Shorts links. Hosts that block YouTube's player (such as the preview) keep the normal YouTube link.
+// Full episodes play in place. Vertical clips (.mp4 files or YouTube Shorts links) open large over the page.
+// Hosts that block YouTube's player (such as the preview) keep the normal YouTube link.
 {
   const ok = /(^|\.)officefurniture4sale\.com$|(^|\.)odoo\.com$|^localhost$/.test(location.hostname);
+  const yt = (id, t) => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&start=' + (parseInt(t) || 0);
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    return f;
+  };
+  const stop = () => document.querySelectorAll('.vid iframe').forEach(x => x.parentNode.replaceWith(x.parentNode.poster));
+  const pop = document.createElement('dialog');
+  pop.className = 'pop';
+  pop.innerHTML = '<button type="button">Close</button><div class="fr"></div>';
+  document.body.append(pop);
+  pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('button')) pop.close(); });
+  pop.addEventListener('close', () => pop.lastChild.replaceChildren());
   document.addEventListener('click', e => {
     const a = e.target.closest('.ep a[href*="youtube.com/"], .ep a[href$=".mp4"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const file = a.pathname.endsWith('.mp4');
     if (!file && !ok) return;
     e.preventDefault();
+    stop(); // one video at a time
     const u = new URL(a.href), clip = file || u.pathname.startsWith('/shorts/');
-    const id = clip ? u.pathname.split('/')[2] : u.searchParams.get('v');
-    // a vertical clip plays in its own tall frame; anything else plays in the wide one
-    const ep = a.closest('.ep'), old = clip ? a : ep.querySelector('.vid');
-    const box = document.createElement('div'), f = document.createElement(file ? 'video' : 'iframe');
-    box.className = clip ? 'tall' : 'vid';
-    if (file) { f.src = a.href; f.controls = f.autoplay = f.playsInline = true; f.poster = a.querySelector('img').src; }
-    else {
-      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&start=' + (parseInt(u.searchParams.get('t')) || 0);
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-    }
-    f.title = ep.querySelector('h3').textContent;
-    // one video at a time
-    document.querySelectorAll('.vid iframe, .tall iframe, .tall video').forEach(x => { if (x.parentNode !== old) x.parentNode.replaceWith(x.parentNode.poster); });
-    box.poster = old.poster || old;
-    box.append(f); old.replaceWith(box);
-    f.focus({preventScroll: true});
-    const r = box.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({block: 'center'});
+    let v;
+    if (file) { v = document.createElement('video'); v.src = a.href; v.controls = v.autoplay = v.playsInline = true; v.poster = a.querySelector('img').src; }
+    else v = yt(clip ? u.pathname.split('/')[2] : u.searchParams.get('v'), u.searchParams.get('t'));
+    v.title = clip ? a.getAttribute('aria-label') : a.closest('.ep').querySelector('h3').textContent;
+    if (clip) { pop.setAttribute('aria-label', v.title); pop.lastChild.replaceChildren(v); pop.showModal(); return; }
+    const box = document.createElement('div');
+    box.className = 'vid'; box.poster = a;
+    box.append(v); a.replaceWith(box);
+    v.focus({preventScroll: true});
   });
 }
 </script>
