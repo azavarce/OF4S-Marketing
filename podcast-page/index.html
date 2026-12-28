@@ -51,6 +51,7 @@ h1 span{display:block;font:400 clamp(21px,2.55vw,34px)/1.3 Oswald,sans-serif;col
 .eps h2 em{color:var(--navy3)}
 /* 3.16 to 1 makes the 16:9 episode and the 9:16 clip the same height */
 .ep{display:grid;grid-template-columns:minmax(0,3.1605fr) minmax(0,1fr);gap:28px;margin-top:40px}
+.co{grid-column:1/-1;margin:0 0 -8px;font:400 clamp(22px,2.1vw,28px)/1.2 var(--disp);letter-spacing:-.02em}
 .ep+.ep{margin-top:64px;padding-top:64px;border-top:1px solid rgba(255,255,255,.16)}
 .tall,.vid{position:relative;display:block;overflow:hidden;background:#000}
 .vid{aspect-ratio:16/9;border-radius:8px}.tall{aspect-ratio:9/16;border-radius:8px}
@@ -133,6 +134,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
        .vid is the full episode on YouTube. .tall is the client's vertical testimonial: an .mp4 file
        or a https://www.youtube.com/shorts/VIDEO_ID link; either one opens large when clicked. -->
   <article class="ep" id="sfdn">
+    <p class="co">South Florida Donor Network</p>
     <div class="full">
       <a class="vid" href="https://www.youtube.com/watch?v=B0LiGQ6QGxs">
         <img src="img/ep-sfdn.jpg" alt="Tyre Gray and George Dargham">
@@ -140,7 +142,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
       <div class="txt2">
         <p class="meta">Episode 3</p>
         <h3>How organ donation really works</h3>
-        <p class="who"><b>Tyre Gray</b><span>Chief Administrative and Legal Officer, South Florida Donor Network</span></p>
+        <p class="who"><b>Tyre Gray</b><span>Chief Administrative and Legal Officer</span></p>
         <p class="sum">Tyre tells George about his own kidney transplant, what it means to be an organ donor, and starting a new donor network in South Florida.</p>
         <!-- Not on Spotify yet. When it is, add: <p class="lns"><a class="ln sp" href="https://open.spotify.com/episode/[EPISODE-ID]"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a></p> -->
       </div>
@@ -157,6 +159,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
   </article>
 
   <article class="ep" id="martinez-cid">
+    <p class="co">Martínez-Cid Law</p>
     <div class="full">
       <a class="vid" href="https://www.youtube.com/watch?v=fYlYy-_qB2w">
         <img src="img/ep-martinez-cid.jpg" alt="Jordi Martínez-Cid and George Dargham">
@@ -164,7 +167,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
       <div class="txt2">
         <p class="meta">Episode 2</p>
         <h3>Why talent comes before growth</h3>
-        <p class="who"><b>Jordi Martínez-Cid</b><span>Managing Partner, Martínez-Cid Law</span></p>
+        <p class="who"><b>Jordi Martínez-Cid</b><span>Managing Partner</span></p>
         <p class="sum">Jordi and George talk about why he started his own firm, why he puts talent before clients, and how AI is changing the courts.</p>
         <p class="lns"><a class="ln sp" href="https://open.spotify.com/episode/30axU5704OkONLzcoNyaAZ"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a></p>
       </div>
@@ -182,6 +185,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
   <!-- ===== END EPISODE BLOCK ===== -->
 
   <article class="ep" id="epgd">
+    <p class="co">EPGD Business Law</p>
     <div class="full">
       <a class="vid" href="https://www.youtube.com/watch?v=_ASg32ZN5gM">
         <img src="img/ep-epgd.jpg" alt="George Dargham and Eric Gros-Dubois">
@@ -189,7 +193,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
       <div class="txt2">
         <p class="meta">Episode 1</p>
         <h3>The costly mistake too many business owners make</h3>
-        <p class="who"><b>Eric Gros-Dubois</b><span>Founding Partner, EPGD Business Law</span></p>
+        <p class="who"><b>Eric Gros-Dubois</b><span>Founding Partner</span></p>
         <p class="sum">Eric and George talk about the legal mistakes he sees business owners make every day, how he built his firm, and whether AI will replace lawyers.</p>
         <p class="lns"><a class="ln sp" href="https://open.spotify.com/episode/3zIhFnNn8JCPK3gNaGJms7"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a></p>
       </div>
@@ -206,6 +210,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
 
   <!-- ===== BLANK EPISODE BLOCK (hidden from visitors). Copy it above the newest episode and fill every [BRACKET].
   <article class="ep" id="[guest-name]">
+    <p class="co">[Company]</p>
     <div class="full">
       <a class="vid" href="https://www.youtube.com/watch?v=[VIDEO-ID]">
         <img src="[THUMBNAIL 1280x720]" alt="[Guest] and George Dargham">
@@ -213,7 +218,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
       <div class="txt2">
         <p class="meta">Episode [N]</p>
         <h3>[Episode title]</h3>
-        <p class="who"><b>[Guest name]</b><span>[Title, company]</span></p>
+        <p class="who"><b>[Guest name]</b><span>[Title]</span></p>
         <p class="sum">[One sentence: what they talk about]</p>
         <p class="lns"><a class="ln sp" href="https://open.spotify.com/episode/[EPISODE-ID]"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a></p>
       </div>
