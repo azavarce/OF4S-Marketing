@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In the Chair podcast page</title>
+<meta name="claude:search" content="Website page for the In the Chair podcast by OfficeFurniture4Sale. Dark navy page: a banner with the host, then one card per client: the full episode with its summary and links, with a vertical video on why they chose the company and a short quote. A blank episode block sits in the code comments.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400&family=Schibsted+Grotesk:wght@400;500;700&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--navy95:#0a1628;--navy9:#0f1d33;--navy8:#15273f;--navy6:#2d4a6e;--navy3:#8fa9c7;--navy1:#dde5ee;--paper:#faf8f4;--paper1:#f3efe7;--ink:#1a1814;--soft:#555047;--line:rgba(15,29,51,.14);--show:#f6b560;--disp:'Schibsted Grotesk',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--navy6);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,48px)} h2 em{font-style:normal;color:var(--navy6)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:4px;font-weight:500;text-decoration:none;border:1px solid transparent;transition:background .15s}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn .logo-yt{width:26px;height:26px}.btn .logo-sp{width:23px;height:23px;fill:#1ed760}
+.dark{background:var(--navy8);color:var(--paper)}.dark:hover{background:var(--navy6)}
+.listen{border-color:#a8a094;color:var(--navy8);background:#fff;margin-top:22px}.listen:hover{background:var(--paper1)}
+.pale{background:var(--navy3);color:var(--navy9)}.pale:hover{background:var(--navy1)}
+.line{border-color:rgba(255,255,255,.4);color:#fff}.line:hover{background:rgba(255,255,255,.1)}
+
+/* site header, shown for context */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:72px}
+.logo{font:700 24px/1 var(--disp);letter-spacing:-.03em;color:var(--navy8);text-decoration:none;margin-right:auto}.logo i{font-style:normal;color:#466489}
+.top nav{display:flex;gap:20px;font-size:14px}.top nav a{text-decoration:none;padding:12px 0}.top nav a[aria-current]{font-weight:600;box-shadow:inset 0 -2px var(--navy8)}
+.top .btn{min-height:44px;padding:8px 16px;font-size:14px}
+
+/* banner */
+.hero{background:radial-gradient(circle at 74% 40%,#1b3353,#182d4a 45%,#15273f);color:#fff;overflow:hidden}
+.hero{position:relative}.hero .txt{position:relative;z-index:2}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,32.3%,400px);min-height:clamp(430px,40vw,520px)}
+.hero .txt{align-self:center;padding:48px 0}
+/* Anton, only the letters of the show title, built in so the title never falls back to a wider font */
+@font-face{font-family:ShowTitle;src:url(data:font/woff2;base64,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) format('woff2')}
+h1{margin:0;font:400 clamp(100px,14.2vw,184px)/1 ShowTitle,Anton,Impact,sans-serif;color:var(--show);text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap}h1 br{display:none}
+h1 span{display:block;font:400 clamp(21px,2.55vw,34px)/1.3 Oswald,sans-serif;color:#fff;letter-spacing:.015em;margin-top:12px}
+.hero p{text-wrap:pretty;font-size:20px;line-height:1.45;margin:20px 0 28px;max-width:36em;color:var(--navy1)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.pair{display:flex;gap:12px}.pair .btn{white-space:nowrap}
+.pic{position:relative}
+.pic img{position:absolute;right:0;bottom:-40px;width:100%;opacity:.86;filter:saturate(.84) brightness(1);max-width:none;height:auto;--x:linear-gradient(90deg,transparent,#000 22%,#000 88%,transparent);--y:linear-gradient(transparent,#000 9%);-webkit-mask:var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--x),var(--y);mask-composite:intersect}
+
+/* episodes */
+.eps{padding:68px 0 88px;background:var(--navy95);color:#fff}
+.eps h2 em{color:var(--navy3)}
+/* 3.16 to 1 makes the 16:9 episode and the 9:16 clip the same height */
+.ep{display:grid;grid-template-columns:minmax(0,3.1605fr) minmax(0,1fr);gap:28px;margin-top:40px}
+.co{grid-column:1/-1;margin:0 0 -8px;font:400 clamp(22px,2.1vw,28px)/1.2 var(--disp);letter-spacing:-.02em}
+.ep+.ep{margin-top:64px;padding-top:64px;border-top:1px solid rgba(255,255,255,.16)}
+.tall,.vid{position:relative;display:block;overflow:hidden;background:#000}
+.vid{aspect-ratio:16/9;border-radius:8px}.tall{aspect-ratio:9/16;border-radius:8px}
+.tall img,.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.tall img,.vid img{transition:transform .4s}.tall:hover img,.vid:hover img{transform:scale(1.02)}
+.play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy9);border-radius:4px;padding:10px 16px;font-size:15px;font-weight:600}
+.play svg{width:16px;height:16px;fill:currentColor}
+.txt2{padding-top:24px}
+.meta{color:var(--show);font-size:15px;font-weight:500;margin-bottom:6px}.ep h3{font-size:clamp(24px,2.2vw,29px);line-height:1.18}
+.who{margin-top:10px}.who b{font-weight:600}.who b::after{content:", "}.who span,.sum{color:#bcc7d4}
+.sum{margin-top:12px;max-width:36em}
+.lns{padding-top:8px}.say{padding-top:24px}
+.ln{display:inline-flex;align-items:center;gap:8px;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:4px}.ln svg{width:21px;height:21px;fill:#1ed760;flex:none}.ln.sp{text-decoration:none}.ln.sp:hover{text-decoration:underline}
+.why h4{margin:0 0 6px;font:inherit;font-size:15px;color:#bcc7d4}
+.why blockquote{margin:0}.big{font:400 clamp(20px,1.9vw,25px)/1.3 var(--disp);letter-spacing:-.01em;text-wrap:balance}.proj{margin-top:8px;font-size:15px;line-height:1.35}
+.eps a:focus-visible,.pop button:focus-visible{outline:3px solid var(--show);outline-offset:3px}
+.pop{padding:0;border:0;background:none;overflow:visible;margin:auto}.pop::backdrop{background:rgba(6,12,22,.88)}
+.pop .fr{aspect-ratio:9/16;height:min(86dvh,calc((100vw - 40px)*16/9));background:#000;border-radius:10px;overflow:hidden}
+.pop video,.pop iframe{display:block;width:100%;height:100%;border:0}
+.pop button{position:absolute;right:0;top:-46px;min-height:40px;padding:6px 0 6px 12px;background:none;border:0;color:#fff;font:600 16px/1 inherit;font-family:inherit;cursor:pointer}
+
+.cta{background:var(--paper);color:var(--navy8);padding:72px 0;border-bottom:1px solid var(--line)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.cta p{margin-top:12px;color:var(--soft);max-width:36em}
+.cta .pale{background:var(--navy8);color:#fff}.cta .line{border-color:var(--navy8);color:var(--navy8)}
+footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+@media(min-width:821px) and (max-width:1140px){.hero p{font-size:17px;max-width:32em}}
+@media(max-width:1080px){.top nav a:not([aria-current]):not(.keep){display:none}}
+@media(max-width:820px){
+ .hero .wrap{grid-template-columns:1fr;min-height:0}.hero .txt{padding:0 0 28px;margin-top:-44px}.pic{height:270px;order:-1;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+ .pic img{width:270px;top:6px;bottom:auto;right:auto;left:50%;transform:translateX(-65%)}
+ h1{font-size:calc((100vw - 40px)/4.85);white-space:normal}h1 span{font-size:6.1vw}.hero p{font-size:18px}
+ .eps{padding:52px 0 64px}.ep{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}.ep+.ep{margin-top:44px;padding-top:44px}.txt2{padding-top:18px}
+ .why{display:grid;grid-template-columns:minmax(0,min(46%,240px)) minmax(0,1fr);gap:20px;align-items:center}.say{padding:0}.tall .play{left:10px;bottom:10px;padding:7px 12px;font-size:14px;gap:8px}
+ .top nav{display:none}.cta{padding:56px 0}
+}
+@media(max-width:520px){.vid .play{left:10px;bottom:10px;padding:4px 10px;font-size:13px;gap:7px}.vid .play svg{width:12px;height:12px}}
+@media(max-width:520px){.pair{width:100%;gap:8px}.pair .btn{flex:1 1 auto;padding:12px 8px;gap:6px;font-size:14px}.pair .btn svg{width:20px;height:20px}}
+@media(max-width:520px),(min-width:821px) and (max-width:1000px){.tall .play{left:8px;bottom:8px;padding:6px;font-size:0;gap:0}.tall .play svg{width:14px;height:14px}}
+@media(max-width:380px){.pair .btn{font-size:13px;padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* phones and small tablets: two-line title with the host beside it */
+@media(max-width:820px){.hero .wrap{position:relative}.hero .txt{margin-top:0;padding:36px 0 20px}h1{font-size:min(calc((100vw - 40px)/3.9),150px)}h1 br{display:inline}h1 span{margin-top:14px}.hero p{margin:16px 0 24px}
+.pic{position:absolute;order:0;top:22px;right:-20px;width:min(51.3vw,340px);height:min(58vw,384px);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}.pic img{width:105%;left:auto;right:0;top:0;transform:none;opacity:.94;--x:linear-gradient(90deg,transparent,#000 25%)}}
+@media(max-width:520px){.hero p{font-size:17px}.hero .row>.pale{display:none}.pair{width:100%;gap:10px}.pair .btn{flex:1 1 0;padding:12px 6px}}
+.hero{border-bottom:1px solid rgba(255,255,255,.16)}
+@media(max-width:820px){.hero .txt{padding-bottom:40px}}
+/* testimonial: same navy as the banner, video and words as one piece */
+.why{background:linear-gradient(135deg,#1b3353,#15273f);border-radius:8px;overflow:hidden}.why .tall{border-radius:0}.say{padding:20px 20px 24px}
+@media(max-width:820px){.why{gap:0}.why .tall{align-self:stretch;width:100%;aspect-ratio:auto}.why .tall::before{content:"";display:block;padding-top:177.78%}.say{padding:20px 16px 20px 20px}}
+@media(max-width:350px){.why{grid-template-columns:minmax(0,40%) minmax(0,1fr)}.say{padding:16px 10px 16px 14px}.say h4{font-size:13px}}
+.lns{padding-top:14px;margin:0}.btn.sp{padding:10px 18px;font-size:15px}.btn.sp svg{width:20px;height:20px}
+/* rounded, filled buttons (the site header keeps its own style) */
+main .btn,.hero .btn,.eps .btn,.play{border-radius:999px}
+.hero .btn.line,.eps .btn.line{background:rgba(255,255,255,.12);border-color:transparent}.hero .btn.line:hover,.eps .btn.line:hover{background:rgba(255,255,255,.2)}
+.btn.sp{min-height:44px;padding:9px 20px 9px 14px;font-weight:600}.btn.sp svg{width:24px;height:24px}
+
+/* ---- layout D: three equal columns, one background, few colors ---- */
+:root{--bg:#0a1628;--fg:#fff;--mu:#b9c6d6;--ru:rgba(255,255,255,.18);--fill:rgba(255,255,255,.12)}
+body.light{--bg:#faf8f3;--fg:#0f1d33;--mu:#55606e;--ru:rgba(15,29,51,.18);--fill:rgba(15,29,51,.09)}
+.hero{background:radial-gradient(circle at 77% 48%,#1b3353 0,#182d4a 16%,#0a1628 46%)}
+.hero .btn.pale{background:#fff;color:#0f1d33}h1{text-indent:-.024em}h1 span{text-indent:0}
+.g{background:var(--bg);color:var(--fg);padding:76px 0}.g.t{padding-top:0}.g.t .wrap::before{content:"";display:block;border-top:1px solid var(--ru);margin-bottom:76px}
+.g h2{margin:0 0 36px;color:var(--fg)}.cta h2 em{color:inherit}.light .cta{border-top:1px solid var(--ru)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}.cd:nth-child(n+4){margin-top:64px}.cd{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}.t .cd{grid-row:span 4}
+.cd .vid,.clip{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin-bottom:22px}.clip{aspect-ratio:4/3}
+.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}.clip:hover img{transform:scale(1.02)}
+.pl{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}.pl svg{width:16px;height:16px;fill:#0f1d33;margin-left:3px}
+.cd p{margin:0}.cd .cn{font-size:15px;color:var(--mu);margin-bottom:8px}.cd h3{font-size:27px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;max-width:13em;text-wrap:balance;color:var(--fg)}
+.wh{font-size:15.5px;line-height:1.5;color:var(--mu)}.wh b{display:block;font-weight:600;color:var(--fg)}.cd .su{margin-top:12px;font-size:16px;line-height:1.5;color:var(--mu);text-wrap:pretty}
+.cd .ac{margin-top:18px}.g .btn.line{background:var(--fill);border-color:transparent;color:var(--fg);white-space:nowrap}.g .btn.line:hover{background:var(--ru)}
+.t blockquote{margin:0 0 14px;font:400 25px/1.28 var(--disp);letter-spacing:-.015em;text-wrap:balance}.t blockquote.s{max-width:9em}
+.t .lk{font-weight:600;font-size:15px;color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+.g a:focus-visible{outline:3px solid var(--show);outline-offset:3px}
+@media(max-width:1000px){.g3{column-gap:22px}.cd h3{font-size:22px}.t blockquote{font-size:20px}.cd .btn.sp{padding-inline:12px 14px;font-size:14px}}
+@media(max-width:820px){.hero{background:radial-gradient(circle at 82% 22%,#1b3353 0,#182d4a 24%,#0a1628 62%)}.g,.g.t .wrap::before{padding-top:52px}.g{padding-bottom:52px}.g.t,.g.t .wrap::before{padding-top:0}.g.t .wrap::before{margin-bottom:52px}.g h2{margin-bottom:26px}}
+@media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr);row-gap:48px}.cd:nth-child(n+4){margin-top:0}.cd,.t .cd{grid-row:auto;grid-template-rows:none}.cd h3{font-size:26px;max-width:none}.cd .btn.sp{font-size:15px;padding:9px 20px 9px 14px}
+.t .g3{row-gap:32px}.t .cd{grid-template-columns:minmax(0,43%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px}.clip{grid-row:1/4;margin:0;align-self:start;aspect-ratio:4/5}.clip img{object-position:60% 50%}.clip img[src*=epgd]{object-position:92% 50%}.t blockquote{margin-bottom:10px}.t .ac{margin-top:12px}.pl{left:10px;bottom:10px;width:42px;height:42px}}
+/* preview only: dark/light switch, not for the website */
+.sw{display:flex;gap:8px;align-items:center;justify-content:center;padding:9px;background:#e4e4e8;font:500 14px Geist,sans-serif;color:#0f1d33}.sw button{font:inherit;padding:6px 16px;border-radius:99px;border:1px solid #0f1d33;background:none;color:inherit;cursor:pointer}.sw [aria-pressed=true]{background:#0f1d33;color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="spotify" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol></svg>
+<div class="sw">Preview only:<button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="https://www.officefurniture4sale.com/" aria-label="OfficeFurniture4Sale home">OF<i>4</i>S</a>
+  <nav aria-label="Main">
+    <a href="https://www.officefurniture4sale.com/">Home</a>
+    <a href="https://www.officefurniture4sale.com/3d-office-space-planning">3D Planning</a>
+    <a class="keep" href="https://www.officefurniture4sale.com/blog/explore-our-projects-4">Our Projects</a>
+    <a href="#episodes" aria-current="page">Podcast</a>
+    <a class="keep" href="https://www.officefurniture4sale.com/about-us">About Us</a>
+    <a href="https://www.officefurniture4sale.com/faq">FAQ</a>
+  </nav>
+  <a class="btn dark" href="https://www.officefurniture4sale.com/request-a-free-quote">Get a quote</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="txt">
+    <h1>In the<br> Chair <span>with George Dargham</span></h1>
+    <p>George Dargham, CEO of OfficeFurniture4Sale, sits down with his clients, business leaders across South Florida, to talk about how they built their companies: the turning points, the mistakes and the lessons along the way.</p>
+    <div class="row">
+      <a class="btn pale" href="#episodes">See the episodes</a>
+      <div class="pair">
+      <a class="btn line" href="https://www.youtube.com/@Officefurniture4sale"><svg class="logo-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 8h7.5v8H9z"/><path fill="#f00" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Watch on YouTube</a>
+      <a class="btn line" href="https://open.spotify.com/show/4whBlgldgSNeDPnkoMdxu6"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a>
+      </div>
+    </div>
+  </div>
+  <div class="pic"><img src="img/george.jpg" alt="George Dargham, host of In the Chair"></div>
+</div></section>
+
+<section class="g" id="episodes"><div class="wrap">
+  <h2>Latest episodes</h2>
+  <div class="g3">
+    <article class="cd" id="sfdn">
+      <a class="vid" href="https://www.youtube.com/watch?v=B0LiGQ6QGxs" aria-label="Watch the full episode with Tyre Gray"><img src="img/ep-sfdn.jpg" alt="Tyre Gray and George Dargham"><span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></a>
+      <p class="cn">South Florida Donor Network</p>
+      <h3>How organ donation really works</h3>
+      <p class="wh"><b>Tyre Gray</b>Chief Administrative and Legal Officer</p>
+      <p class="su">His own kidney transplant, and what it means to be an organ donor.</p>
+      <p class="ac"><a class="btn line sp" href="https://www.youtube.com/watch?v=B0LiGQ6QGxs"><svg class="logo-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 8h7.5v8H9z"/><path fill="#f00" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Watch on YouTube</a></p>
+    </article>
+    <article class="cd" id="martinez-cid">
+      <a class="vid" href="https://www.youtube.com/watch?v=fYlYy-_qB2w" aria-label="Watch the full episode with Jordi Martínez-Cid"><img src="img/ep-martinez-cid.jpg" alt="Jordi Martínez-Cid and George Dargham"><span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></a>
+      <p class="cn">Martínez-Cid Law</p>
+      <h3>Why talent comes before growth</h3>
+      <p class="wh"><b>Jordi Martínez-Cid</b>Managing Partner</p>
+      <p class="su">Why he started his own firm, and why he puts talent before clients.</p>
+      <p class="ac"><a class="btn line sp" href="https://open.spotify.com/episode/30axU5704OkONLzcoNyaAZ"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a></p>
+    </article>
+    <article class="cd" id="epgd">
+      <a class="vid" href="https://www.youtube.com/watch?v=_ASg32ZN5gM" aria-label="Watch the full episode with Eric Gros-Dubois"><img src="img/ep-epgd.jpg" alt="Eric Gros-Dubois and George Dargham"><span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></a>
+      <p class="cn">EPGD Business Law</p>
+      <h3>The costly mistake too many business owners make</h3>
+      <p class="wh"><b>Eric Gros-Dubois</b>Founding Partner</p>
+      <p class="su">The legal mistakes he sees every day, and how he built his firm.</p>
+      <p class="ac"><a class="btn line sp" href="https://open.spotify.com/episode/3zIhFnNn8JCPK3gNaGJms7"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a></p>
+    </article>
+  </div>
+</div></section>
+<section class="g t"><div class="wrap">
+  <h2>Why they chose us</h2>
+  <div class="g3">
+    <article class="cd">
+      <a class="clip" href="video/sfdn.mp4" aria-label="Watch what Tyre Gray says about working with OfficeFurniture4Sale"><img src="img/face-sfdn.jpg" alt="Tyre Gray"><span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></a>
+      <blockquote>“If you get an opportunity to work with George and his team, do it.”</blockquote>
+      <p class="wh"><b>Tyre Gray</b>South Florida Donor Network</p>
+      <p class="ac"><a class="lk" href="https://www.officefurniture4sale.com/blog/explore-our-projects-4/designing-a-multi-department-workplace-for-south-florida-donor-network-18">Check out the office project</a></p>
+    </article>
+    <article class="cd">
+      <a class="clip" href="video/martinez-cid.mp4" aria-label="Watch what Jordi Martínez-Cid says about working with OfficeFurniture4Sale"><img src="img/face-martinez-cid.jpg" alt="Jordi Martínez-Cid"><span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></a>
+      <blockquote class="s">“Your service is excellent.”</blockquote>
+      <p class="wh"><b>Jordi Martínez-Cid</b>Martínez-Cid Law</p>
+      <p class="ac"><a class="lk" href="https://www.officefurniture4sale.com/blog/explore-our-projects-4/inside-martinez-cid-law-s-new-coral-gables-office-11">Check out the office project</a></p>
+    </article>
+    <article class="cd">
+      <a class="clip" href="video/epgd.mp4" aria-label="Watch what Eric Gros-Dubois says about working with OfficeFurniture4Sale"><img src="img/face-epgd.jpg" alt="Eric Gros-Dubois"><span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span></a>
+      <blockquote class="s">“You guys were easy to work with.”</blockquote>
+      <p class="wh"><b>Eric Gros-Dubois</b>EPGD Business Law</p>
+      <p class="ac"></p>
+    </article>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div><h2>Let's plan <em>your</em> office</h2><p>Start with a free 3D plan of your space, or call us at (305) 889-3364.</p></div>
+  <div class="row"><a class="btn pale" href="https://www.officefurniture4sale.com/request-a-free-quote">Get my free quote</a><a class="btn line" href="https://www.officefurniture4sale.com/blog/explore-our-projects-4">See our projects</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>OfficeFurniture4Sale</span><span>1790 W 8th Ave, Hialeah, FL 33010</span><span>(305) 889-3364</span></div></footer>
+<script>
+// Full episodes play in place. Vertical clips (.mp4 files or YouTube Shorts links) open large over the page.
+// Hosts that block YouTube's player (such as the preview) keep the normal YouTube link.
+{
+  const ok = /(^|\.)officefurniture4sale\.com$|(^|\.)odoo\.com$|^localhost$/.test(location.hostname);
+  const yt = (id, t) => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&start=' + (parseInt(t) || 0);
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    return f;
+  };
+  const stop = () => document.querySelectorAll('.vid iframe').forEach(x => x.parentNode.replaceWith(x.parentNode.poster));
+  const pop = document.createElement('dialog');
+  pop.className = 'pop';
+  pop.innerHTML = '<button type="button">Close</button><div class="fr"></div>';
+  document.body.append(pop);
+  pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('button')) pop.close(); });
+  pop.addEventListener('close', () => pop.lastChild.replaceChildren());
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.vid, a.clip');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const file = a.pathname.endsWith('.mp4');
+    if (!file && !ok) return;
+    e.preventDefault();
+    stop(); // one video at a time
+    const u = new URL(a.href), clip = file || u.pathname.startsWith('/shorts/');
+    let v;
+    if (file) { v = document.createElement('video'); v.src = a.href; v.controls = v.autoplay = v.playsInline = true; v.poster = a.querySelector('img').src; }
+    else v = yt(clip ? u.pathname.split('/')[2] : u.searchParams.get('v'), u.searchParams.get('t'));
+    v.title = clip ? a.getAttribute('aria-label') : a.closest('.cd').querySelector('h3').textContent;
+    if (clip) { pop.setAttribute('aria-label', v.title); pop.lastChild.replaceChildren(v); pop.showModal(); return; }
+    const box = document.createElement('div');
+    box.className = 'vid'; box.poster = a;
+    box.append(v); a.replaceWith(box);
+    v.focus({preventScroll: true});
+  });
+}
+document.querySelectorAll('.sw button').forEach((b, i, all) => b.onclick = () => {
+  document.body.classList.toggle('light', i === 1);
+  all.forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+</script>
+</body></html>
