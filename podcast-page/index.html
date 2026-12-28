@@ -35,6 +35,7 @@ p{margin:0}
 
 /* banner */
 .hero{background:radial-gradient(circle at 68% 35%,#1e385c,#0d1b31 58%,#081020);color:#fff;overflow:hidden}
+.hero{position:relative}.hero::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(rgba(10,22,40,0),var(--navy95));pointer-events:none}.hero .txt{position:relative;z-index:2}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:580px}
 .hero .txt{align-self:center;padding:44px 0}
 h1{margin:0;font:400 clamp(76px,10vw,136px)/1.02 Anton,Impact,sans-serif;color:var(--show);text-transform:uppercase;letter-spacing:-.005em}
@@ -47,23 +48,22 @@ h1 span{display:block;font:400 clamp(21px,2.55vw,34px)/1.3 Oswald,sans-serif;col
 
 /* episodes */
 .eps{padding:68px 0 88px;background:var(--navy95);color:#fff}
-.eps .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.eps h2{grid-column:1/-1}.eps h2 em{color:var(--navy3)}
-.ep{display:flex;flex-direction:column}.full,.txt2{flex:1;display:flex;flex-direction:column}
+.eps h2 em{color:var(--navy3)}
+/* 3.16 to 1 makes the 16:9 episode and the 9:16 clip the same height */
+.ep{display:grid;grid-template-columns:minmax(0,3.1605fr) minmax(0,1fr);gap:28px;margin-top:40px}
+.ep+.ep{margin-top:64px;padding-top:64px;border-top:1px solid rgba(255,255,255,.16)}
 .tall,.vid{position:relative;display:block;overflow:hidden;background:#000}
-.vid{aspect-ratio:16/9;border-radius:8px}.tall{aspect-ratio:9/16;border-radius:6px}
+.vid{aspect-ratio:16/9;border-radius:8px}.tall{aspect-ratio:9/16;border-radius:8px}
 .tall img,.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .tall img,.vid img{transition:transform .4s}.tall:hover img,.vid:hover img{transform:scale(1.02)}
 .play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy9);border-radius:4px;padding:10px 16px;font-size:15px;font-weight:600}
 .play svg{width:16px;height:16px;fill:currentColor}
-.tall .play{left:8px;bottom:8px;padding:7px;font-size:0;gap:0}
 .txt2{padding-top:24px}
 .meta{color:var(--show);font-size:15px;font-weight:500;margin-bottom:6px}.ep h3{font-size:clamp(24px,2.2vw,29px);line-height:1.18}
 .who{margin-top:10px}.who b{font-weight:600}.who b::after{content:", "}.who span,.sum{color:#bcc7d4}
 .sum{margin-top:12px;max-width:36em}
-.lns{margin-top:auto;padding-top:14px}
+.lns{padding-top:8px}.say{padding-top:24px}
 .ln{display:inline-flex;align-items:center;gap:8px;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:4px}.ln svg{width:21px;height:21px;fill:#1ed760;flex:none}.ln.sp{text-decoration:none}.ln.sp:hover{text-decoration:underline}
-.why{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:center;margin-top:18px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
 .why h4{margin:0 0 6px;font:inherit;font-size:15px;color:#bcc7d4}
 .why blockquote{margin:0}.big{font:400 clamp(20px,1.9vw,25px)/1.3 var(--disp);letter-spacing:-.01em;text-wrap:balance}.proj{margin-top:8px;font-size:15px;line-height:1.35}
 .eps a:focus-visible,.pop button:focus-visible{outline:3px solid var(--show);outline-offset:3px}
@@ -84,10 +84,12 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
  .hero .wrap{grid-template-columns:1fr;min-height:0}.hero .txt{padding:40px 0 0;order:0}.pic{height:360px}
  .pic img{width:330px;top:-14px;bottom:auto;right:-20px}
  h1{font-size:24vw}h1 span{font-size:6.1vw}.hero p{font-size:18px}
- .eps{padding:52px 0 64px}.eps .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.ep+.ep{margin-top:28px}.txt2{padding-top:18px}.why{grid-template-columns:118px minmax(0,1fr);gap:18px}
+ .eps{padding:52px 0 64px}.ep{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}.ep+.ep{margin-top:44px;padding-top:44px}.txt2{padding-top:18px}
+ .why{display:grid;grid-template-columns:minmax(0,min(46%,240px)) minmax(0,1fr);gap:20px;align-items:center}.say{padding:0}.tall .play{left:10px;bottom:10px;padding:7px 12px;font-size:14px;gap:8px}
  .top nav{display:none}.cta{padding:56px 0}
 }
 @media(max-width:520px){.pair{width:100%;gap:8px}.pair .btn{flex:1 1 auto;padding:12px 8px;gap:6px;font-size:14px}.pair .btn svg{width:20px;height:20px}}
+@media(max-width:520px),(min-width:821px) and (max-width:1000px){.tall .play{left:8px;bottom:8px;padding:6px;font-size:0;gap:0}.tall .play svg{width:14px;height:14px}}
 @media(max-width:380px){.pair .btn{font-size:13px;padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
