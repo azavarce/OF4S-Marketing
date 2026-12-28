@@ -20,6 +20,7 @@ h2{font-size:clamp(32px,4vw,48px)} h2 em{font-style:normal;color:var(--navy6)}
 p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:4px;font-weight:500;text-decoration:none;border:1px solid transparent;transition:background .15s}
 .btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn .logo-yt{width:26px;height:26px}.btn .logo-sp{width:23px;height:23px;fill:#1ed760}
 .dark{background:var(--navy8);color:var(--paper)}.dark:hover{background:var(--navy6)}
 .listen{border-color:#a8a094;color:var(--navy8);background:#fff;margin-top:22px}.listen:hover{background:var(--paper1)}
 .pale{background:var(--navy3);color:var(--navy9)}.pale:hover{background:var(--navy1)}
@@ -81,6 +82,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="spotify" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol></svg>
 <header class="top"><div class="wrap">
   <a class="logo" href="https://www.officefurniture4sale.com/" aria-label="OfficeFurniture4Sale home">OF<i>4</i>S</a>
   <nav aria-label="Main">
@@ -101,8 +103,8 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
     <p>Meet the business owners behind the offices we furnish.</p>
     <div class="row">
       <a class="btn pale" href="#episodes">See the episodes</a>
-      <a class="btn line" href="https://www.youtube.com/@Officefurniture4sale">Watch on YouTube</a>
-      <a class="btn line" href="https://open.spotify.com/show/4whBlgldgSNeDPnkoMdxu6">Listen on Spotify</a>
+      <a class="btn line" href="https://www.youtube.com/@Officefurniture4sale"><svg class="logo-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 8h7.5v8H9z"/><path fill="#f00" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Watch on YouTube</a>
+      <a class="btn line" href="https://open.spotify.com/show/4whBlgldgSNeDPnkoMdxu6"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a>
     </div>
   </div>
   <div class="pic"><img src="img/george.jpg" alt="George Dargham, host of In the Chair"></div>
@@ -137,7 +139,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
         <li><a href="https://www.youtube.com/watch?v=fYlYy-_qB2w&amp;t=644s"><span>10:44</span>Clients who “write it with AI”</a></li>
         <li><a href="https://www.youtube.com/watch?v=fYlYy-_qB2w&amp;t=956s"><span>15:56</span>Working with OfficeFurniture4Sale</a></li>
       </ul>
-      <a class="btn listen" href="https://open.spotify.com/episode/30axU5704OkONLzcoNyaAZ">Listen on Spotify</a>
+      <a class="btn listen" href="https://open.spotify.com/episode/30axU5704OkONLzcoNyaAZ"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a>
     </div>
   </article>
   <!-- ===== END EPISODE BLOCK ===== -->
@@ -163,7 +165,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
         <li><a href="https://www.youtube.com/watch?v=_ASg32ZN5gM&amp;t=584s"><span>9:44</span>The $250,000 non-compete story</a></li>
         <li><a href="https://www.youtube.com/watch?v=_ASg32ZN5gM&amp;t=769s"><span>12:49</span>How AI is changing the law</a></li>
       </ul>
-      <a class="btn listen" href="https://open.spotify.com/episode/3zIhFnNn8JCPK3gNaGJms7">Listen on Spotify</a>
+      <a class="btn listen" href="https://open.spotify.com/episode/3zIhFnNn8JCPK3gNaGJms7"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a>
     </div>
   </article>
 
@@ -184,7 +186,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
       <p>[Second paragraph of the YouTube description]</p>
       <h4>In this episode</h4>
       <ul><li><a href="https://www.youtube.com/watch?v=[VIDEO-ID]&amp;t=[SECONDS]s"><span>[0:00]</span>[Chapter]</a></li></ul>
-      <a class="btn listen" href="https://open.spotify.com/episode/[EPISODE-ID]">Listen on Spotify</a>
+      <a class="btn listen" href="https://open.spotify.com/episode/[EPISODE-ID]"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a>
     </div>
   </article>
   ===== -->
