@@ -107,6 +107,10 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
 @media(max-width:820px){.why{gap:0}.why .tall{align-self:stretch;width:100%;aspect-ratio:auto}.why .tall::before{content:"";display:block;padding-top:177.78%}.say{padding:20px 16px 20px 20px}}
 @media(max-width:350px){.why{grid-template-columns:minmax(0,40%) minmax(0,1fr)}.say{padding:16px 10px 16px 14px}.say h4{font-size:13px}}
 .lns{padding-top:14px;margin:0}.btn.sp{padding:10px 18px;font-size:15px}.btn.sp svg{width:20px;height:20px}
+/* rounded, filled buttons (the site header keeps its own style) */
+main .btn,.hero .btn,.eps .btn,.play{border-radius:999px}
+.hero .btn.line,.eps .btn.line{background:rgba(255,255,255,.12);border-color:transparent}.hero .btn.line:hover,.eps .btn.line:hover{background:rgba(255,255,255,.2)}
+.btn.sp{min-height:44px;padding:9px 20px 9px 14px;font-weight:600}.btn.sp svg{width:24px;height:24px}
 </style>
 </head>
 <body>
