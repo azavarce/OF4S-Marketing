@@ -88,6 +88,7 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
  .why{display:grid;grid-template-columns:minmax(0,min(46%,240px)) minmax(0,1fr);gap:20px;align-items:center}.say{padding:0}.tall .play{left:10px;bottom:10px;padding:7px 12px;font-size:14px;gap:8px}
  .top nav{display:none}.cta{padding:56px 0}
 }
+@media(max-width:520px){.vid .play{left:10px;bottom:10px;padding:4px 10px;font-size:13px;gap:7px}.vid .play svg{width:12px;height:12px}}
 @media(max-width:520px){.pair{width:100%;gap:8px}.pair .btn{flex:1 1 auto;padding:12px 8px;gap:6px;font-size:14px}.pair .btn svg{width:20px;height:20px}}
 @media(max-width:520px),(min-width:821px) and (max-width:1000px){.tall .play{left:8px;bottom:8px;padding:6px;font-size:0;gap:0}.tall .play svg{width:14px;height:14px}}
 @media(max-width:380px){.pair .btn{font-size:13px;padding-inline:5px}}
@@ -131,6 +132,30 @@ footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex
   <!-- ===== EPISODE BLOCK: newest goes first =====
        .vid is the full episode on YouTube. .tall is the client's vertical testimonial: an .mp4 file
        or a https://www.youtube.com/shorts/VIDEO_ID link; either one opens large when clicked. -->
+  <article class="ep" id="sfdn">
+    <div class="full">
+      <a class="vid" href="https://www.youtube.com/watch?v=B0LiGQ6QGxs">
+        <img src="img/ep-sfdn.jpg" alt="Tyre Gray and George Dargham">
+        <span class="play"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>Full episode</span></a>
+      <div class="txt2">
+        <p class="meta">Episode 3</p>
+        <h3>How organ donation really works</h3>
+        <p class="who"><b>Tyre Gray</b><span>Chief Administrative and Legal Officer, South Florida Donor Network</span></p>
+        <p class="sum">Tyre tells George about his own kidney transplant, what it means to be an organ donor, and starting a new donor network in South Florida.</p>
+        <!-- Not on Spotify yet. When it is, add: <p class="lns"><a class="ln sp" href="https://open.spotify.com/episode/[EPISODE-ID]"><svg class="logo-sp" viewBox="0 0 24 24" aria-hidden="true"><use href="#spotify"/></svg>Listen on Spotify</a></p> -->
+      </div>
+    </div>
+    <aside class="why">
+      <a class="tall" href="video/sfdn.mp4" aria-label="Watch what Tyre Gray says about working with OfficeFurniture4Sale">
+        <img src="img/cover-sfdn.jpg" alt="Tyre Gray: Working with George’s team"><span class="play"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>Watch</span></a>
+      <div class="say">
+        <h4>Why he chose OfficeFurniture4Sale</h4>
+        <blockquote><p class="big">“If you get an opportunity to work with George and his team, do it.”</p></blockquote>
+        <a class="ln proj" href="https://www.officefurniture4sale.com/blog/explore-our-projects-4/designing-a-multi-department-workplace-for-south-florida-donor-network-18">Check out the office project</a>
+      </div>
+    </aside>
+  </article>
+
   <article class="ep" id="martinez-cid">
     <div class="full">
       <a class="vid" href="https://www.youtube.com/watch?v=fYlYy-_qB2w">
