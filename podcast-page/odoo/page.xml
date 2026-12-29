@@ -1,0 +1,82 @@
+<t t-name='website.of4s_in_the_chair'>
+<t t-call='website.layout'>
+<t t-set='additional_title'>In the Chair with George Dargham</t>
+<div id='wrap' class='oe_structure of4s-v2 of4s-hm3'>
+<t t-call='website.of4s_ds_v2_tokens'/>
+<t t-call='website.of4s_home_v3_css'/>
+<t t-call='website.of4s_in_the_chair_css'/>
+<t t-call='website.of4s_home_v3_chrome_header'/>
+<div id='itc'>
+<section class='i-hero'><div class='i-wrap'>
+<div class='i-txt'>
+<h1>In the<br/> Chair <span>with George Dargham</span></h1>
+<p>George Dargham, CEO of OfficeFurniture4Sale, sits down with his clients, business leaders across South Florida, to talk about how they built their companies: the turning points, the mistakes and the lessons along the way.</p>
+<div class='i-row'>
+<a class='i-btn i-white' href='#episodes'>See the episodes</a>
+<div class='i-pair'><a class='i-btn' href='https://www.youtube.com/@Officefurniture4sale'><svg><use href='#itc-yt'/></svg>Watch on YouTube</a><a class='i-btn' href='https://open.spotify.com/show/4whBlgldgSNeDPnkoMdxu6'><svg><use href='#itc-sp'/></svg>Listen on Spotify</a></div>
+</div>
+</div>
+<div class='i-pic'><img src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271000%27 height=%271335%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%232d4a6e%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27white%27 font-family=%27Arial%27 font-size=%2736%27 text-anchor=%27middle%27%3EREPLACE WITH george.jpg%3C/text%3E%3C/svg%3E' alt='George Dargham, host of In the Chair'/></div>
+</div></section>
+<section class='i-g' id='episodes'><div class='i-wrap'>
+<h2>Latest episodes</h2>
+<div class='i-g3'>
+<article class='i-cd'>
+<a class='i-vid' href='https://www.youtube.com/watch?v=B0LiGQ6QGxs' aria-label='Watch the full episode with Tyre Gray'><span class='i-h'><img class='i-f' src='https://i.ytimg.com/vi/B0LiGQ6QGxs/maxres2.jpg' alt='Tyre Gray' style='width:313.0%;left:-12.7%;top:-6.5%'/></span><span class='i-h i-h2'><img class='i-f' src='https://i.ytimg.com/vi/B0LiGQ6QGxs/maxres1.jpg' alt='George Dargham' style='width:313.0%;left:-191.9%;top:-3.9%'/></span><span class='i-play'><svg><use href='#itc-pl'/></svg></span></a>
+<p class='i-cn'>South Florida Donor Network</p>
+<h3>How organ donation really works</h3>
+<p class='i-wh'><b>Tyre Gray</b>Chief Administrative and Legal Officer</p>
+<p class='i-su'>His own kidney transplant, and what it means to be an organ donor.</p>
+<p class='i-ac'><a class='i-btn' href='https://www.youtube.com/watch?v=B0LiGQ6QGxs'><svg><use href='#itc-yt'/></svg>Watch on YouTube</a></p>
+</article>
+<article class='i-cd'>
+<a class='i-vid' href='https://www.youtube.com/watch?v=fYlYy-_qB2w' aria-label='Watch the full episode with Jordi Martínez-Cid'><img class='i-f' src='https://i.ytimg.com/vi/fYlYy-_qB2w/maxres1.jpg' alt='Jordi Martínez-Cid during the episode' style='width:202.5%;left:0.0%;top:-10.7%'/><span class='i-play'><svg><use href='#itc-pl'/></svg></span></a>
+<p class='i-cn'>Martínez-Cid Law</p>
+<h3>Why talent comes before growth</h3>
+<p class='i-wh'><b>Jordi Martínez-Cid</b>Managing Partner</p>
+<p class='i-su'>Why he started his own firm, and why he puts talent before clients.</p>
+<p class='i-ac'><a class='i-btn' href='https://open.spotify.com/episode/30axU5704OkONLzcoNyaAZ'><svg><use href='#itc-sp'/></svg>Listen on Spotify</a></p>
+</article>
+<article class='i-cd'>
+<a class='i-vid' href='https://www.youtube.com/watch?v=_ASg32ZN5gM' aria-label='Watch the full episode with Eric Gros-Dubois'><img class='i-f' src='https://i.ytimg.com/vi/_ASg32ZN5gM/maxres2.jpg' alt='Eric Gros-Dubois during the episode' style='width:128.0%;left:-11.0%;top:-1.4%'/><span class='i-play'><svg><use href='#itc-pl'/></svg></span></a>
+<p class='i-cn'>EPGD Business Law</p>
+<h3>The costly mistake too many business owners make</h3>
+<p class='i-wh'><b>Eric Gros-Dubois</b>Founding Partner</p>
+<p class='i-su'>The legal mistakes he sees every day, and how he built his firm.</p>
+<p class='i-ac'><a class='i-btn' href='https://open.spotify.com/episode/3zIhFnNn8JCPK3gNaGJms7'><svg><use href='#itc-sp'/></svg>Listen on Spotify</a></p>
+</article>
+</div>
+</div></section>
+<section class='i-g i-why'><div class='i-wrap'>
+<h2>Why they chose us</h2>
+<div class='i-g3'>
+<article class='i-cd'>
+<a class='i-clip' aria-label='Watch what Tyre Gray says about working with OfficeFurniture4Sale'><img src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27600%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%232d4a6e%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27white%27 font-family=%27Arial%27 font-size=%2736%27 text-anchor=%27middle%27%3EREPLACE WITH tyre.jpg%3C/text%3E%3C/svg%3E' alt='Tyre Gray'/><span class='i-play'><svg><use href='#itc-pl'/></svg></span></a>
+<blockquote>“If you get an opportunity to work with George and his team, do it.”</blockquote>
+<p class='i-wh'><b>Tyre Gray</b>South Florida Donor Network</p>
+<p class='i-ac'><a class='i-lk' href='/blog/explore-our-projects-4/designing-a-multi-department-workplace-for-south-florida-donor-network-18'>Check out the office project</a></p>
+</article>
+<article class='i-cd'>
+<a class='i-clip' aria-label='Watch what Jordi Martínez-Cid says about working with OfficeFurniture4Sale'><img src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27600%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%232d4a6e%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27white%27 font-family=%27Arial%27 font-size=%2736%27 text-anchor=%27middle%27%3EREPLACE WITH jordi.jpg%3C/text%3E%3C/svg%3E' alt='Jordi Martínez-Cid'/><span class='i-play'><svg><use href='#itc-pl'/></svg></span></a>
+<blockquote class='i-s'>“Your service is excellent.”</blockquote>
+<p class='i-wh'><b>Jordi Martínez-Cid</b>Martínez-Cid Law</p>
+<p class='i-ac'><a class='i-lk' href='/blog/explore-our-projects-4/inside-martinez-cid-law-s-new-coral-gables-office-11'>Check out the office project</a></p>
+</article>
+<article class='i-cd'>
+<a class='i-clip i-r' aria-label='Watch what Eric Gros-Dubois says about working with OfficeFurniture4Sale'><img src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27800%27 height=%27600%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%232d4a6e%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27white%27 font-family=%27Arial%27 font-size=%2736%27 text-anchor=%27middle%27%3EREPLACE WITH eric.jpg%3C/text%3E%3C/svg%3E' alt='Eric Gros-Dubois'/><span class='i-play'><svg><use href='#itc-pl'/></svg></span></a>
+<blockquote class='i-s'>“You guys were easy to work with.”</blockquote>
+<p class='i-wh'><b>Eric Gros-Dubois</b>EPGD Business Law</p>
+<p class='i-ac'></p>
+</article>
+</div>
+</div></section>
+<section class='i-cta'><div class='i-wrap'>
+<div><h2>Let's plan your office</h2><p>Start with a free 3D plan of your space, or call us at (305) 889-3364.</p></div>
+<div class='i-row'><a class='i-btn' href='/request-a-free-quote'>Get my free quote</a><a class='i-btn i-out' href='/blog/explore-our-projects-4'>See our projects</a></div>
+</div></section>
+</div>
+<t t-call='website.of4s_in_the_chair_js'/>
+<t t-call='website.of4s_home_v3_footer'/>
+</div>
+</t>
+</t>
