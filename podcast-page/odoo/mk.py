@@ -2,7 +2,8 @@ import re
 sp='<svg><use href="#itc-sp"/></svg>'
 yt='<svg><use href="#itc-yt"/></svg>'
 P='<span class="i-play"><svg><use href="#itc-pl"/></svg></span>'
-def slot(f,w,h): return f"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27{w}%27 height=%27{h}%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%232d4a6e%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27white%27 font-family=%27Arial%27 font-size=%2736%27 text-anchor=%27middle%27%3EREPLACE WITH {f}%3C/text%3E%3C/svg%3E"
+IDS={'george':46416,'tyre':46415,'jordi':46414,'eric':46413} # photos already in Odoo (copies in img/)
+def slot(f,w,h): n=f[:-4]; return f"/web/image/{IDS[n]}/in-the-chair-{n}.webp"
 Y='https://i.ytimg.com/vi/%s/maxres%d.jpg'
 def fr(v,n,x,y,w,h,alt): return f'<img class="i-f" src="{Y%(v,n)}" alt="{alt}" style="width:{1280/w*100:.1f}%;left:{-x/w*100:.1f}%;top:{-y/h*100:.1f}%"/>'
 B='/blog/explore-our-projects-4/'
